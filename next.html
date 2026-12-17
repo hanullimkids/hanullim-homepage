@@ -140,6 +140,19 @@
   main > section.page-head { padding: calc(var(--nav) + 72px) 0 var(--s-7); }
   .page-head h1 { margin: 0 0 var(--s-4); }
   .page-head p { margin: 0; max-width: 640px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+  .has-photo { position: relative; overflow: hidden; isolation: isolate; }
+  .head-photo { position: absolute; top: 0; right: 0; width: 64%; height: min(100%, 520px); z-index: -1; pointer-events: none; }
+  .head-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .32;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to bottom, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to bottom, #000 55%, transparent 100%); mask-composite: intersect; }
+  .archive > .head-photo { height: 300px; }
+  @media (max-width: 760px) {
+    .head-photo { width: 100%; height: 100%; }
+    .head-photo img { opacity: .16; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); }
+  }
+  .photo-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-4); margin-top: var(--s-7); }
+  .photo-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+  @media (max-width: 760px) { .photo-row { grid-template-columns: 1fr 1fr; } .photo-row img:first-child { grid-column: 1 / -1; } }
   main > section.page-body { padding: 0 0 120px; }
   .more { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
 </style>
@@ -179,6 +192,7 @@
     <div class="wrap">
       <h1>다음세대</h1>
       <p>한울림 Starkids, 중고등부 YG, 영어예배 ESC를 소개합니다.</p>
+      <div class="photo-row"><img src="photos/kids-4.jpg" alt="성탄 예배에서 마이크를 들고 노래하는 한울림 어린이" loading="lazy"><img src="photos/yg-1.jpg" alt="예배당에서 찬양하는 중고등부 YG 학생들" loading="lazy"><img src="photos/kids-3.jpg" alt="마이크를 들고 찬양하는 한울림 어린이들" loading="lazy"></div>
     </div>
   </section>
 
