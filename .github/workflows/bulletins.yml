@@ -1,0 +1,31 @@
+name: Update bulletin list
+
+on:
+  push:
+    paths:
+      - "bulletins/**.pdf"
+      - "bulletins/**.PDF"
+      - "bulletins/archive.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-bulletins.mjs
+      - name: Commit the list
+        run: |
+          git config user.name "bulletin-bot"
+          git config user.email "bulletin-bot@users.noreply.github.com"
+          git add bulletins/index.json
+          git diff --cached --quiet || git commit -m "Update bulletin list"
+          git push
