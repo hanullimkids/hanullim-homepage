@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주보 모아보기: 한울림교회</title>
+<meta name="description" content="한울림교회 주일 주보를 날짜별로 모아 둔 페이지입니다. PDF로 열어 보실 수 있습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한울림교회: 뉴욕 롱아일랜드 칼플레이스의 한인 교회">
+<meta property="og:description" content="주일 오전 9시와 11시 한국어 예배, 오후 1시 30분 영어예배(ESC).">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f4ef">
+<!-- <link rel="canonical" href="https://hanullim.org/"> once the site moves to the church's domain -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..600&family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f6f4ef; --p-surface: #eae8e3; --p-ink: #1c1b19; --p-muted: #666561;
+  --p-accent: #1d43c4; --p-accent-ink: #f6f4ef; --p-action: #1d43c4; --p-action-ink: #f6f4ef;
+  --p-inv-bg: #1c1b19; --p-inv-surface: #282725; --p-inv-ink: #f6f4ef; --p-inv-muted: #9b9995;
+  --p-inv-accent: #f6f4ef; --p-inv-accent-ink: #1c1b19; --p-inv-action: #f6f4ef; --p-inv-action-ink: #1c1b19;
+  --font-display: "Noto Serif KR", "Figtree", serif;
+  --font-text: "Figtree", "Noto Sans KR", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<!-- page CSS: the Korean faces, the logo, the dealt compositions (pair, trio), the address moment -->
+<style>
+  /* Korean reads best without the Latin face's tight tracking and breaks by words */
+  body, h1, h2, h3, p, li, dt, dd, address { word-break: keep-all; overflow-wrap: anywhere; }
+  .nav__logo { display: inline-flex; align-items: center; gap: var(--s-3); font-family: var(--font-display); font-size: 20px; }
+  .nav__logo .logo-mark { width: 34px; height: auto; color: var(--ink); flex: none; }
+  /* the type moment: the street and district set large, under the visit h2 */
+  .type-moment { margin: var(--s-4) 0 var(--s-6); font: var(--display-weight) clamp(40px, 5.6vw, 80px)/1.04 var(--font-display); letter-spacing: -0.03em; }
+  .type-moment a { color: inherit; text-decoration: none; }
+  /* picture-develops: the visit's one photograph, on the split's right column */
+  .develop { margin: 0; overflow: hidden; height: min(441px, var(--pl-room)); }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; } }
+  /* pair: two 4:5 photographs side by side on the right span-6, tops level with the group labels */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .pair a { display: block; overflow: hidden; }
+  .pair img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; max-height: calc(var(--pl-room) - 120px); object-fit: cover; }
+  /* trio: span-5 4:5, span-4 1:1, span-3 4:3, tops on one line */
+  .trio { align-items: start; margin-top: var(--s-7); }
+  .trio a { display: block; overflow: hidden; }
+  .trio img { display: block; width: 100%; height: auto; object-fit: cover; }
+  .trio img { height: min(440px, calc(var(--pl-room) - 210px)); }
+  /* the three congregations: a 4:3 photograph, a hairline, a label, the title, two lines, one link */
+  .kinds { margin-top: var(--s-7); }
+  #generations .wrap.grid { align-items: stretch; }
+  .gen-head { display: flex; flex-direction: column; gap: var(--s-4); }
+  .gen-head .rows { margin-top: auto; }
+  .kind { display: flex; flex-direction: column; gap: var(--s-3); }
+  .kind > .link { margin-top: auto; align-self: flex-start; }
+  .footer__address a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+  .kind__pic { display: block; overflow: hidden; margin-bottom: var(--s-3); }
+  .kind__pic img { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: calc(var(--pl-room) - 300px); height: auto; object-fit: cover; }
+  .kind .t-label { margin: var(--s-2) 0 0; padding-top: var(--s-3); border-top: 1px solid var(--line); color: var(--muted); }
+  .kind h3 { margin: 0; font: 400 22px/30px var(--font-display); }
+  .kind p { margin: 0; font-size: 16px; line-height: 26px; }
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; line-height: 24px; }
+  .groups { display: grid; gap: var(--s-7); }
+  .linkrows > li { padding: 0; }
+  .linkrows a { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 72px; padding-block: var(--s-3); color: inherit; text-decoration: none; }
+  .linkrows a:hover .rows__name { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 1023px) and (min-width: 640px) {
+    .trio .r45 { grid-column: auto / span 6; } .trio .r11 { grid-column: auto / span 3; } .trio .r43 { grid-column: auto / span 3; }
+    .trio img { height: 300px; }
+  }
+  @media (max-width: 639px) {
+    .pair { gap: var(--s-3); }
+    .trio { grid-template-columns: 1fr 1fr; }
+    .trio .r45 { grid-column: 1 / -1; }
+    .trio .r11, .trio .r43 { grid-column: auto / span 1; }
+    .trio img { height: auto; aspect-ratio: 1 / 1; }
+    .trio .r45 img { aspect-ratio: 4 / 3; }
+    .kinds > * + * { margin-top: var(--s-7); }
+    .kind__pic img { aspect-ratio: 4 / 3; }
+    #visit .hours, #contact .hours { grid-template-columns: 1fr auto; }
+    #visit .hours dd, #contact .hours dd { text-align: right; }
+  }
+</style>
+<style>
+  .archive { padding: calc(var(--nav) + var(--s-9)) 0 var(--s-9); min-height: 100svh; }
+  .archive h1 { margin: 0 0 var(--s-4); }
+  .archive [data-bulletin-list] h2 { margin: var(--s-8) 0 var(--s-4); font-size: var(--t-h2); }
+  .archive .linkrows { max-width: 720px; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">본문 바로가기</a>
+    <a class="nav__logo" href="index.html"><svg class="logo-mark" viewBox="0 0 1381 951" fill="currentColor" aria-hidden="true"><rect x="0" y="213" width="76" height="738" rx="38"/><rect x="154" y="325" width="75" height="514" rx="37.5"/><rect x="308" y="439" width="74" height="280" rx="37"/><rect x="462" y="361" width="73" height="434" rx="36.5"/><rect x="846" y="361" width="73" height="434" rx="36.5"/><rect x="999" y="439" width="74" height="280" rx="37"/><rect x="1152" y="325" width="75" height="514" rx="37.5"/><rect x="1305" y="213" width="76" height="738" rx="38"/><rect x="652" y="0" width="76" height="865"/><rect x="458" y="216" width="464" height="76"/></svg>한울림교회</a>
+    <div class="nav__actions"><a class="btn btn--secondary" href="index.html">홈으로</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="archive">
+    <div class="wrap">
+      <h1>주보 모아보기</h1>
+      <p>주일 주보를 최근 순서로 모았습니다. 날짜를 누르면 PDF가 열립니다.</p>
+      <div data-bulletin-list>
+        <p class="muted">주보 목록을 불러오는 중입니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="bulletins.js" defer></script>
+</body>
+</html>
