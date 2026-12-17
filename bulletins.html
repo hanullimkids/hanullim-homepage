@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>주보 모아보기: 한울림교회</title>
-<meta name="description" content="한울림교회 주일 주보를 날짜별로 모아 둔 페이지입니다. PDF로 열어 보실 수 있습니다.">
+<meta name="description" content="한울림교회 주일 주보를 날짜별로 모았습니다.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="한울림교회: 뉴욕 롱아일랜드 칼플레이스의 한인 교회">
-<meta property="og:description" content="주일 오전 9시와 11시 한국어 예배, 오후 1시 30분 영어예배(ESC).">
+<meta property="og:title" content="주보 모아보기: 한울림교회">
+<meta property="og:description" content="한울림교회 주일 주보를 날짜별로 모았습니다.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
@@ -78,6 +78,36 @@
   .kind h3 { margin: 0; font: 400 22px/30px var(--font-display); }
   .kind p { margin: 0; font-size: 16px; line-height: 26px; }
   .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; line-height: 24px; }
+  /* the sermon player: a poster that turns into the YouTube player on click */
+  .player { position: relative; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player__poster { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; display: block; width: 100%; }
+  .player__poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  .player__btn { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--accent); color: var(--accent-ink, #fff); display: grid; place-items: center; transition: transform .2s cubic-bezier(.23,1,.32,1); box-shadow: 0 10px 30px -10px rgb(0 0 0 / .5); }
+  .player__btn svg { width: 30px; height: 30px; margin-left: 4px; }
+  @media (hover: hover) { .player__poster:hover img { transform: scale(1.02); } .player__poster:hover .player__btn { transform: scale(1.06); } }
+  .player__poster:active .player__btn { transform: scale(.96); }
+  .player__meta { margin: var(--s-4) 0 0; color: var(--muted); font-size: 15px; }
+  .player__title { margin: var(--s-2) 0 0; font: 400 clamp(22px, 2.2vw, 30px)/1.35 var(--font-display); }
+  .sermon-side { display: flex; flex-direction: column; gap: var(--s-4); }
+  .sermon-head { margin-bottom: var(--s-4); }
+  .sermon-head p { max-width: 720px; }
+  .sermon-list { border-top: 1px solid var(--line); }
+  .sermon-list { margin: 0; }
+  .sermon-list li { padding: 0; }
+  .sermon-list button { all: unset; box-sizing: border-box; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); width: 100%; min-height: 60px; padding-block: var(--s-3); cursor: pointer; }
+  .sermon-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sermon-list .t { font-size: 16px; line-height: 1.45; }
+  .sermon-list .t small { display: block; color: var(--muted); font-size: 14px; }
+  .sermon-list .d { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sermon-list [aria-current="true"] .t { color: var(--accent); }
+  @media (hover: hover) { .sermon-list button:hover .t { text-decoration: underline; text-underline-offset: 4px; } }
+  .sermon-side .link { align-self: flex-start; }
+  /* the column card: the week's column image as it is printed */
+  .column-card { display: block; overflow: hidden; border: 1px solid var(--line); background: #fff; align-self: start; }
+  .column-card img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  @media (hover: hover) { .column-card:hover img { transform: scale(1.02); } }
+  @media (max-width: 1023px) { .sermon-side { margin-top: var(--s-7); } .column-card { margin-top: var(--s-7); } }
   .groups { display: grid; gap: var(--s-7); }
   .linkrows > li { padding: 0; }
   .linkrows a { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 72px; padding-block: var(--s-3); color: inherit; text-decoration: none; }
@@ -94,10 +124,24 @@
     .trio img { height: auto; aspect-ratio: 1 / 1; }
     .trio .r45 img { aspect-ratio: 4 / 3; }
     .kinds > * + * { margin-top: var(--s-7); }
-    .kind__pic img { aspect-ratio: 4 / 3; }
+
     #visit .hours, #contact .hours { grid-template-columns: 1fr auto; }
     #visit .hours dd, #contact .hours dd { text-align: right; }
   }
+</style>
+<style>
+  .nav__link[aria-current="page"] { color: var(--accent); }
+  /* sub-page header: the page title under the nav */
+  /* these sections take the height of what they hold, not a full screen */
+  main > section.page-head, main > section.page-body, main > section.compact { height: auto !important; min-height: 0 !important; }
+  main > section.compact { padding: 112px 0; }
+  main > section.compact + section.compact { padding-top: 0; }
+  @media (max-width: 639px) { main > section.compact { padding: 72px 0; } }
+  main > section.page-head { padding: calc(var(--nav) + 72px) 0 var(--s-7); }
+  .page-head h1 { margin: 0 0 var(--s-4); }
+  .page-head p { margin: 0; max-width: 640px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+  main > section.page-body { padding: 0 0 120px; }
+  .more { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
 </style>
 <style>
   .archive { padding: calc(var(--nav) + var(--s-9)) 0 var(--s-9); min-height: 100svh; }
@@ -111,9 +155,22 @@
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">본문 바로가기</a>
     <a class="nav__logo" href="index.html"><svg class="logo-mark" viewBox="0 0 1381 951" fill="currentColor" aria-hidden="true"><rect x="0" y="213" width="76" height="738" rx="38"/><rect x="154" y="325" width="75" height="514" rx="37.5"/><rect x="308" y="439" width="74" height="280" rx="37"/><rect x="462" y="361" width="73" height="434" rx="36.5"/><rect x="846" y="361" width="73" height="434" rx="36.5"/><rect x="999" y="439" width="74" height="280" rx="37"/><rect x="1152" y="325" width="75" height="514" rx="37.5"/><rect x="1305" y="213" width="76" height="738" rx="38"/><rect x="652" y="0" width="76" height="865"/><rect x="458" y="216" width="464" height="76"/></svg>한울림교회</a>
-    <div class="nav__actions"><a class="btn btn--secondary" href="index.html">홈으로</a></div>
+    <nav class="nav__links" aria-label="주 메뉴">
+      <div class="nav__item"><a class="nav__link" href="visit.html">예배 안내</a></div>
+      <div class="nav__item"><a class="nav__link" href="sermons.html">설교</a></div>
+      <div class="nav__item"><a class="nav__link" href="columns.html">목회칼럼</a></div>
+      <div class="nav__item"><a class="nav__link" href="news.html">소식·주보</a></div>
+      <div class="nav__item"><a class="nav__link" href="next.html">다음세대</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://english.hanullim.org" lang="en">English</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
+
 <main id="top">
   <section class="archive">
     <div class="wrap">
@@ -124,7 +181,44 @@
       </div>
     </div>
   </section>
+
 </main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">이번 주일, 한울림교회에서</h2><p class="t-lead">처음 오셔도 괜찮습니다. 1부 오전 9시, 2부 오전 11시.</p></div>
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=219+Westbury+Ave+Carle+Place+NY+11514">길찾기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="photos/sanctuary-1.jpg" alt="성탄축하예배에서 목장 식구들이 십자가 아래 강단에서 찬양하는 모습" loading="lazy" style="--pos: 50% 55%"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address" lang="en"><a href="https://www.google.com/maps/search/?api=1&amp;query=219+Westbury+Ave+Carle+Place+NY+11514">Westbury Ave, Carle Place</a></address>
+          <p><a class="link" href="mailto:hello@hanullim.org">hello@hanullim.org</a></p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>예배 시간</h3>
+          <dl class="hours" data-tz="America/New_York">
+            <dt data-days="sun">주일 1부</dt><dd>오전 9:00</dd>
+            <dt data-days="sun">주일 2부</dt><dd>오전 11:00</dd>
+            <dt data-days="sun">영어예배</dt><dd>오후 1:30</dd>
+            <dt data-days="tue-sat">새벽기도</dt><dd>오전 5:30</dd>
+                <dt data-days="wed">수요찬양</dt><dd>오후 8:00, 마지막 주</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 한울림교회 HANULLIM CHURCH</span>
+      </div>
+    </div>
+  </div>
+</footer>
 <script src="bulletins.js" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>
