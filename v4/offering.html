@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko" data-type="place" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>헌금 안내: 한울림교회</title>
+<meta name="description" content="한울림교회 헌금 안내: 수표, Bill Pay, Zelle.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="헌금 안내: 한울림교회">
+<meta property="og:description" content="한울림교회 헌금 안내: 수표, Bill Pay, Zelle.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f4ef">
+<!-- <link rel="canonical" href="https://hanullim.org/"> once the site moves to the church's domain -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Jost:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #fbfcfe; --p-surface: #eef2fb; --p-ink: #141414; --p-muted: #4a4d57;
+  --p-accent: #1d43c4; --p-accent-ink: #ffffff; --p-action: #1d43c4; --p-action-ink: #ffffff;
+  --p-inv-bg: #10183a; --p-inv-surface: #1a2550; --p-inv-ink: #f3f5fb; --p-inv-muted: #a9b2cf;
+  --p-inv-accent: #f3f5fb; --p-inv-accent-ink: #10183a; --p-inv-action: #f3f5fb; --p-inv-action-ink: #10183a;
+  --font-display: "Gothic A1", "Jost", sans-serif;
+  --font-text: "Gothic A1", "Jost", system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.035em;
+}
+/* design B: bulletin rules under page titles */
+.page-head h1, .archive h1 { border-bottom: 3px double var(--p-ink); padding-bottom: 14px; }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<!-- page CSS: the Korean faces, the logo, the dealt compositions (pair, trio), the address moment -->
+<style>
+  /* Korean reads best without the Latin face's tight tracking and breaks by words */
+  body, h1, h2, h3, p, li, dt, dd, address { word-break: keep-all; overflow-wrap: anywhere; }
+  .nav__logo { display: inline-flex; align-items: center; gap: var(--s-3); font-family: var(--font-display); font-size: 20px; }
+  .nav__logo .logo-mark { width: 34px; height: auto; color: var(--ink); flex: none; }
+  /* the type moment: the street and district set large, under the visit h2 */
+  .type-moment { margin: var(--s-4) 0 var(--s-6); font: var(--display-weight) clamp(40px, 5.6vw, 80px)/1.04 var(--font-display); letter-spacing: -0.03em; }
+  .type-moment a { color: inherit; text-decoration: none; }
+  /* picture-develops: the visit's one photograph, on the split's right column */
+  .develop { margin: 0; overflow: hidden; height: min(441px, var(--pl-room)); }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; } }
+  /* pair: two 4:5 photographs side by side on the right span-6, tops level with the group labels */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+  .pair a { display: block; overflow: hidden; }
+  .pair img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; max-height: calc(var(--pl-room) - 120px); object-fit: cover; }
+  /* trio: span-5 4:5, span-4 1:1, span-3 4:3, tops on one line */
+  .trio { align-items: start; margin-top: var(--s-7); }
+  .trio a { display: block; overflow: hidden; }
+  .trio img { display: block; width: 100%; height: auto; object-fit: cover; }
+  .trio img { height: min(440px, calc(var(--pl-room) - 210px)); }
+  /* the three congregations: a 4:3 photograph, a hairline, a label, the title, two lines, one link */
+  .kinds { margin-top: var(--s-7); }
+  #generations .wrap.grid { align-items: stretch; }
+  .gen-head { display: flex; flex-direction: column; gap: var(--s-4); }
+  .gen-head .rows { margin-top: auto; }
+  .kind { display: flex; flex-direction: column; gap: var(--s-3); }
+  .kind > .link { margin-top: auto; align-self: flex-start; }
+  .footer__address a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+  .kind__pic { display: block; overflow: hidden; margin-bottom: var(--s-3); }
+  .kind__pic img { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: calc(var(--pl-room) - 300px); height: auto; object-fit: cover; }
+  .kind .t-label { margin: var(--s-2) 0 0; padding-top: var(--s-3); border-top: 1px solid var(--line); color: var(--muted); }
+  .kind h3 { margin: 0; font: 400 22px/30px var(--font-display); }
+  .kind p { margin: 0; font-size: 16px; line-height: 26px; }
+  .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: 16px; line-height: 24px; }
+  /* the sermon player: a poster that turns into the YouTube player on click */
+  .player { position: relative; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .player__poster { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; display: block; width: 100%; }
+  .player__poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  .player__btn { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--accent); color: var(--accent-ink, #fff); display: grid; place-items: center; transition: transform .2s cubic-bezier(.23,1,.32,1); box-shadow: 0 10px 30px -10px rgb(0 0 0 / .5); }
+  .player__btn svg { width: 30px; height: 30px; margin-left: 4px; }
+  @media (hover: hover) { .player__poster:hover img { transform: scale(1.02); } .player__poster:hover .player__btn { transform: scale(1.06); } }
+  .player__poster:active .player__btn { transform: scale(.96); }
+  .player__meta { margin: var(--s-4) 0 0; color: var(--muted); font-size: 15px; }
+  .player__title { margin: var(--s-2) 0 0; font: 400 clamp(22px, 2.2vw, 30px)/1.35 var(--font-display); }
+  .sermon-side { display: flex; flex-direction: column; gap: var(--s-4); }
+  .sermon-head { margin-bottom: var(--s-4); }
+  .sermon-head p { max-width: 720px; }
+  .sermon-list { border-top: 1px solid var(--line); }
+  .sermon-list { margin: 0; }
+  .sermon-list li { padding: 0; }
+  .sermon-list button { all: unset; box-sizing: border-box; display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); width: 100%; min-height: 60px; padding-block: var(--s-3); cursor: pointer; }
+  .sermon-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sermon-list .t { font-size: 16px; line-height: 1.45; }
+  .sermon-list .t small { display: block; color: var(--muted); font-size: 14px; }
+  .sermon-list .d { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sermon-list [aria-current="true"] .t { color: var(--accent); }
+  @media (hover: hover) { .sermon-list button:hover .t { text-decoration: underline; text-underline-offset: 4px; } }
+  .sermon-side .link { align-self: flex-start; }
+  /* the column card: the week's column image as it is printed */
+  .column-card { display: block; overflow: hidden; border: 1px solid var(--line); background: #fff; align-self: start; }
+  .column-card img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.23,1,.32,1); }
+  @media (hover: hover) { .column-card:hover img { transform: scale(1.02); } }
+  @media (max-width: 1023px) { .sermon-side { margin-top: var(--s-7); } .column-card { margin-top: var(--s-7); } }
+  .groups { display: grid; gap: var(--s-7); }
+  .linkrows > li { padding: 0; }
+  .linkrows a { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 72px; padding-block: var(--s-3); color: inherit; text-decoration: none; }
+  .linkrows a:hover .rows__name { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 1023px) and (min-width: 640px) {
+    .trio .r45 { grid-column: auto / span 6; } .trio .r11 { grid-column: auto / span 3; } .trio .r43 { grid-column: auto / span 3; }
+    .trio img { height: 300px; }
+  }
+  @media (max-width: 639px) {
+    .pair { gap: var(--s-3); }
+    .trio { grid-template-columns: 1fr 1fr; }
+    .trio .r45 { grid-column: 1 / -1; }
+    .trio .r11, .trio .r43 { grid-column: auto / span 1; }
+    .trio img { height: auto; aspect-ratio: 1 / 1; }
+    .trio .r45 img { aspect-ratio: 4 / 3; }
+    .kinds > * + * { margin-top: var(--s-7); }
+
+    #visit .hours, #contact .hours { grid-template-columns: 1fr auto; }
+    #visit .hours dd, #contact .hours dd { text-align: right; }
+  }
+</style>
+<style>
+  .nav__link[aria-current="page"] { color: var(--accent); }
+  /* sub-page header: the page title under the nav */
+  /* these sections take the height of what they hold, not a full screen */
+  main > section.page-head, main > section.page-body, main > section.compact { height: auto !important; min-height: 0 !important; }
+  main > section.compact { padding: 112px 0; }
+  main > section.compact + section.compact { padding-top: 0; }
+  @media (max-width: 639px) { main > section.compact { padding: 72px 0; } }
+  main > section.page-head { padding: calc(var(--nav) + 72px) 0 var(--s-7); }
+  .page-head h1 { margin: 0 0 var(--s-4); }
+  .page-head p { margin: 0; max-width: 640px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+  .has-photo { position: relative; overflow: hidden; isolation: isolate; }
+  .head-photo { position: absolute; top: 0; right: 0; width: 64%; height: min(100%, 520px); z-index: -1; pointer-events: none; }
+  .head-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .32;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to bottom, #000 55%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to bottom, #000 55%, transparent 100%); mask-composite: intersect; }
+  .archive > .head-photo { height: 300px; }
+  @media (max-width: 760px) {
+    .head-photo { width: 100%; height: 100%; }
+    .head-photo img { opacity: .16; -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); mask-image: linear-gradient(to bottom, #000 30%, transparent 100%); }
+  }
+  .photo-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-4); margin-top: var(--s-7); }
+  .photo-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; }
+  @media (max-width: 760px) { .photo-row { grid-template-columns: 1fr 1fr; } .photo-row img:first-child { grid-column: 1 / -1; } }
+  main > section.page-body { padding: 0 0 120px; }
+  .more { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
+</style>
+<style>
+  .archive { padding: calc(var(--nav) + var(--s-9)) 0 var(--s-9); min-height: 100svh; }
+  .archive h1 { margin: 0 0 var(--s-4); }
+  .archive [data-bulletin-list] h2 { margin: var(--s-8) 0 var(--s-4); font-size: var(--t-h2); }
+  .archive .linkrows { max-width: 720px; }
+
+  .archive .lead { max-width: 640px; }
+  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7); margin-top: var(--s-8); }
+  .way { padding-top: var(--s-5); border-top: 1px solid var(--ink); display: flex; flex-direction: column; gap: var(--s-3); }
+  .way .t-label { color: var(--muted); margin: 0; }
+  .way h2 { margin: 0; font-size: var(--t-h3, 24px); }
+  .way p { margin: 0; font-size: 16px; line-height: 1.7; }
+  .way dl { margin: var(--s-2) 0 0; display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-4); font-size: 16px; }
+  .way dt { color: var(--muted); }
+  .way dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .way address { font-style: normal; font-size: 16px; line-height: 1.7; }
+  .notice { margin-top: var(--s-9); padding: var(--s-6) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5); }
+  .notice p { margin: 0; max-width: 640px; font-size: 17px; line-height: 1.7; }
+  .verse { margin: var(--s-9) 0 0; font: 400 clamp(22px, 2.4vw, 30px)/1.5 var(--font-display); max-width: 820px; }
+  .verse cite { display: block; margin-top: var(--s-3); font: 400 16px/1.5 var(--font-text); color: var(--muted); font-style: normal; }
+  @media (max-width: 1023px) { .ways { grid-template-columns: 1fr; gap: var(--s-7); } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">본문 바로가기</a>
+    <a class="nav__logo" href="index.html"><svg class="logo-mark" viewBox="0 0 1381 951" fill="currentColor" aria-hidden="true"><rect x="0" y="213" width="76" height="738" rx="38"/><rect x="154" y="325" width="75" height="514" rx="37.5"/><rect x="308" y="439" width="74" height="280" rx="37"/><rect x="462" y="361" width="73" height="434" rx="36.5"/><rect x="846" y="361" width="73" height="434" rx="36.5"/><rect x="999" y="439" width="74" height="280" rx="37"/><rect x="1152" y="325" width="75" height="514" rx="37.5"/><rect x="1305" y="213" width="76" height="738" rx="38"/><rect x="652" y="0" width="76" height="865"/><rect x="458" y="216" width="464" height="76"/></svg>한울림교회</a>
+    <nav class="nav__links" aria-label="주 메뉴">
+      <div class="nav__item"><a class="nav__link" href="visit.html">예배 안내</a></div>
+      <div class="nav__item"><a class="nav__link" href="sermons.html">설교</a></div>
+      <div class="nav__item"><a class="nav__link" href="columns.html">목회칼럼</a></div>
+      <div class="nav__item"><a class="nav__link" href="news.html">소식·주보</a></div>
+      <div class="nav__item"><a class="nav__link" href="next.html">다음세대</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://english.hanullim.org" lang="en">English</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="archive has-photo">
+    <div class="head-photo" aria-hidden="true"><img src="photos/giving-1.jpg" alt="" decoding="async"></div>
+    <div class="wrap">
+      <h1>헌금 안내</h1>
+      <p class="lead muted">한울림교회에 드리는 헌금은 세 가지 방법으로 하실 수 있습니다.</p>
+      <div class="ways">
+        <div class="way">
+          <p class="t-label">체크 발송 · Through Mail</p>
+          <h2>수표로 보내기</h2>
+          <p>Check(수표)를 작성해서 아래 주소로 보내시면 됩니다.</p>
+          <address>Pay to: Hanullim Presbyterian Church<br>219 Westbury Ave<br>Carle Place, NY 11514</address>
+        </div>
+        <div class="way">
+          <p class="t-label">온라인 계좌이체 · Bill Pay</p>
+          <h2>은행 Bill Pay</h2>
+          <p>거래 은행 계좌에서 교회로 정한 금액을 직접 보내는 방법입니다. 추가 비용은 없습니다.</p>
+          <dl><dt>은행</dt><dd>Bank of Hope</dd><dt>Routing #</dt><dd>122041235</dd><dt>Account #</dt><dd>83304592</dd></dl>
+        </div>
+        <div class="way">
+          <p class="t-label">Zelle® · By Phone or Online</p>
+          <h2>Zelle로 보내기</h2>
+          <p>Zelle®에 등록하시면 뱅킹 앱에서 바로 한울림교회로 보내실 수 있습니다.</p>
+          <dl><dt>받는 곳</dt><dd>hanullimch@gmail.com</dd></dl>
+        </div>
+      </div>
+      <div class="notice">
+        <p>우편이나 Bill Pay로 헌금하신 뒤에는 교회 이메일로 알려 주세요. 헌금자 누락을 막기 위한 확인 절차입니다.</p>
+        <a class="btn btn--primary" href="mailto:hello@hanullim.org?subject=%ED%97%8C%EA%B8%88%20%ED%99%95%EC%9D%B8">교회에 이메일 보내기</a>
+      </div>
+      <blockquote class="verse">“Whatever you did for one of the least of these brothers and sisters of mine, you did for me.”<cite>Matthew 25:40</cite></blockquote>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">이번 주일, 한울림교회에서</h2><p class="t-lead">처음 오셔도 괜찮습니다. 1부 오전 9시, 2부 오전 11시.</p></div>
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=219+Westbury+Ave+Carle+Place+NY+11514">길찾기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="photos/building-1.jpg" alt="성탄축하예배에서 목장 식구들이 십자가 아래 강단에서 찬양하는 모습" loading="lazy" style="--pos: 50% 55%"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address" lang="en"><a href="https://www.google.com/maps/search/?api=1&amp;query=219+Westbury+Ave+Carle+Place+NY+11514">Westbury Ave, Carle Place</a></address>
+          <p><a class="link" href="mailto:hello@hanullim.org">hello@hanullim.org</a></p>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>예배 시간</h3>
+          <dl class="hours" data-tz="America/New_York">
+            <dt data-days="sun">주일 1부</dt><dd>오전 9:00</dd>
+            <dt data-days="sun">주일 2부</dt><dd>오전 11:00</dd>
+            <dt data-days="sun">영어예배</dt><dd>오후 1:30</dd>
+            <dt data-days="tue-sat">새벽기도</dt><dd>오전 5:30</dd>
+                <dt data-days="wed">수요찬양</dt><dd>오후 8:00, 마지막 주</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 한울림교회 HANULLIM CHURCH</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="bulletins.js" defer></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

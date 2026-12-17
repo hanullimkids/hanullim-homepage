@@ -156,6 +156,20 @@
   main > section.page-body { padding: 0 0 120px; }
   .more { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-6); }
 </style>
+<style>
+  .pastors h2 { margin: 0; }
+  .pastors__lead { margin: var(--s-2) 0 var(--s-6); color: var(--muted); }
+  .pastors__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--s-6) var(--s-5); }
+  .pastor img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; display: block; margin-bottom: var(--s-4); background: var(--surface); }
+  .pastor__role { margin: 0 0 var(--s-1); font-size: 14px; color: var(--muted); letter-spacing: .02em; }
+  .pastor h3 { margin: 0 0 var(--s-3); }
+  .pastor__ko, .pastor__en { margin: 0 0 var(--s-2); font-size: 15px; line-height: 1.6; }
+  .pastor__en { color: var(--muted); }
+  .pastor__en:empty { display: none; }
+  .pastor .link { font-size: 15px; word-break: break-all; }
+  @media (max-width: 1023px) { .pastors__grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 639px) { .pastors__grid { grid-template-columns: minmax(0,1fr); gap: var(--s-6); } .pastor { display: grid; grid-template-columns: 120px minmax(0,1fr); column-gap: var(--s-4); align-items: start; } .pastor img { grid-row: 1 / span 6; margin: 0; } .pastor .link { word-break: normal; justify-self: start; } }
+</style>
 </head>
 <body>
 <header class="nav">
@@ -183,7 +197,7 @@
     <div class="head-photo" aria-hidden="true"><img src="photos/greeting-1.jpg" alt="" decoding="async"></div>
     <div class="wrap">
       <h1>예배 안내</h1>
-      <p>처음 오셔도 괜찮습니다. 예배 시간과 오시는 길을 안내해 드립니다.</p>
+      <p>처음 오셔도 괜찮습니다. 예배 시간과 오시는 길, 섬기는 목회자를 소개합니다.</p>
     </div>
   </section>
 
@@ -216,6 +230,46 @@
       <div class="pair span-6 start-7">
         <a href="visit.html#worship-h" aria-label="주일예배 성가대 찬양 사진"><img src="photos/worship-1.jpg" alt="가운을 입은 성가대가 강단 앞에서 찬양하는 주일예배" loading="lazy" style="object-position: 52% 50%"></a>
         <a href="visit.html#worship-h" aria-label="설교하는 김원재 목사 사진"><img src="photos/worship-2.jpg" alt="김원재 목사가 강대상에서 설교하는 모습" loading="lazy" style="object-position: 50% 60%"></a>
+      </div>
+    </div>
+  </section>
+  <section class="page-body pastors" id="pastors" aria-labelledby="pastors-h">
+    <div class="wrap">
+      <h2 id="pastors-h">섬기는 목회자</h2>
+      <p class="pastors__lead" lang="en">Our Pastors</p>
+      <div class="pastors__grid">
+        <article class="pastor">
+          <img src="photos/pastor-kim.jpg" alt="김원재 담임목사" loading="lazy">
+          <p class="pastor__role" lang="en">Senior Pastor</p>
+          <h3>김원재 담임목사</h3>
+          <p class="pastor__ko">장년부 담당 · 주일예배(1부, 2부) · 새벽기도회 인도(목–토) · 수요찬양예배 설교</p>
+          <p class="pastor__en" lang="en"></p>
+          <a class="link" href="mailto:Paulwjkim@hanullim.org">Paulwjkim@hanullim.org</a>
+        </article>
+        <article class="pastor">
+          <img src="photos/pastor-cha.jpg" alt="차유미 부목사" loading="lazy">
+          <p class="pastor__role" lang="en">Associate Pastor</p>
+          <h3>차유미 목사</h3>
+          <p class="pastor__ko">아동부, 목회행정 담당</p>
+          <p class="pastor__en" lang="en">Children's Ministry · General Admin Support</p>
+          <a class="link" href="mailto:kids@hanullim.org">kids@hanullim.org</a>
+        </article>
+        <article class="pastor">
+          <img src="photos/pastor-nathan.jpg" alt="Nathan Gasaway 목사" loading="lazy">
+          <p class="pastor__role" lang="en">Associate Pastor</p>
+          <h3><span lang="en">Nathan Gasaway</span></h3>
+          <p class="pastor__ko">영어회중 담당 · 주일 3부 예배</p>
+          <p class="pastor__en" lang="en">English Ministry · College Group</p>
+          <a class="link" href="mailto:Nathan@hanullim.org">Nathan@hanullim.org</a>
+        </article>
+        <article class="pastor">
+          <img src="photos/pastor-park.jpg" alt="박언약 부목사" loading="lazy">
+          <p class="pastor__role" lang="en">Associate Pastor</p>
+          <h3>박언약 목사</h3>
+          <p class="pastor__ko">중고등부, 목회행정 담당 · 수요찬양예배 찬양인도</p>
+          <p class="pastor__en" lang="en">Youth Ministry · General Admin Support</p>
+          <a class="link" href="mailto:youth@hanullim.org">youth@hanullim.org</a>
+        </article>
       </div>
     </div>
   </section>
