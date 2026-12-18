@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>이번 주 교회 소식: 한울림교회</title>
+<title>[시안 B] 이번 주 교회 소식: 한울림교회</title>
 <meta name="description" content="한울림교회 주보에 실린 이번 주 교회 소식과 일정입니다.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="이번 주 교회 소식: 한울림교회">
 <meta property="og:description" content="한울림교회 주보에 실린 이번 주 교회 소식과 일정입니다.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="../share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+<link rel="icon" href="../logo-mark.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f6f4ef">
 <!-- <link rel="canonical" href="https://hanullim.org/"> once the site moves to the church's domain -->
 <meta name="site-kind" content="other">
@@ -18,32 +18,32 @@
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Jost:wght@400;500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
 <style>
 :root {
   --p-bg: #fbfcfe; --p-surface: #eef2fb; --p-ink: #141414; --p-muted: #4a4d57;
   --p-accent: #1d43c4; --p-accent-ink: #ffffff; --p-action: #1d43c4; --p-action-ink: #ffffff;
   --p-inv-bg: #10183a; --p-inv-surface: #1a2550; --p-inv-ink: #f3f5fb; --p-inv-muted: #a9b2cf;
   --p-inv-accent: #f3f5fb; --p-inv-accent-ink: #10183a; --p-inv-action: #f3f5fb; --p-inv-action-ink: #10183a;
-  --font-display: "Gothic A1", "Jost", sans-serif;
-  --font-text: "Gothic A1", "Jost", system-ui, sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.035em;
+  --font-display: "Noto Serif KR", serif;
+  --font-text: "IBM Plex Sans KR", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
 }
 /* design B: bulletin rules under page titles */
 .page-head h1, .archive h1 { border-bottom: 3px double var(--p-ink); padding-bottom: 14px; }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<link rel="modulepreload" href="../assets/moments/moments.js">
+<link rel="modulepreload" href="../assets/moments/lib.js">
+<link rel="modulepreload" href="../assets/moments/picture-develops/moment.js">
 <!-- page CSS: the Korean faces, the logo, the dealt compositions (pair, trio), the address moment -->
 <style>
   /* Korean reads best without the Latin face's tight tracking and breaks by words */
@@ -142,6 +142,12 @@
   main > section.page-head { padding: calc(var(--nav) + 72px) 0 var(--s-7); }
   .page-head h1 { margin: 0 0 var(--s-4); }
   .page-head p { margin: 0; max-width: 640px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+  /* phone: the closing photo stays a short band, as on desktop, instead of filling a screen */
+  @media (max-width: 639px) {
+    footer.closing { height: auto !important; min-height: 0 !important; }
+    footer.closing > .wrap { display: flex !important; flex-direction: column; height: auto !important; row-gap: var(--s-8) !important; }
+    .closing__cta > .close__media { flex: none !important; height: 180px; min-height: 0 !important; }
+  }
   .has-photo { position: relative; overflow: hidden; isolation: isolate; }
   .head-photo { position: absolute; top: 0; right: 0; width: 64%; height: min(100%, 520px); z-index: -1; pointer-events: none; }
   .head-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .32;
@@ -201,7 +207,7 @@
 
 <main id="top">
   <section class="archive has-photo">
-    <div class="head-photo" aria-hidden="true"><img src="photos/family-1.jpg" alt="" decoding="async"></div>
+    <div class="head-photo" aria-hidden="true"><img src="../photos/family-1.jpg" alt="" decoding="async"></div>
     <div class="wrap">
       <h1>이번 주 교회 소식</h1>
       <p class="lead muted"><span data-news-date>최근 주보에서</span> 옮겨 온 소식입니다. 새 주보를 올리면 이 페이지도 함께 바뀝니다.</p>
@@ -228,7 +234,7 @@
         <div><h2 id="close-h">이번 주일, 한울림교회에서</h2><p class="t-lead">처음 오셔도 괜찮습니다. 1부 오전 9시, 2부 오전 11시.</p></div>
         <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=219+Westbury+Ave+Carle+Place+NY+11514">길찾기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="photos/sanctuary-1.jpg" alt="성탄축하예배에서 목장 식구들이 십자가 아래 강단에서 찬양하는 모습" loading="lazy" style="--pos: 50% 55%"></div>
+      <div class="close__media"><img src="../photos/sanctuary-1.jpg" alt="성탄축하예배에서 목장 식구들이 십자가 아래 강단에서 찬양하는 모습" loading="lazy" style="--pos: 50% 55%"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -254,8 +260,8 @@
   </div>
 </footer>
 <script src="bulletins.js" defer></script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script type="module" src="../assets/layout/layout.js"></script>
 </body>
 </html>

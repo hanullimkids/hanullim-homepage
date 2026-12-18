@@ -61,7 +61,7 @@
       } else {
         var img = box.querySelector('[data-poster]');
         if (img) {
-          var tries = ['https://i.ytimg.com/vi/' + s.id + '/hqdefault.jpg', 'photos/worship-2.jpg'];
+          var tries = ['https://i.ytimg.com/vi/' + s.id + '/hqdefault.jpg', '../photos/worship-2.jpg'];
           img.onerror = function () { var next = tries.shift(); if (next) img.src = next; else img.onerror = null; };
           img.src = 'https://i.ytimg.com/vi/' + s.id + '/maxresdefault.jpg';
           img.alt = s.title + ' 설교 영상 미리보기';
@@ -95,10 +95,12 @@
     var m = document.querySelector('[data-column-meta]'); if (m) m.textContent = dot(c.date) + ' 주일 · ' + (c.author || '김원재');
     var x = document.querySelector('[data-column-excerpt]'); if (x) x.textContent = c.excerpt || '';
   }
-  fetch('bulletins/index.json', { cache: 'no-cache' })
+  fetch('../bulletins/index.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (data) {
       var list = Array.isArray(data) ? data : (data.bulletins || []);
+      /* design B lives in v4/: shared files sit one folder up */
+      list.forEach(function (b) { if (b.file && !/^(https?:|\/)/.test(b.file)) b.file = '../' + b.file; });
       fillNews(data && data.news, list);
       fillSermons(data && data.sermons);
       fillColumns(data && data.columns);

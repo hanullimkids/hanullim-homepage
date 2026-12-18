@@ -140,6 +140,12 @@
   main > section.page-head { padding: calc(var(--nav) + 72px) 0 var(--s-7); }
   .page-head h1 { margin: 0 0 var(--s-4); }
   .page-head p { margin: 0; max-width: 640px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+  /* phone: the closing photo stays a short band, as on desktop, instead of filling a screen */
+  @media (max-width: 639px) {
+    footer.closing { height: auto !important; min-height: 0 !important; }
+    footer.closing > .wrap { display: flex !important; flex-direction: column; height: auto !important; row-gap: var(--s-8) !important; }
+    .closing__cta > .close__media { flex: none !important; height: 180px; min-height: 0 !important; }
+  }
   .has-photo { position: relative; overflow: hidden; isolation: isolate; }
   .head-photo { position: absolute; top: 0; right: 0; width: 64%; height: min(100%, 520px); z-index: -1; pointer-events: none; }
   .head-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .32;
@@ -299,7 +305,7 @@
             <li><span>새벽기도회 Zoom</span><span>접속 정보는 교회에 오시면 안내해 드립니다</span></li>
           </ul>
         </div>
-        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="photos/building-1.jpg" alt="웨스트버리 애비뉴에서 본 한울림교회 예배당 건물 정면" width="1600" height="1066" loading="lazy"></figure>
+        <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="photos/building-clean.jpg" alt="웨스트버리 애비뉴에서 본 한울림교회 예배당 건물 정면" width="1600" height="1066" loading="lazy"></figure>
       </div>
     </div>
   </section>

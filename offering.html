@@ -140,6 +140,12 @@
   main > section.page-head { padding: calc(var(--nav) + 72px) 0 var(--s-7); }
   .page-head h1 { margin: 0 0 var(--s-4); }
   .page-head p { margin: 0; max-width: 640px; color: var(--muted); font-size: 18px; line-height: 1.7; }
+  /* phone: the closing photo stays a short band, as on desktop, instead of filling a screen */
+  @media (max-width: 639px) {
+    footer.closing { height: auto !important; min-height: 0 !important; }
+    footer.closing > .wrap { display: flex !important; flex-direction: column; height: auto !important; row-gap: var(--s-8) !important; }
+    .closing__cta > .close__media { flex: none !important; height: 180px; min-height: 0 !important; }
+  }
   .has-photo { position: relative; overflow: hidden; isolation: isolate; }
   .head-photo { position: absolute; top: 0; right: 0; width: 64%; height: min(100%, 520px); z-index: -1; pointer-events: none; }
   .head-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; opacity: .32;
@@ -243,7 +249,7 @@
         <div><h2 id="close-h">이번 주일, 한울림교회에서</h2><p class="t-lead">처음 오셔도 괜찮습니다. 1부 오전 9시, 2부 오전 11시.</p></div>
         <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=219+Westbury+Ave+Carle+Place+NY+11514">길찾기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><img src="photos/building-1.jpg" alt="성탄축하예배에서 목장 식구들이 십자가 아래 강단에서 찬양하는 모습" loading="lazy" style="--pos: 50% 55%"></div>
+      <div class="close__media"><img src="photos/building-clean.jpg" alt="성탄축하예배에서 목장 식구들이 십자가 아래 강단에서 찬양하는 모습" loading="lazy" style="--pos: 50% 55%"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
