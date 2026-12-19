@@ -6,7 +6,7 @@
   --wrap:1320px; --pad:32px;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);font-size:17px;line-height:1.65}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);font-size:17px;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
 img{max-width:100%;display:block}
 a{color:var(--blue)} a:hover{color:var(--navy)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
