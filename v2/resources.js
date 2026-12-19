@@ -37,7 +37,7 @@
     list.replaceChildren();
     d.recaps.forEach(function (v) {
       var li = document.createElement('li'), a = document.createElement('a');
-      a.href = 'https://www.youtube.com/watch?v=' + v.id; a.textContent = v.title;
+      a.href = 'https://www.youtube.com/watch?v=' + v.id; a.textContent = v.title; a.target = '_blank'; a.rel = 'noopener';
       li.append(a); list.append(li);
     });
     var cover = q('[data-recap-cover]');
