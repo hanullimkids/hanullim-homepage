@@ -200,3 +200,27 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
   .card{padding:24px}
 }
 @media (prefers-reduced-motion:reduce){.bars span{animation:none}}
+
+/* 2026-12-19: header on one line, buttons top right, smaller pills; week as a list on phones */
+.site-head{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"brand nav cta";align-items:center;gap:14px 32px}
+.site-head .brand{grid-area:brand}
+.site-head .nav{grid-area:nav;justify-content:center;flex-wrap:nowrap;white-space:nowrap}
+.site-head .head-cta{grid-area:cta;flex-wrap:nowrap;gap:8px}
+.pill{padding:7px 14px;font-size:14px;white-space:nowrap}
+.hero > .site-head{width:100%}
+@media (max-width:900px){
+  .site-head{grid-template-columns:1fr auto;grid-template-areas:"brand cta" "nav nav";padding-top:18px;padding-bottom:8px}
+  .site-head .nav{justify-content:space-between;gap:10px;font-size:15px}
+  .site-head .brand{font-size:21px}
+  .pill{padding:5px 11px;font-size:13px}
+}
+@media (max-width:360px){.site-head .nav{font-size:14px;gap:6px}}
+@media (max-width:700px){
+  .week-scroll{overflow:visible}
+  .week{grid-template-columns:1fr;min-width:0;gap:0;border-bottom:1px solid var(--line)}
+  .day{display:grid;grid-template-columns:72px 1fr;column-gap:12px;row-gap:6px;align-items:start;border-top:1px solid var(--line);padding:14px 12px}
+  .day__name{grid-column:1;grid-row:1 / span 4;flex-direction:column;align-items:flex-start;gap:4px}
+  .day__name b{font-size:22px}
+  .day > span:not(.day__name){grid-column:2}
+  .day.is-today{padding:14px 12px;border-radius:14px}
+}

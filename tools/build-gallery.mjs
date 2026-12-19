@@ -3,8 +3,13 @@
 // (Google Photos → album → Share → "Create link"; photos.app.goo.gl/... or photos.google.com/share/...).
 //   { "link": "https://photos.app.goo.gl/...", "title": "성탄 축하 예배", "date": "2026-12-25", "place": "본당", "cover": 3 }
 // Only "link" is required. Without title or date they come from the album's own name.
-// "cover" is the photo number (1 = first) to use as the album cover.
+// Photo numbers count from 1, oldest photo first (the order the album shows before any are left out).
+// "cover" is the photo number to use as the album cover.
 // "hide": [5, 12] leaves those photo numbers out of the page.
+// "show": [3, 8, 21] shows only those photo numbers (photos picked by hand).
+// Albums with more than 30 photos are trimmed automatically to the good ones (tools/curate.mjs):
+// blurry, dark and repeated shots drop out, and at most 100 stay.
+// "pick": 60 changes that 100; "pick": "all" shows every photo.
 //
 // This script reads each shared album page, takes the photo addresses, sizes and dates from it,
 // and writes gallery/index.json (the album list) and gallery/albums/<id>.json (the photos of one album).
@@ -12,10 +17,14 @@
 // Run: node tools/build-gallery.mjs   (the GitHub Action runs it on every change and once a day)
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { curate } from './curate.mjs';
 
 const DIR = 'gallery';
 const OUT = `${DIR}/albums`;
 mkdirSync(OUT, { recursive: true });
+const CACHE = `${DIR}/cache`;
+mkdirSync(CACHE, { recursive: true });
+const AUTO_OVER = 30, AUTO_LIMIT = 100;
 
 const albums = JSON.parse(readFileSync(`${DIR}/albums.json`, 'utf8'));
 const oldIndex = existsSync(`${DIR}/index.json`) ? JSON.parse(readFileSync(`${DIR}/index.json`, 'utf8')) : { albums: [] };
@@ -115,10 +124,25 @@ for (const a of albums) {
   const hide = new Set((a.hide || []).map((n) => n - 1));
   // oldest first, like walking through the event; photos without a time keep their album order
   photos = photos.map((p, i) => ({ ...p, i })).sort((x, y) => (x.t ?? Infinity) - (y.t ?? Infinity) || x.i - y.i);
-  photos = photos.filter((_, i) => !hide.has(i)).map(({ u, w, h, t }) => ({ u, w, h, ...(t ? { t } : {}) }));
+  photos = photos.map(({ u, w, h, t }) => ({ u, w, h, ...(t ? { t } : {}) }));
+  const all = photos; // every photo, numbered as people count them
+  let chosen;
+  if (Array.isArray(a.show) && a.show.length) {
+    chosen = new Set(a.show.map((n) => n - 1));
+  } else if (a.pick !== 'all' && photos.length > AUTO_OVER) {
+    const cacheFile = `${CACHE}/${id}.json`;
+    const cache = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {};
+    const limit = Number.isInteger(a.pick) && a.pick > 0 ? a.pick : AUTO_LIMIT;
+    const cand = photos.map((p, i) => ({ p, i })).filter(({ i }) => !hide.has(i));
+    const r = await curate(cand.map((c) => c.p), { limit, cache });
+    writeFileSync(cacheFile, JSON.stringify(r.cache) + '\n');
+    if (r.keep) chosen = new Set(r.keep.map((k) => cand[k].i));
+  }
+  photos = photos.filter((_, i) => !hide.has(i) && (!chosen || chosen.has(i)));
+  if (!photos.length) photos = all;
   const fromName = splitName(name);
   const date = a.date || fromName.date || (photos[0]?.t ? new Date(photos[0].t).toISOString().slice(0, 10) : '');
-  const coverPhoto = photos[Math.min(Math.max((a.cover || 1) - 1, 0), photos.length - 1)];
+  const coverPhoto = a.cover ? all[Math.min(Math.max(a.cover - 1, 0), all.length - 1)] : photos[0];
   const album = {
     id,
     title: a.title || fromName.title || name || '사진',
@@ -135,6 +159,7 @@ for (const a of albums) {
 
 // albums removed from albums.json disappear from the site too
 for (const f of readdirSync(OUT)) if (f.endsWith('.json') && !keep.has(f.slice(0, -5))) unlinkSync(`${OUT}/${f}`);
+for (const f of readdirSync(CACHE)) if (f.endsWith('.json') && !keep.has(f.slice(0, -5))) unlinkSync(`${CACHE}/${f}`);
 
 out.sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
 const next = JSON.stringify({ albums: out }, null, 1) + '\n';
