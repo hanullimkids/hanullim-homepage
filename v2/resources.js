@@ -30,22 +30,25 @@
     if (z) { e.preventDefault(); var img = new Image(); img.src = z.href; img.alt = z.querySelector('img').alt; open(img); }
   });
 
-  // year-end videos from the YouTube playlist, when the site build has them
+  // year-end videos from the YouTube playlist, when the site build has them: links that open YouTube
   var list = q('[data-recaps]');
   if (list) fetch('../bulletins/index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     if (!d.recaps || !d.recaps.length) return;
     list.replaceChildren();
     d.recaps.forEach(function (v) {
-      var li = document.createElement('li');
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'vid'; b.setAttribute('data-yt', v.id);
-      var th = document.createElement('span'); th.className = 'vid__thumb';
-      var im = new Image(); im.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; im.alt = ''; im.loading = 'lazy';
-      var pl = document.createElement('span'); pl.className = 'vid__play';
-      th.append(im, pl);
-      var t = document.createElement('span'); t.className = 'vid__t'; t.textContent = v.title;
-      b.append(th, t); li.append(b); list.append(li);
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = 'https://www.youtube.com/watch?v=' + v.id; a.textContent = v.title;
+      li.append(a); list.append(li);
     });
+    var cover = q('[data-recap-cover]');
+    if (cover) { cover.href = 'https://www.youtube.com/watch?v=' + d.recaps[0].id; cover.querySelector('img').src = 'https://i.ytimg.com/vi/' + d.recaps[0].id + '/hqdefault.jpg'; }
   }).catch(function () {});
+
+  // the quiz opens in its own window
+  var win = q('[data-quiz-win]');
+  qa('[data-quiz-open]').forEach(function (b) { b.addEventListener('click', function () { win.showModal ? win.showModal() : win.setAttribute('open', ''); }); });
+  q('[data-quiz-close]').addEventListener('click', function () { win.close ? win.close() : win.removeAttribute('open'); });
+  win.addEventListener('click', function (e) { if (e.target === win) win.close(); });
 
   // the menu rail moves on by itself, and stops while someone is using it
   var rail = q('[data-rail-track]');
