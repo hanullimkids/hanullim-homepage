@@ -1,5 +1,10 @@
 // Builds the photo gallery from Google Photos shared albums.
-// People edit only gallery/albums.json: one entry per album, with the album's share link
+// The album list lives in a Google Sheet ("홈페이지 갤러리 앨범", named in gallery/source.json):
+// one row per album, with columns 앨범 링크 · 제목 · 날짜 · 장소 · 표지 사진 번호 · 보여줄 사진 · 뺄 사진 번호 · 메모.
+// Each run copies the sheet into gallery/albums.json; if the sheet can't be read, the last copy is used.
+//   보여줄 사진: empty = the good photos are picked automatically (up to 100)
+//               "전체" = every photo · "60" or "60장" = pick up to 60 · "3, 8, 20-25" = exactly these photos
+// Without a sheet, people edit gallery/albums.json directly: one entry per album, with the album's share link
 // (Google Photos → album → Share → "Create link"; photos.app.goo.gl/... or photos.google.com/share/...).
 //   { "link": "https://photos.app.goo.gl/...", "title": "성탄 축하 예배", "date": "2026-12-25", "place": "본당", "cover": 3 }
 // Only "link" is required. Without title or date they come from the album's own name.
@@ -26,7 +31,88 @@ const CACHE = `${DIR}/cache`;
 mkdirSync(CACHE, { recursive: true });
 const AUTO_OVER = 30, AUTO_LIMIT = 100;
 
-const albums = JSON.parse(readFileSync(`${DIR}/albums.json`, 'utf8'));
+// ---- the album list from the Google Sheet ----
+function parseCsv(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) {
+      if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (ch === '"') q = false;
+      else cell += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') {
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += ch;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+// "3, 8, 20-25" → [3, 8, 20, 21, 22, 23, 24, 25]
+function numbers(v) {
+  const out = [];
+  for (const part of String(v).split(/[,\s]+/)) {
+    const m = part.match(/^(\d+)(?:[-~](\d+))?$/);
+    if (!m) continue;
+    const a = +m[1], b = m[2] ? +m[2] : a;
+    for (let n = Math.min(a, b); n <= Math.max(a, b) && out.length < 5000; n++) out.push(n);
+  }
+  return out;
+}
+// 2026-12-25 · 2026. 12. 25 · 2026.12.25 · 12/25/2026
+function sheetDate(v) {
+  v = String(v).trim();
+  let m = v.match(/(20\d{2})\D+(\d{1,2})\D+(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  m = v.match(/^(\d{1,2})\/(\d{1,2})\/(20\d{2})$/);
+  if (m) return `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`;
+  return '';
+}
+async function albumsFromSheet() {
+  const src = `${DIR}/source.json`;
+  if (!existsSync(src)) return null;
+  const { sheet } = JSON.parse(readFileSync(src, 'utf8'));
+  if (!sheet) return null;
+  const r = await fetch(`https://docs.google.com/spreadsheets/d/${sheet}/export?format=csv`, { redirect: 'follow' });
+  const text = await r.text();
+  if (!r.ok || /^\s*</.test(text)) throw new Error(`HTTP ${r.status} (is the sheet shared as "anyone with the link"?)`);
+  const [head, ...rows] = parseCsv(text.replace(/^\uFEFF/, ''));
+  const col = (word) => head.findIndex((h) => h.includes(word));
+  const c = { link: col('링크'), title: col('제목'), date: col('날짜'), place: col('장소'), cover: col('표지'), show: col('보여줄'), hide: col('뺄') };
+  if (c.link < 0) throw new Error('no 앨범 링크 column');
+  const list = [];
+  for (const row of rows) {
+    const get = (k) => (c[k] >= 0 ? String(row[c[k]] ?? '').trim() : '');
+    const link = get('link');
+    if (!/^https:\/\/(photos\.app\.goo\.gl|photos\.google\.com)\//.test(link)) continue;
+    const a = { link };
+    if (get('title')) a.title = get('title');
+    if (sheetDate(get('date'))) a.date = sheetDate(get('date'));
+    if (get('place')) a.place = get('place');
+    if (numbers(get('cover'))[0]) a.cover = numbers(get('cover'))[0];
+    const show = get('show');
+    if (/^(전체|모두|all)$/i.test(show)) a.pick = 'all';
+    else if (/^\d+\s*장?$/.test(show)) a.pick = parseInt(show, 10);
+    else if (numbers(show).length) a.show = numbers(show);
+    if (numbers(get('hide')).length) a.hide = numbers(get('hide'));
+    list.push(a);
+  }
+  return list;
+}
+
+let albums;
+try {
+  albums = await albumsFromSheet();
+  if (albums) {
+    writeFileSync(`${DIR}/albums.json`, '[\n' + albums.map((a) => '  ' + JSON.stringify(a)).join(',\n') + '\n]\n');
+    console.log(`sheet: ${albums.length} albums`);
+  }
+} catch (e) {
+  console.warn(`! couldn't read the album sheet: ${e.message}. Using gallery/albums.json.`);
+}
+if (!albums) albums = JSON.parse(readFileSync(`${DIR}/albums.json`, 'utf8'));
 const oldIndex = existsSync(`${DIR}/index.json`) ? JSON.parse(readFileSync(`${DIR}/index.json`, 'utf8')) : { albums: [] };
 const oldById = Object.fromEntries((oldIndex.albums || []).map((a) => [a.id, a]));
 
