@@ -224,3 +224,34 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
   .day > span:not(.day__name){grid-column:2}
   .day.is-today{padding:14px 12px;border-radius:14px}
 }
+
+/* 목회칼럼: a letter on white paper, laid on the church's sky blue */
+.letter-desk{background:var(--sky);padding:80px 0 104px}
+.letter{--lh:38px;max-width:760px;margin:0 auto;background:var(--white);padding:52px 80px 60px;border-radius:6px;box-shadow:0 1px 2px rgb(19 35 54/.06),0 32px 64px -36px rgb(19 35 54/.38)}
+.letter__head{display:flex;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:44px;border-bottom:1.5px solid var(--blue);color:var(--blue);font-size:15px;font-weight:700}
+.letter__mark{display:inline-flex;align-items:center;gap:3px;height:18px}
+.letter__mark i{display:block;width:3px;border-radius:2px;background:var(--blue)}
+.letter__mark i:nth-child(1){height:7px}.letter__mark i:nth-child(2){height:13px}.letter__mark i:nth-child(3){height:18px}.letter__mark i:nth-child(4){height:11px}.letter__mark i:nth-child(5){height:6px}
+.letter__date{margin-left:auto;font-weight:400;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.letter__title{margin:0 0 40px;font:500 clamp(28px,3.4vw,40px)/1.32 var(--serif);letter-spacing:-.02em;color:var(--navy);text-wrap:balance}
+.letter__body{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - 1px),rgb(37 73 224/.11) calc(var(--lh) - 1px),rgb(37 73 224/.11) var(--lh));background-position:0 5px}
+.letter__body p{margin:0 0 var(--lh);font:400 19px/var(--lh) var(--serif);color:#1f2633;white-space:pre-line}
+.letter__body p:last-child{margin-bottom:0}
+.letter__body img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.letter__sign{margin:var(--lh) 0 0;text-align:right;font:500 20px/1.6 var(--serif);color:var(--navy)}
+.letter__sign:empty{display:none}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:40px auto 0}
+.pager a{display:flex;flex-direction:column;gap:6px;padding:20px 24px;background:var(--white);border-radius:14px;color:var(--ink);text-decoration:none;transition:transform .2s}
+.pager a.next{grid-column:2;text-align:right}
+.pager small{font-size:14px;color:var(--ink-soft)}
+.pager b{font:500 18px/1.45 var(--serif);color:var(--navy)}
+@media (hover:hover){.pager a:hover{transform:translateY(-2px)}.pager a:hover b{color:var(--blue)}}
+@media (max-width:640px){
+  .letter-desk{padding:28px 0 64px}
+  .letter{--lh:33px;padding:28px 22px 36px;border-radius:4px}
+  .letter__head{flex-wrap:wrap;gap:8px 10px;margin-bottom:28px;font-size:14px}
+  .letter__title{margin-bottom:28px}
+  .letter__body p{font-size:17px}
+  .letter__sign{font-size:18px}
+  .pager{grid-template-columns:1fr}.pager a.next{grid-column:auto}
+}
