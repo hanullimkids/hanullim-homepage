@@ -1,8 +1,21 @@
 {
  "albums": [
   {
+   "id": "c347cd6b97",
+   "title": "추수감사주일",
+   "date": "2026-11-22",
+   "place": "",
+   "count": 39,
+   "cover": {
+    "u": "https://lh3.googleusercontent.com/pw/AP1GczO5nG5qPrTHoNskWYRFioZxwazKd0Zgo7F8HpBXRIFYUN-G0diYP9L7WNxP4_FMZyX0o-h_T9TPmLspU3s3sqhgHUa2MSWGdFW7M8OJNoowU6AhguWD",
+    "w": 5760,
+    "h": 3840
+   },
+   "link": "https://photos.app.goo.gl/JQKzPpibYGB2nNk26"
+  },
+  {
    "id": "d982bc8841",
-   "title": "111526 독서토론회",
+   "title": "독서토론회",
    "date": "2026-11-15",
    "place": "",
    "count": 4,
@@ -15,7 +28,7 @@
   },
   {
    "id": "da14c8e0e8",
-   "title": "103126 홀리윈&찬양의밤",
+   "title": "홀리윈&찬양의밤",
    "date": "2026-10-31",
    "place": "",
    "count": 41,
@@ -28,7 +41,7 @@
   },
   {
    "id": "7b1cad763f",
-   "title": "102526 새가족 신동대, 원선경",
+   "title": "새가족 신동대, 원선경",
    "date": "2026-10-25",
    "place": "",
    "count": 8,
@@ -40,21 +53,8 @@
    "link": "https://photos.app.goo.gl/Zjvna9udGb526VLd9"
   },
   {
-   "id": "c347cd6b97",
-   "title": "112226 추수감사주일",
-   "date": "2026-10-25",
-   "place": "",
-   "count": 39,
-   "cover": {
-    "u": "https://lh3.googleusercontent.com/pw/AP1GczO5nG5qPrTHoNskWYRFioZxwazKd0Zgo7F8HpBXRIFYUN-G0diYP9L7WNxP4_FMZyX0o-h_T9TPmLspU3s3sqhgHUa2MSWGdFW7M8OJNoowU6AhguWD",
-    "w": 5760,
-    "h": 3840
-   },
-   "link": "https://photos.app.goo.gl/JQKzPpibYGB2nNk26"
-  },
-  {
    "id": "1c349662f5",
-   "title": "092726 기도사역네트워크 5기 워크샵",
+   "title": "기도사역네트워크 5기 워크샵",
    "date": "2026-09-27",
    "place": "",
    "count": 2,
@@ -67,7 +67,7 @@
   },
   {
    "id": "d9f2df098b",
-   "title": "092026 새신자 이재순,성백성",
+   "title": "새신자 이재순,성백성",
    "date": "2026-09-20",
    "place": "",
    "count": 25,
@@ -80,7 +80,7 @@
   },
   {
    "id": "c80baa3af0",
-   "title": "082126 중고등부 Lock-in",
+   "title": "중고등부 Lock-in",
    "date": "2026-08-21",
    "place": "",
    "count": 49,
@@ -93,10 +93,10 @@
   },
   {
    "id": "7862aabc02",
-   "title": "081326 Vbs",
-   "date": "2026-08-07",
+   "title": "Vbs",
+   "date": "2026-08-13",
    "place": "",
-   "count": 300,
+   "count": 845,
    "cover": {
     "u": "https://lh3.googleusercontent.com/pw/AP1GczMZRj4Z7skN8-kgK_XxacdTxUDwIn1GRmnc0rhhT1mxU5c5c_ar81O2I35t-RWxX8L-TSoKddUC4Zx7gF1ShDXunLDMrOG8Vxfx0BPRIzwcdzfZMleZ",
     "w": 1080,
@@ -106,7 +106,7 @@
   },
   {
    "id": "730c727385",
-   "title": "071926 새신자, 박미애성도세례식",
+   "title": "새신자, 박미애성도세례식",
    "date": "2026-07-19",
    "place": "",
    "count": 16,
@@ -119,7 +119,7 @@
   },
   {
    "id": "f8da3c66ae",
-   "title": "062126 아동부 졸업식",
+   "title": "아동부 졸업식",
    "date": "2026-06-21",
    "place": "",
    "count": 91,
@@ -132,7 +132,7 @@
   },
   {
    "id": "1163501e43",
-   "title": "061426 임직식",
+   "title": "임직식",
    "date": "2026-06-14",
    "place": "",
    "count": 110,
@@ -145,10 +145,10 @@
   },
   {
    "id": "8fd4cc1f27",
-   "title": "060726 Hanullim picnic",
+   "title": "Hanullim picnic",
    "date": "2026-06-07",
    "place": "",
-   "count": 300,
+   "count": 303,
    "cover": {
     "u": "https://lh3.googleusercontent.com/pw/AP1GczNh7FFGu4skAD_srHjfw21TJmJN7spROxFjIStj1-hejJsaEcAc7u31iV3qwnh9OIH5CxFChHuykS5y7mzpACMV2ZH-lTx96ivORfcU6MbsuVmcwqT_",
     "w": 3024,
@@ -158,7 +158,7 @@
   },
   {
    "id": "920f002327",
-   "title": "051026 어버이주일",
+   "title": "어버이주일",
    "date": "2026-05-10",
    "place": "",
    "count": 72,
@@ -171,7 +171,7 @@
   },
   {
    "id": "666984901b",
-   "title": "050326 어린이주일",
+   "title": "어린이주일",
    "date": "2026-05-03",
    "place": "",
    "count": 4,
@@ -184,7 +184,7 @@
   },
   {
    "id": "d925e03514",
-   "title": "042626 케냐선교사초청주일",
+   "title": "케냐선교사초청주일",
    "date": "2026-04-26",
    "place": "",
    "count": 2,
@@ -197,8 +197,8 @@
   },
   {
    "id": "8305682e73",
-   "title": "040526 부부의삶",
-   "date": "2026-04-11",
+   "title": "부부의삶",
+   "date": "2026-04-05",
    "place": "",
    "count": 1,
    "cover": {
@@ -210,7 +210,7 @@
   },
   {
    "id": "c07d2772bd",
-   "title": "033026 성주간저녁기도회",
+   "title": "성주간저녁기도회",
    "date": "2026-03-30",
    "place": "",
    "count": 41,
@@ -223,7 +223,7 @@
   },
   {
    "id": "15bb90bf02",
-   "title": "030126 영어첫예배",
+   "title": "영어첫예배",
    "date": "2026-03-01",
    "place": "",
    "count": 91,
@@ -236,8 +236,8 @@
   },
   {
    "id": "16816720b7",
-   "title": "020826 생명의삶 수료식 & 새가족등록",
-   "date": "2026-02-26",
+   "title": "생명의삶 수료식 & 새가족등록",
+   "date": "2026-02-08",
    "place": "",
    "count": 5,
    "cover": {
@@ -249,8 +249,8 @@
   },
   {
    "id": "850923753c",
-   "title": "011626 말씀집회",
-   "date": "2026-01-18",
+   "title": "말씀집회",
+   "date": "2026-01-16",
    "place": "",
    "count": 24,
    "cover": {
@@ -262,7 +262,7 @@
   },
   {
    "id": "4f93f3af03",
-   "title": "011526 목회자세미나",
+   "title": "목회자세미나",
    "date": "2026-01-15",
    "place": "",
    "count": 7,
