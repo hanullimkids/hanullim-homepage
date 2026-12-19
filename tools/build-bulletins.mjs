@@ -3,12 +3,14 @@
 // A file without a date in its name uses the date it was first added to git.
 // An uploaded PDF replaces an archive entry of the same date.
 // It also reads the newest bulletin's 교회소식 and 교회일정 pages, so the news page updates by itself,
-// turns the pastor's columns in columns/ (2026-12-20.docx, or 2026-12-20 제목.txt) into columns/all.json,
+// turns the pastor's columns into columns/all.json — from each bulletin PDF's 목회칼럼 panel by itself,
+// or from a file in columns/ (2026-12-20.docx, or 2026-12-20 제목.txt), which wins when both exist,
 // and reads the newest sermons from the church's YouTube 주일 설교 playlist.
 // Run: node tools/build-bulletins.mjs   (the GitHub Action runs it on every upload)
 import { readdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { readPanels, newsFromPanels, columnFromPanels, makeJoiner } from './bulletin-pdf.mjs';
 
 const dir = 'bulletins';
 const files = readdirSync(dir).filter((f) => f.toLowerCase().endsWith('.pdf'));
@@ -106,6 +108,13 @@ const newest = uploaded.slice().sort(byDate)[0];
 if (newest) {
   try {
     news = await readNews(`${dir}/${newest.name}`, newest.date);
+    if (!news.items.length && !news.schedule.length) {
+      // the folded print bulletin: notices and schedule sit in panels, not on pages of their own
+      const pdfjs = await loadPdfjs();
+      const pages = await readPanels(pdfjs, new Uint8Array(readFileSync(`${dir}/${newest.name}`)));
+      news = { date: newest.date, ...newsFromPanels(pages, joinLines) };
+      news.items = news.items.map((t) => t.replace(/『\s+/g, '『').replace(/\s+』/g, '』'));
+    }
     if (!news.items.length && !news.schedule.length) news = null;
   } catch (e) {
     console.warn('news: could not read', newest.name, e.message);
@@ -167,6 +176,24 @@ for (const f of colFiles) {
 // columns/archive.json: the earlier columns, already as text (an uploaded file of the same date replaces one)
 const colArchive = existsSync(`${colDir}/archive.json`) ? JSON.parse(readFileSync(`${colDir}/archive.json`, 'utf8')) : [];
 for (const c of colArchive) if (!colByDate.has(c.date)) colByDate.set(c.date, c);
+
+// a bulletin PDF with no column text for its date: read the 목회칼럼 panel of the bulletin itself
+const needColumn = uploaded.filter((b) => !colByDate.get(b.date)?.paragraphs);
+if (needColumn.length) {
+  try {
+    const pdfjs = await loadPdfjs();
+    const corpus = [...colByDate.values()].filter((c) => c.paragraphs).map((c) => c.paragraphs.join('\n')).join('\n');
+    const glue = makeJoiner(corpus);
+    for (const b of needColumn) {
+      try {
+        const col = columnFromPanels(await readPanels(pdfjs, new Uint8Array(readFileSync(`${dir}/${b.name}`))), glue);
+        if (!col || !col.paragraphs.length) continue;
+        colByDate.set(b.date, { date: b.date, title: col.title, author: col.author || (titles[b.date] || {}).author || '김원재', paragraphs: col.paragraphs, from: 'bulletin' });
+        console.log(`column from ${b.name} (${col.at}): ${col.title}`);
+      } catch (e) { console.warn('column: could not read', b.name, e.message); }
+    }
+  } catch (e) { console.warn('column: pdf reader unavailable,', e.message); }
+}
 const columnsFull = [...colByDate.values()].sort(byDate);
 const excerpt = (c) => { const t = (c.paragraphs || []).join(' ').replace(/\s+/g, ' '); return t.length > 150 ? t.slice(0, 150).replace(/\s+\S*$/, '') + '…' : t; };
 const columns = columnsFull.map((c) => ({ date: c.date, title: c.title, author: c.author, ...(c.paragraphs ? { excerpt: excerpt(c) } : { file: c.file }) }));

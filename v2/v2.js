@@ -137,8 +137,9 @@
       document.title = name + ' | 한울림교회 목회칼럼';
       q('[data-col-title]').textContent = name;
       var sign = q('[data-col-sign]');
-      q('[data-col-meta]').textContent = sign ? dot(c.date) + ' 주일' : dot(c.date) + ' 주일 · ' + who + (who === '김원재' ? ' 목사' : '');
-      if (sign) sign.textContent = who + (who === '김원재' ? ' 목사' : '');
+      var role = { '김원재': ' 목사', '차유미': ' 목사', 'Nathan Gasaway': ' 목사', '박언약': ' 전도사' }[who] || '';
+      q('[data-col-meta]').textContent = sign ? dot(c.date) + ' 주일' : dot(c.date) + ' 주일 · ' + who + role;
+      if (sign) sign.textContent = who + role;
       body.replaceChildren();
       if (c.paragraphs) c.paragraphs.forEach(function (p) { body.appendChild(el('p', null, p)); });
       else if (c.file) { var img = el('img'); img.src = abs(c.file); img.alt = '목회칼럼 「' + name + '」 전문'; body.appendChild(img); }

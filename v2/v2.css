@@ -255,3 +255,17 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
   .letter__sign{font-size:18px}
   .pager{grid-template-columns:1fr}.pager a.next{grid-column:auto}
 }
+
+/* 자료실 */
+a.res{text-decoration:none;color:var(--ink);transition:border-color .2s}
+a.res:hover{border-color:var(--blue)}
+.res__go{margin-top:auto;font-weight:700;color:var(--blue)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.vcard{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
+.vcard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--sky);display:block;margin-bottom:8px}
+.vcard__t{font:500 20px/1.35 var(--serif);color:var(--navy)}
+.vcard:hover .vcard__t{color:var(--blue)}
+.daniel{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;align-items:start}
+.daniel__intro{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.daniel__intro p{margin:0;font-size:18px;line-height:1.85}
+@media (max-width:900px){.daniel{grid-template-columns:1fr}}
