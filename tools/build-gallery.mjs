@@ -27,38 +27,74 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 // lh3 addresses take a size suffix: =w800-h600-c crops, =w1600-h1600 keeps the shape
 const base = (u) => u.replace(/=[^/]*$/, '');
 
-function parseAlbum(html) {
-  const photos = [];
-  const seen = new Set();
+// photo entries look like ["AF1Qip…",["https://lh3…",width,height,…],takenMs,"…",tzOffsetMs,…]
+function photosIn(text, photos, seen) {
   const re = /\["(AF1Qip[\w-]+)",\["(https:\/\/lh3\.googleusercontent\.com\/pw\/[^"]+)",(\d+),(\d+)/g;
   let m;
-  while ((m = re.exec(html))) {
+  while ((m = re.exec(text))) {
     if (seen.has(m[1])) continue;
     seen.add(m[1]);
-    const after = html.slice(re.lastIndex, re.lastIndex + 400);
+    const after = text.slice(re.lastIndex, re.lastIndex + 400);
     const t = after.match(/\],(1\d{12}),"[\w-]+",(-?\d+),/); // taken time (ms) and its time-zone offset
     photos.push({ u: base(m[2]), w: +m[3], h: +m[4], t: t ? Number(t[1]) + Number(t[2]) : null });
   }
-  const og = (html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '';
-  const title = og.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s*·\s*[^·]*$/, '').trim();
-  return { title, photos };
 }
 
-// "2026.11.30 ATS 정기 총회 @ 한울림 교회" → date and the rest
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+
+// "2026.11.30 ATS 정기 총회 @ 한울림 교회" or "112226 추수감사주일" (month day year) → date and the rest
 function splitName(name) {
-  const m = name.match(/(20\d{2})[-._ /]?(\d{1,2})[-._ /]?(\d{1,2})/);
-  const date = m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : null;
-  let title = name.replace(m ? m[0] : '', '').trim();
+  let date = null, title = name.trim();
+  let m = title.match(/(20\d{2})[-._ /]?(\d{1,2})[-._ /]?(\d{1,2})/);
+  if (m) {
+    date = `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+    title = title.replace(m[0], '').trim();
+  } else if ((m = title.match(/^(\d{2})(\d{2})(\d{2})(?=\s|$)/)) && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31) {
+    date = `20${m[3]}-${m[1]}-${m[2]}`;
+    title = title.slice(6).trim();
+  }
   let place = '';
   const at = title.split(/\s+@\s+/);
   if (at.length > 1) { title = at[0].trim(); place = at.slice(1).join(' @ ').trim(); }
   return { date, title, place };
 }
 
+// A shared album page holds the first 300 photos; the rest come 300 at a time from the
+// same call the Google Photos page makes when you scroll (snAcKc).
 async function load(link) {
   const r = await fetch(link, { headers: { 'user-agent': UA, 'accept-language': 'ko,en;q=0.8' }, redirect: 'follow' });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return parseAlbum(await r.text());
+  const html = await r.text();
+  const photos = [], seen = new Set();
+  photosIn(html, photos, seen);
+  let name = decode((html.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || '').replace(/\s*·\s*[^·]*$/, '').trim();
+  let token = null;
+  try {
+    const d = JSON.parse(html.match(/AF_initDataCallback\(\{key: 'ds:1',[^]*?data:([^]*?), sideChannel: \{\}\}\);<\/script>/)[1]);
+    token = typeof d[2] === 'string' ? d[2] : null;
+    if (d[3] && typeof d[3][1] === 'string' && d[3][1].trim()) name = d[3][1].trim();
+  } catch {}
+  const u = new URL(r.url);
+  const id = u.pathname.split('/').pop(), key = u.searchParams.get('key');
+  for (let page = 0; token && page < 40; page++) {
+    try {
+      const body = 'f.req=' + encodeURIComponent(JSON.stringify([[['snAcKc', JSON.stringify([id, token, null, key]), null, 'generic']]]));
+      const res = await fetch('https://photos.google.com/_/PhotosUi/data/batchexecute?rpcids=snAcKc&rt=c', {
+        method: 'POST', body,
+        headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded;charset=UTF-8', origin: 'https://photos.google.com', referer: r.url },
+      });
+      const t = await res.text();
+      const s = t.match(/\["wrb\.fr","snAcKc","((?:\\.|[^"\\])*)"/);
+      if (!res.ok || !s) throw new Error(`HTTP ${res.status}`);
+      const inner = JSON.parse(JSON.parse('"' + s[1] + '"'));
+      photosIn(JSON.stringify(inner[1] || []), photos, seen);
+      token = typeof inner[2] === 'string' ? inner[2] : null;
+    } catch (e) {
+      console.warn(`  (only the first ${photos.length} photos of ${name}: ${e.message})`);
+      break;
+    }
+  }
+  return { title: name, photos };
 }
 
 const out = [];
