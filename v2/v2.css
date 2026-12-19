@@ -386,3 +386,21 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
 .quiz-win__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
 .quiz-win__close{position:sticky;top:0}
 @media (max-width:640px){.quiz-win{padding:20px 16px 28px;border-radius:18px}}
+
+/* bottom menu: small line icons with a word under each */
+.foot-icons{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px 6px;font-size:13px;flex:1 1 560px;max-width:760px}
+.foot-icons a{display:flex;flex-direction:column;align-items:center;gap:7px;color:inherit;text-decoration:none;opacity:.88;text-align:center;line-height:1.2;white-space:nowrap}
+.foot-icons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.foot-icons a:hover{opacity:1}
+.foot-icons a:hover svg{transform:translateY(-2px)} .foot-icons svg{transition:transform .2s}
+@media (max-width:900px){.foot-icons{grid-template-columns:repeat(6,minmax(0,1fr));max-width:none;gap:22px 4px;font-size:12.5px}}
+/* with a mouse: icons only, the word shows on hover */
+@media (hover:hover) and (pointer:fine){
+  .foot-icons{grid-template-columns:repeat(12,44px);gap:10px;justify-content:end;max-width:none}
+  .foot-icons a{position:relative;width:44px;height:44px;justify-content:center;border-radius:50%;transition:background .2s}
+  .foot-icons a:hover,.foot-icons a:focus-visible{background:rgb(255 255 255/.14)}
+  .foot-icons span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);padding:5px 10px;border-radius:8px;background:var(--white);color:var(--navy);font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+  .foot-icons a:hover span,.foot-icons a:focus-visible span{opacity:1;transform:translate(-50%,0)}
+  .foot-icons a:hover svg{transform:none}
+}
+@media (hover:hover) and (pointer:fine) and (max-width:900px){.foot-icons{grid-template-columns:repeat(6,44px);justify-content:start}}
