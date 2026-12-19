@@ -168,7 +168,47 @@
     }).catch(function () {});
   }
 
+  // 스크롤하면 아래에서 떠오르기: blocks rise into place as they come into view,
+  // and the 울림 bars start growing from the bottom only once they are on screen.
+  // The page head adds html.rv before anything is drawn; without this script it is removed again.
+  var io = null;
+  function gridLike(e) {
+    if (e.children.length < 2) return false;
+    if (e.tagName === 'SECTION') return true;
+    var s = getComputedStyle(e);
+    return s.display.indexOf('grid') >= 0 || (s.display.indexOf('flex') >= 0 && s.flexWrap === 'wrap' && s.flexDirection.indexOf('row') === 0) || /^(UL|OL)$/.test(e.tagName);
+  }
+  function mark(e, i, depth) {
+    if (e.hasAttribute('data-rv') || (e.parentElement && e.parentElement.closest('[data-rv]')) || /^(SCRIPT|STYLE|DIALOG|TEMPLATE)$/.test(e.tagName) || e.hidden) return;
+    if (depth < 3 && gridLike(e)) { Array.prototype.forEach.call(e.children, function (c, j) { mark(c, j, depth + 1); }); return; }
+    e.setAttribute('data-rv', '');
+    e.style.setProperty('--rv-d', Math.min(i, 6) * 70 + 'ms');
+    io.observe(e);
+  }
+  function reveal(scope) {
+    if (!document.documentElement.classList.contains('rv')) return;
+    if (!io) {
+      if (!('IntersectionObserver' in window)) { document.documentElement.classList.remove('rv'); return; }
+      io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }
+    var first = q('section');
+    var sections = scope ? [scope] : qa('section, footer');
+    Array.prototype.forEach.call(sections, function (s) {
+      if (!scope && (s === first || s.classList.contains('page-hero'))) return;
+      Array.prototype.forEach.call(s.children, function (c, i) { mark(c, i, 0); });
+    });
+    qa('.bars').forEach(function (b) { if (!b.classList.contains('is-in')) io.observe(b); });
+  }
+  window.hanullimReveal = function (scope) {
+    if (scope) Array.prototype.forEach.call(scope.querySelectorAll('[data-rv]'), function (e) { e.removeAttribute('data-rv'); });
+    reveal(scope);
+  };
+  window.rvReady = true;
+
   document.addEventListener('DOMContentLoaded', function () {
+    reveal();
     today(); tabs(); columnReader();
     if (!q('[data-player],[data-news-list],[data-news-schedule],[data-bulletin-list],[data-bulletin-latest],[data-column-card]')) return;
     fetch(ROOT + 'bulletins/index.json', { cache: 'no-cache' })
