@@ -1,0 +1,35 @@
+name: Update photo gallery
+
+on:
+  push:
+    paths:
+      - "gallery/albums.json"
+      - "tools/build-gallery.mjs"
+  schedule:
+    - cron: "41 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-gallery.mjs
+      - name: Commit the gallery
+        run: |
+          git config user.name "gallery-bot"
+          git config user.email "gallery-bot@users.noreply.github.com"
+          git add -A gallery
+          git diff --cached --quiet || git commit -m "Update photo gallery"
+          git pull --rebase
+          git push
