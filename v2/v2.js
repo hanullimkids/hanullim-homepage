@@ -100,22 +100,25 @@
       var d = a.querySelector('[data-bulletin-date]'); if (d) d.textContent = kdate(list[0].date) + ' 주보';
     });
     var box = q('[data-bulletin-list]'); if (!box || !list.length) return;
-    box.replaceChildren();
-    var year = null, ul = null;
-    list.forEach(function (b) {
-      var y = b.date.slice(0, 4);
-      if (y !== year) {
-        year = y;
-        var h = el('h2', 'h3', y + '년'); h.style.margin = '48px 0 16px';
-        box.appendChild(h);
-        ul = el('ul', 'rows'); box.appendChild(ul);
-      }
-      var li = el('li'), a = el('a');
-      a.href = abs(b.file);
-      a.appendChild(el('span', 'row__t', kdate(b.date) + ' 주보'));
-      a.appendChild(el('span', 'row__v', 'PDF 열기'));
-      li.appendChild(a); ul.appendChild(li);
-    });
+    // one year at a time, picked with the year buttons (there are bulletins from 2014 on)
+    var years = [];
+    list.forEach(function (b) { var y = b.date.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
+    var chips = el('div', 'chips'), ul = el('ul', 'rows');
+    chips.style.margin = '8px 0 28px';
+    function show(y) {
+      ul.replaceChildren();
+      list.filter(function (b) { return b.date.slice(0, 4) === y; }).forEach(function (b) {
+        var li = el('li'), a = el('a');
+        a.href = abs(b.file);
+        a.appendChild(el('span', 'row__t', kdate(b.date) + ' 주보'));
+        a.appendChild(el('span', 'row__v', 'PDF 열기'));
+        li.appendChild(a); ul.appendChild(li);
+      });
+      chips.querySelectorAll('button').forEach(function (c) { c.setAttribute('aria-pressed', c.textContent === y + '년' ? 'true' : 'false'); });
+    }
+    years.forEach(function (y) { var c = el('button', null, y + '년'); c.type = 'button'; c.addEventListener('click', function () { show(y); }); chips.appendChild(c); });
+    box.replaceChildren(chips, ul);
+    show(years[0]);
   }
 
   function columnTeaser(cols) {

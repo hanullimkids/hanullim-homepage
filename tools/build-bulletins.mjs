@@ -224,6 +224,25 @@ try {
   console.warn('sermons: kept the previous list,', e.message);
 }
 
-const out = { news, sermons, columns, bulletins: list.map(({ date, file }) => ({ date, file })) };
+// ---- recaps: the year-end video playlist for 자료실 (paste the playlist id between the quotes) ----
+const RECAP_PLAYLIST = '';
+let recaps = previous.recaps || [];
+if (RECAP_PLAYLIST) {
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=${RECAP_PLAYLIST}`);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const xml = await res.text();
+    const un = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    const got = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => ({
+      id: (m[1].match(/<yt:videoId>([^<]+)</) || [])[1],
+      title: un((m[1].match(/<title>([^<]*)</) || [])[1] || ''),
+    })).filter((v) => v.id);
+    if (got.length) recaps = got; // playlist order, as set in YouTube
+  } catch (e) {
+    console.warn('recaps: kept the previous list,', e.message);
+  }
+}
+
+const out = { news, sermons, recaps, columns, bulletins: list.map(({ date, file }) => ({ date, file })) };
 writeFileSync(`${dir}/index.json`, JSON.stringify(out, null, 2) + '\n');
 console.log(`bulletins/index.json: ${list.length} bulletins, latest ${list[0]?.date ?? 'none'}, news ${news ? news.items.length + ' items' : 'none'}, ${sermons.length} sermons, ${columns.length} columns`);
