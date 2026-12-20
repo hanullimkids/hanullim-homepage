@@ -51,7 +51,7 @@
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('aria-controls')); }); });
     var h = location.hash.slice(1);
-    if (h === 'kids' || h === 'yg') { pick(h); var t = document.getElementById('ministries'); if (t) t.scrollIntoView(); }
+    if (h === 'kids' || h === 'yg' || h === 'yam') { pick(h); var t = document.getElementById('ministries'); if (t) t.scrollIntoView(); }
   }
 
   function sermons(list) {

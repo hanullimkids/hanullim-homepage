@@ -685,3 +685,48 @@ main > .section--sky:first-child{margin-top:0}
 .letter-desk{background:url(../photos/bg-book-light.jpg) center/cover no-repeat fixed}
 .letter-desk::before{background:rgb(255 255 255/.18)}
 @media (max-width:900px),(hover:none){.letter-desk{background-attachment:scroll;background-size:auto 100vh;background-position:center top;background-repeat:repeat-y}}
+
+/* 주일 예배 boxes: only as tall as their content, tighter inside */
+.sun{align-items:start;gap:16px}
+.sun__slot{padding:20px 22px 8px}
+.sun__time{font-size:38px;margin-bottom:12px}
+.sun__time span{margin-bottom:6px;font-size:14px}
+.sun__list li{padding:10px 0 12px;gap:2px}
+.sun__name{font-size:18px}
+.sun-band::before{background:linear-gradient(180deg,rgb(19 35 54/.78),rgb(19 35 54/.88))}
+@media (max-width:900px){.sun__time{font-size:34px}}
+.sun-band::before{background:linear-gradient(180deg,rgb(19 35 54/.5),rgb(19 35 54/.72))}.sun-band__bg{object-position:center 70%}
+
+/* 다음세대: three ministries, same size */
+.ng3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ng3__card{display:flex;flex-direction:column;gap:10px;padding:22px 22px 28px;border-radius:24px;text-decoration:none}
+.ng3__card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;display:block;margin-bottom:8px}
+.ng3__tag{font-size:14px;font-weight:700;opacity:.75}
+.ng3__t{font:700 30px/1.2 var(--serif);letter-spacing:-.02em}
+.ng3__d{font-size:16px;line-height:1.65}
+.ng3--kids{background:var(--yellow);color:var(--navy)!important}
+.ng3--yg{background:#fff;color:var(--ink)!important;border:1px solid #DADADA}
+.ng3--yg .ng3__d{color:var(--ink-soft)}
+.ng3--yam{background:var(--navy);color:#fff!important}
+.ng3--yam .ng3__d{color:var(--pale)}
+.ng3__card:hover .ng3__t{text-decoration:underline;text-underline-offset:5px}
+@media (max-width:900px){.ng3{grid-template-columns:1fr}.ng3__card img{aspect-ratio:16/10}}
+
+/* YAM 소개 */
+.yam{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+.yam__eyebrow{margin:0 0 6px;color:var(--blue);font-weight:700;font-size:15px}
+.yam__title{margin:0 0 18px;font:700 34px/1.25 var(--serif);color:var(--navy)}
+.yam__text > p{font-size:17px;line-height:1.85;color:var(--ink-soft)}
+.yam__facts{list-style:none;padding:0;margin:24px 0 28px;border-top:1px solid var(--line)}
+.yam__facts li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.yam__facts b{color:var(--navy)}
+.yam__photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yam__photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.yam__photos img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.btn--line{border:1.5px solid var(--navy);color:var(--navy)!important;background:transparent}
+@media (max-width:900px){.yam{grid-template-columns:1fr;gap:28px}}
+
+/* keep heads in frame: YG photo anchored to the top, Starkids to the bottom */
+.ng3--yg img{object-position:center top}
+.ng3--kids img{object-position:center bottom}
+@media (max-width:900px){.ng3__card img{aspect-ratio:4/3}}
