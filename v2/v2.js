@@ -50,8 +50,16 @@
       });
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('aria-controls')); }); });
-    var h = location.hash.slice(1);
-    if (h === 'kids' || h === 'yg' || h === 'yam') { pick(h); var t = document.getElementById('ministries'); if (t) t.scrollIntoView(); }
+    function fromHash() {
+      var h = location.hash.slice(1);
+      if (h === 'kids' || h === 'yg' || h === 'yam') { pick(h); var t = document.getElementById('ministries'); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+    }
+    fromHash();
+    addEventListener('hashchange', fromHash);
+    // a card that points at the tab already in the address bar still opens it
+    qa('a[href="#kids"], a[href="#yg"], a[href="#yam"]').forEach(function (a) {
+      a.addEventListener('click', function () { if (location.hash === a.getAttribute('href')) fromHash(); });
+    });
   }
 
   function sermons(list) {
