@@ -649,3 +649,39 @@ main > .section--sky:first-child{margin-top:0}
 .menu__group .menu__links a{font-size:clamp(16px,4.3vw,20px);line-height:1.3}
 @media (max-width:360px){.menu__group a.menu__title{font-size:27px}.menu__group .menu__links a{font-size:16px}}
 .menu__groups{gap:32px;padding-top:28px}
+
+/* 예배: 주일 예배 by time, on a dark photo band */
+.sun-band{position:relative;overflow:hidden;isolation:isolate;margin-top:112px;padding:96px 0 104px;color:#fff}
+.sun-band__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.sun-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(19 35 54/.86),rgb(19 35 54/.92))}
+.sun-band .h2{color:#fff}.sun-band .note{color:var(--pale)}
+.sun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.sun__slot{padding:28px 28px 30px;border-radius:20px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);backdrop-filter:blur(2px)}
+.sun__time{margin:0 0 20px;font:700 48px/1 var(--sans);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.sun__time span{display:block;margin-bottom:8px;font-size:15px;font-weight:700;letter-spacing:0;color:var(--yellow)}
+.sun__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sun__list li{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid rgb(255 255 255/.18)}
+.sun__name{font-size:19px;font-weight:700}
+.sun__place{font-size:15px;color:var(--pale)}
+@media (max-width:900px){.sun{grid-template-columns:1fr}.sun-band{margin-top:80px;padding:64px 0 72px}.sun__time{font-size:40px}}
+
+/* 처음 오신다면: warm band with white cards (예배 page and home) */
+.first-warm{padding-bottom:104px;margin-top:112px}
+.first-warm .card--line{background:rgb(255 255 255/.92);border-color:rgb(120 90 60/.12)}
+.welcome-card{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:20px;background:rgb(255 255 255/.9);border:1px solid rgb(120 90 60/.12);box-shadow:0 18px 40px -30px rgb(80 50 20/.5)}
+@media (max-width:640px){.first-warm{padding-bottom:72px;margin-top:80px}}
+
+.sun__sub{font-size:16px;font-weight:600;color:#fff;opacity:.9;margin-top:-2px}
+
+/* 목회칼럼 page: the letter lies on a bright open Bible */
+.letter-desk{position:relative;overflow:hidden;isolation:isolate;padding:88px 0 112px}
+.letter-desk__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom;z-index:-2}
+.letter-desk::before{content:"";position:absolute;inset:0;z-index:-1;background:rgb(255 255 255/.25)}
+.letter{border-color:#E2E2E2;box-shadow:0 2px 4px rgb(19 35 54/.06),0 40px 80px -40px rgb(19 35 54/.45)}
+@media (max-width:640px){.letter-desk{padding:32px 0 64px}.letter-desk__bg{object-position:70% bottom}}
+.col-desk + * ,main > .col-desk:last-child{margin-bottom:0}
+
+/* the open-book photo stays in view behind the whole letter while you read */
+.letter-desk{background:url(../photos/bg-book-light.jpg) center/cover no-repeat fixed}
+.letter-desk::before{background:rgb(255 255 255/.18)}
+@media (max-width:900px),(hover:none){.letter-desk{background-attachment:scroll;background-size:auto 100vh;background-position:center top;background-repeat:repeat-y}}
