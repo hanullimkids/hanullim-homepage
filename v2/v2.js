@@ -4,6 +4,25 @@
 (function () {
   var ROOT = '../';
   function abs(p) { return /^https?:/.test(p) ? p : ROOT + p; }
+
+  // main menu: mark where we are, and open the full menu on phones
+  (function () {
+    var here = location.pathname.split('/').pop() || 'index.html';
+    var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+    all('.nav__item').forEach(function (it) {
+      var hit = all('.nav__sub a', it).some(function (a) { return a.getAttribute('href').split('#')[0] === here; });
+      if (hit) it.querySelector('.nav__top').setAttribute('aria-current', 'page');
+    });
+    all('.menu__group a').forEach(function (a) { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+    var menu = q('[data-menu]'), btn = q('[data-menu-open]');
+    if (!menu || !btn) return;
+    function open() { menu.hidden = false; menu.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; var c = q('[data-menu-close]'); if (c) c.focus(); }
+    function close() { menu.hidden = true; menu.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; btn.focus(); }
+    btn.addEventListener('click', open);
+    q('[data-menu-close]').addEventListener('click', close);
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) { menu.hidden = true; document.body.style.overflow = ''; } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) close(); });
+  })();
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function dot(iso) { var p = (iso || '').split('-'); return p.length === 3 ? p[0] + '.' + Number(p[1]) + '.' + Number(p[2]) : ''; }
   function kdate(iso) { var p = iso.split('-'); return Number(p[1]) + '월 ' + Number(p[2]) + '일'; }

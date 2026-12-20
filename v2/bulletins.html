@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="v2.css?v=1219d">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="v2.css?v=1220d">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rv');setTimeout(function(){if(!window.rvReady)document.documentElement.classList.remove('rv')},2500)}</script>
-<script src="v2.js?v=1219d" defer></script>
+<script src="v2.js?v=1220d" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -18,9 +19,16 @@
 <img class="page-hero__photo" src="../photos/sanctuary-2.jpg" alt=""><div class="page-hero__tint"></div>
 <header class="site-head wrap">
 <a class="brand" href="index.html">한울림교회</a>
-<nav class="nav" aria-label="주 메뉴"><a href="about.html">교회 소개</a><a href="worship.html">예배</a><a href="sermons.html">말씀</a><a href="next.html">다음세대</a><a href="news.html" aria-current="page">소식</a><a href="gallery.html">갤러리</a></nav>
+<nav class="nav" aria-label="주 메뉴"><div class="nav__item"><a class="nav__top" href="about.html">교회 소개</a><div class="nav__sub"><a href="about.html">교회 소개</a><a href="about.html#pastors">섬기는 사람들</a><a href="about.html#visit">오시는 길</a></div></div><div class="nav__item"><a class="nav__top" href="worship.html">예배</a><div class="nav__sub"><a href="worship.html">예배 안내</a><a href="worship.html#first">처음 오신 분</a><a href="https://www.youtube.com/@hanullimtv/live" target="_blank" rel="noopener">예배 생중계</a></div></div><div class="nav__item"><a class="nav__top" href="sermons.html">말씀</a><div class="nav__sub"><a href="sermons.html">설교 영상</a><a href="columns.html">목회칼럼</a><a href="resources.html">자료실</a></div></div><div class="nav__item"><a class="nav__top" href="next.html">다음세대</a><div class="nav__sub"><a href="next.html#kids">한울림 Starkids</a><a href="next.html#yg">한울림 YG</a></div></div><div class="nav__item"><a class="nav__top" href="news.html">소식</a><div class="nav__sub"><a href="news.html">교회 소식</a><a href="bulletins.html">주보</a><a href="gallery.html">갤러리</a></div></div></nav>
 <div class="head-cta"><a class="pill" href="https://english.hanullim.org">English</a><a class="pill pill--solid" href="offering.html">온라인 헌금</a></div>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기" data-menu-open><span></span><span></span><span></span></button>
 </header>
+<div class="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="전체 메뉴" hidden data-menu>
+<div class="menu__head"><a class="brand" href="index.html">한울림교회</a><button class="menu__close" type="button" aria-label="메뉴 닫기" data-menu-close>×</button></div>
+<nav class="menu__groups" aria-label="전체 메뉴"><div class="menu__group"><a class="menu__title" href="about.html">교회 소개</a><div class="menu__links"><a href="about.html">교회 소개</a><a href="about.html#pastors">섬기는 사람들</a><a href="about.html#visit">오시는 길</a></div></div><div class="menu__group"><a class="menu__title" href="worship.html">예배</a><div class="menu__links"><a href="worship.html">예배 안내</a><a href="worship.html#first">처음 오신 분</a><a href="https://www.youtube.com/@hanullimtv/live" target="_blank" rel="noopener">예배 생중계</a></div></div><div class="menu__group"><a class="menu__title" href="sermons.html">말씀</a><div class="menu__links"><a href="sermons.html">설교 영상</a><a href="columns.html">목회칼럼</a><a href="resources.html">자료실</a></div></div><div class="menu__group"><a class="menu__title" href="next.html#kids">다음세대</a><div class="menu__links"><a href="next.html#kids">한울림 Starkids</a><a href="next.html#yg">한울림 YG</a></div></div><div class="menu__group"><a class="menu__title" href="news.html">소식</a><div class="menu__links"><a href="news.html">교회 소식</a><a href="bulletins.html">주보</a><a href="gallery.html">갤러리</a></div></div></nav>
+<div class="menu__cta"><a class="btn btn--yellow" href="offering.html">온라인 헌금</a><a class="btn menu__en" href="https://english.hanullim.org">English</a></div>
+<p class="menu__contact">219 Westbury Ave, Carle Place, NY 11514<br>516-254-0595 · hello@hanullim.org</p>
+</div>
 <div class="page-hero__body wrap">
 <h1>주보 모아보기</h1>
 <p class="lead">주일 주보를 최근 순서로 모았습니다. 날짜를 누르면 PDF가 열립니다.</p>

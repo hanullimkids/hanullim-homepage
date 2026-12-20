@@ -404,3 +404,66 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
   .foot-icons a:hover svg{transform:none}
 }
 @media (hover:hover) and (pointer:fine) and (max-width:900px){.foot-icons{grid-template-columns:repeat(6,44px);justify-content:start}}
+
+/* main menu: five groups; each opens its pages on hover (computer) or in a full menu (phone) */
+.nav{gap:4px}
+.nav__item{position:relative}
+.nav__top{display:block;padding:10px 14px;border-radius:999px}
+.nav__top[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--yellow);border-radius:0}
+.nav__sub{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);min-width:168px;padding:10px;border-radius:16px;background:var(--white);box-shadow:0 18px 40px -18px rgb(19 35 54/.45);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .15s,transform .15s,visibility .15s;z-index:30}
+.nav__sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.site-head .nav__sub a{color:var(--navy);padding:9px 14px;border-radius:10px;font-size:15px;white-space:nowrap}
+.site-head .nav__sub a:hover,.site-head .nav__sub a:focus-visible{background:var(--sky);color:var(--blue)}
+.nav__item:hover .nav__sub,.nav__item:focus-within .nav__sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.menu-btn{display:none;grid-area:btn;width:44px;height:44px;border:0;border-radius:50%;background:rgb(255 255 255/.16);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--white)}
+.menu{position:fixed;inset:0;z-index:100;background:var(--navy);color:var(--white);overflow-y:auto;padding:0 20px 40px;display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+.menu.is-open{animation:menuIn .22s ease-out}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}}
+.menu__head{display:flex;justify-content:space-between;align-items:center;padding:18px 0 8px}
+.menu a{color:var(--white);text-decoration:none}
+.menu__head .brand{font-size:21px}
+.menu__close{width:44px;height:44px;border:0;border-radius:50%;background:rgb(255 255 255/.12);color:var(--white);font-size:28px;line-height:1;cursor:pointer}
+.menu__groups{display:grid;grid-template-columns:1fr 1fr;gap:32px 20px;padding:28px 0 36px;border-bottom:1px solid rgb(255 255 255/.16)}
+.menu__group{display:flex;flex-direction:column;gap:12px}
+.menu__title{font:700 21px/1.3 var(--serif);color:var(--yellow);margin-bottom:2px}
+.menu__group a{font-size:16px;color:var(--pale)}
+.menu__group a[aria-current="page"]{color:var(--white);font-weight:700}
+.menu__cta{display:flex;gap:12px;flex-wrap:wrap;padding:28px 0 20px}
+.menu__en{border-color:rgb(255 255 255/.5);color:var(--white)!important}
+.menu__contact{margin:0;font-size:14px;line-height:1.7;color:rgb(220 228 255/.7)}
+@media (max-width:900px){
+  .site-head{grid-template-columns:1fr auto;grid-template-areas:"brand btn";padding-top:16px;padding-bottom:12px}
+  .site-head .nav,.site-head .head-cta{display:none}
+  .menu-btn{display:flex}
+}
+@media (min-width:901px){.menu{display:none!important}}
+/* full menu on phones: white, big bold titles with their pages listed under each (like ATS) */
+.menu{background:var(--white);color:var(--ink);padding:0 28px 48px}
+.menu a{color:inherit}
+.menu__head{padding:20px 0 8px}
+.menu__head .brand{color:var(--blue)!important;font-size:22px}
+.menu__close{background:transparent;color:var(--ink);font-size:40px;font-weight:200;width:48px;height:48px;margin-right:-10px}
+.menu__groups{display:flex;flex-direction:column;gap:40px;padding:44px 0 40px;border-bottom:0}
+.menu__group{display:flex;flex-direction:column;gap:0}
+.menu__group a.menu__title{font:800 44px/1.15 var(--sans);letter-spacing:-.04em;color:var(--ink)!important;margin:0 0 14px}
+.menu__title[aria-current="page"]{color:var(--blue)!important}
+.menu__links{display:flex;flex-direction:column;gap:14px}
+.menu__group .menu__links a{font-size:21px;font-weight:700;letter-spacing:-.02em;color:#777!important;line-height:1.35}
+.menu__group .menu__links a[aria-current="page"]{color:var(--blue)!important}
+.menu__cta{padding:8px 0 24px;border-top:1px solid var(--line);padding-top:32px}
+.menu__cta .btn{font-size:17px;padding:15px 28px}
+.menu__en{border-color:var(--ink)!important;color:var(--ink)!important}
+.menu__contact{color:var(--ink-soft)}
+@media (max-width:360px){.menu__group a.menu__title{font-size:38px}}
+
+/* menu spacing, closer to the ATS menu: room around each title and between its pages */
+.menu{font-family:"Pretendard Variable",Pretendard,var(--sans);padding:0 32px 56px}
+.menu__groups{gap:64px;padding:56px 0 56px}
+.menu__group a.menu__title{font:800 44px/1.1 "Pretendard Variable",Pretendard,var(--sans);letter-spacing:-.045em;color:#111!important;margin:0 0 26px}
+.menu__links{gap:22px}
+.menu__group .menu__links a{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.25;color:#8a8a8a!important;padding:0}
+.menu__group .menu__links a[aria-current="page"]{color:var(--blue)!important}
+.menu__head{padding:24px 0 0}
+@media (max-width:360px){.menu{padding:0 24px 48px}.menu__group a.menu__title{font-size:38px}}
