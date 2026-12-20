@@ -641,3 +641,11 @@ main > .section--sky:first-child{margin-top:0}
 @media (max-width:900px){.canva{max-width:100%}}
 /* menu groups with no sub pages */
 .menu__group a.menu__title:only-child{margin-bottom:0}
+
+/* 1220m: bigger phone menu — on a large iPhone the list down to 갤러리 fills the screen */
+.menu__groups{gap:26px;padding:24px 0 26px}
+.menu__group a.menu__title{font-size:clamp(28px,7.8vw,36px);margin:0 0 10px}
+.menu__links{gap:8px}
+.menu__group .menu__links a{font-size:clamp(16px,4.3vw,20px);line-height:1.3}
+@media (max-width:360px){.menu__group a.menu__title{font-size:27px}.menu__group .menu__links a{font-size:16px}}
+.menu__groups{gap:32px;padding-top:28px}
