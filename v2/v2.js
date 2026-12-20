@@ -182,7 +182,7 @@
           var li = el('li'), a = el('a');
           a.href = 'columns.html?d=' + x.date;
           if (x === c) a.setAttribute('aria-current', 'page');
-          a.appendChild(el('span', 'row__t', (x.title || '칼럼') + (x.author && x.author !== '김원재' ? ' · ' + x.author : '')));
+          var tt = el('span', 'row__t', (x.title || '칼럼') + (x.author && x.author !== '김원재' ? ' · ' + x.author : '')); tt.title = tt.textContent; a.appendChild(tt);
           a.appendChild(el('span', 'row__v', dot(x.date)));
           li.appendChild(a); ul.appendChild(li);
         });
@@ -220,12 +220,16 @@
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     }
     var first = q('section');
-    var sections = scope ? [scope] : qa('section, footer');
+    var sections = scope ? [scope] : qa('main section, body > section');
     Array.prototype.forEach.call(sections, function (s) {
       if (!scope && (s === first || s.classList.contains('page-hero'))) return;
       Array.prototype.forEach.call(s.children, function (c, i) { mark(c, i, 0); });
     });
     qa('.bars').forEach(function (b) { if (!b.classList.contains('is-in')) io.observe(b); });
+    // anything near the very bottom can't scroll far enough to be seen: show it when the page bottom is reached
+    if (!window.__rvEnd) { window.__rvEnd = true; addEventListener('scroll', function () {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) qa('[data-rv]:not(.is-in)').forEach(function (e) { e.classList.add('is-in'); });
+    }, { passive: true }); }
   }
   window.hanullimReveal = function (scope) {
     if (scope) Array.prototype.forEach.call(scope.querySelectorAll('[data-rv]'), function (e) { e.removeAttribute('data-rv'); });

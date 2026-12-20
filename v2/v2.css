@@ -605,7 +605,7 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
 
 /* 헌금: warm hero (no blue wash over the red hands), sky band, photo band */
 .page-hero--warm .page-hero__tint{background:linear-gradient(90deg,rgb(19 35 54/.88) 0%,rgb(19 35 54/.6) 55%,rgb(19 35 54/.3) 100%)}
-.section--sky .card--line{background:var(--white);border-color:transparent}
+
 .give-after{position:relative;overflow:hidden;isolation:isolate;margin:0}
 .give-after__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .give-after::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(255 255 255/.95) 0%,rgb(255 255 255/.88) 50%,rgb(255 255 255/.55) 100%)}
@@ -613,3 +613,20 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
 main > .section--sky:first-child{margin-top:0}
 .give-after{padding-bottom:112px}
 @media (max-width:640px){.give-after{padding-bottom:72px}}
+
+/* 1220i: no sky-blue section backgrounds anywhere; white instead */
+.section--sky,.letter-desk,.daniel-sec,.band--sky{background:var(--white)}
+.section--sky{border-top:1px solid #ECECEC}
+.letter-desk{padding-top:48px}
+.letter{border:1px solid #E6E6E6}
+.menu-card{border:1px solid #E6E6E6}
+.site-foot--flush,body:has(main > section.section--sky:last-of-type) .site-foot{margin-top:0}
+
+/* column list: one line per column, long titles end in … , dates line up */
+.col-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;flex-wrap:nowrap}
+.col-list .row__t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.col-list .row__v{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 처음 오신다면: warm, sunlit photo with a soft cream wash */
+.band--welcome::before{background:linear-gradient(90deg,rgb(255 248 238/.95) 0%,rgb(255 245 232/.88) 55%,rgb(255 240 222/.7) 100%)}
+.band--welcome h2{color:#3A2A1C}
