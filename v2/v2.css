@@ -467,3 +467,149 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
 .menu__group .menu__links a[aria-current="page"]{color:var(--blue)!important}
 .menu__head{padding:24px 0 0}
 @media (max-width:360px){.menu{padding:0 24px 48px}.menu__group a.menu__title{font-size:38px}}
+
+/* 1220e: compact phone menu, two columns so everything fits on one screen */
+.menu{padding:0 24px 32px}
+.menu__head{padding:18px 0 0}
+.menu__groups{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px;padding:32px 0 28px}
+.menu__group a.menu__title{font-size:28px;line-height:1.15;letter-spacing:-.04em;margin:0 0 12px}
+.menu__links{gap:10px}
+.menu__group .menu__links a{font-size:16px;font-weight:600;line-height:1.35;letter-spacing:-.02em}
+.menu__cta{padding-top:22px;gap:10px}
+.menu__contact{margin-top:18px}
+@media (max-width:360px){.menu__group a.menu__title{font-size:25px}.menu__group .menu__links a{font-size:15px}}
+
+/* home page bands: each section sits on its own soft color, full width */
+.band{width:100%}
+
+.band--sky{background:#EAF0FF}
+@media (max-width:640px){.band__in{padding:52px 20px !important;gap:28px !important}}
+
+/* footer: icons and copyright on one centred row on every page */
+.site-foot__tag{margin:14px 0 0;color:var(--pale);font-size:15px}
+.site-foot__bottom{position:relative;border-top:0;align-items:center;padding-top:26px}
+.site-foot__bottom::before{content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);border-top:1px solid rgb(255 255 255/.3)}
+.site-foot__bottom .foot-icons{flex:1 1 560px}
+.site-foot__bottom > span{white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.site-foot__bottom .foot-icons{justify-content:start}}
+
+/* recap wave: full width, sitting on the bottom edge */
+.recap__bars.wrap{max-width:none;padding-left:0;padding-right:0;display:flex;align-items:flex-end;line-height:0}
+.recap-sec{padding-bottom:0}
+
+/* 이번 주 목회칼럼: a quiet editorial note instead of a yellow card */
+.col-note{display:flex;flex-direction:column;gap:14px;max-width:760px;padding:28px 0 26px;border-top:3px solid var(--navy);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.col-note__label{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:-.01em}
+.col-note__title{font:600 clamp(24px,2.6vw,30px)/1.35 var(--serif);color:var(--navy);letter-spacing:-.02em;text-wrap:balance}
+.col-note__excerpt{margin:4px 0 0;padding-left:18px;border-left:2px solid var(--blue);font:400 17px/1.85 var(--serif);color:#3a3f4a;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.col-note__foot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:6px;font-size:15px;color:var(--ink-soft)}
+.col-note__more{font-weight:700;color:var(--navy);border-bottom:1.5px solid currentColor;padding-bottom:1px}
+.col-note:hover .col-note__more{color:var(--blue)}
+.col-note:hover .col-note__title{color:var(--blue)}
+@media (hover:hover) and (pointer:fine){.site-foot__bottom .foot-icons{margin-left:-11px}}
+
+/* 1220f: phone menu back to one column, just tighter */
+.menu__groups{display:flex;flex-direction:column;gap:22px;padding:22px 0 22px}
+.menu__group a.menu__title{font-size:27px;line-height:1.15;margin:0 0 8px}
+.menu__links{gap:5px}
+.menu__group .menu__links a{font-size:15.5px;line-height:1.3}
+.menu__cta{padding-top:18px}
+@media (max-width:360px){.menu__group a.menu__title{font-size:24px}.menu__group .menu__links a{font-size:15px}}
+
+/* home bands with a faded photo behind */
+.band--photo{position:relative;overflow:hidden;isolation:isolate;background:#fff}
+.band--photo > .band__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band--photo::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(255 255 255/.94) 0%,rgb(255 255 255/.9) 45%,rgb(255 255 255/.8) 100%)}
+.band--welcome::before{background:linear-gradient(180deg,rgb(234 240 255/.93),rgb(255 255 255/.9))}
+
+/* 말씀 page */
+.word-now{display:grid;grid-template-columns:1.55fr 1fr;gap:56px;align-items:start}
+.word-now__side{display:flex;flex-direction:column;gap:18px}
+.word-now__side .h2{margin:0}
+.lead-sm{margin:0;color:var(--ink-soft);font-size:16px;line-height:1.7}
+.word-now__side .rows{margin-top:6px}
+.word-now__side .btn{align-self:flex-start;margin-top:8px}
+.btn--blue{background:var(--blue);color:var(--white)!important}
+@media (max-width:900px){.word-now{grid-template-columns:1fr;gap:36px}}
+
+.col-desk{position:relative;overflow:hidden;isolation:isolate;padding:96px 0;background:var(--navy)}
+.col-desk__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.55}
+.col-desk::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(19 35 54/.55),rgb(19 35 54/.75))}
+.col-letter{display:flex;flex-direction:column;gap:22px;max-width:1080px;margin:0 auto;padding:48px 64px 44px;background:#FDFCF8;border-radius:4px;color:var(--ink);text-decoration:none;box-shadow:0 40px 80px -40px rgb(0 0 0/.6);--lh:36px}
+.col-letter__head{display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1.5px solid var(--blue);color:var(--blue);font-size:15px;font-weight:700}
+.col-letter__head span:last-child{font-weight:400;color:var(--ink-soft)}
+.col-letter__title{font:600 clamp(26px,3vw,38px)/1.3 var(--serif);color:var(--navy);letter-spacing:-.02em;text-wrap:balance}
+.col-letter__body{font:400 18px/var(--lh) var(--serif);color:#2b313c;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--lh) - 1px),rgb(37 73 224/.12) calc(var(--lh) - 1px),rgb(37 73 224/.12) var(--lh))}
+.col-letter__foot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.col-letter__sign{font:500 19px/1.5 var(--serif);color:var(--navy)}
+.col-letter:hover .col-note__more,.col-letter:hover .col-letter__title{color:var(--blue)}
+@media (max-width:640px){.col-desk{padding:56px 0}.col-letter{padding:28px 22px 30px;--lh:32px}.col-letter__head{flex-direction:column;gap:4px}.col-letter__body{font-size:16.5px;-webkit-line-clamp:6}}
+
+.pl-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.pl-head .h2{margin:0}
+.pls{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 20px}
+.pls li:first-child{grid-column:span 2;grid-row:span 2}
+.pl{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none}
+.pl__img{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--sky);margin-bottom:8px}
+.pl__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pl:hover .pl__img img{transform:scale(1.04)}
+.pl__count{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:6px;background:rgb(19 35 54/.82);color:#fff;font-size:13px;font-weight:700}
+.pl__t{font-size:18px;font-weight:700} .pl:hover .pl__t{color:var(--blue)}
+.pl__d{font-size:14px;color:var(--ink-soft)}
+.pls li:first-child .pl__t{font-size:24px}
+@media (max-width:900px){.pls{grid-template-columns:1fr 1fr}.pls li:first-child{grid-row:auto}}
+@media (max-width:520px){.pls{gap:28px 14px}.pl__t{font-size:16px}}
+
+/* a colored last section runs straight into the footer (no white strip) */
+.site-foot--flush,body:has(main > section.section--sky:last-of-type) .site-foot{margin-top:0}
+/* recap wave: brighter, tall enough at the ends to reach both edges, flush with the bottom line */
+.recap__bars{opacity:.5;margin-bottom:-1px}
+.recap__bars span{min-height:14px}
+@media (max-width:640px){.recap__bars{height:72px;gap:2px}.recap__bars span{flex:1 1 0;min-width:0}}
+.pls li:first-child{grid-row:auto}
+@media (max-width:640px){main > .section--sky:last-of-type{padding-bottom:56px}}
+
+/* sermon rows: title on one line (… when long), passage under it, date aligned right */
+.sermon-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 20px;flex-wrap:nowrap;padding:16px 0}
+.sl__main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sl__t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;font-size:17px}
+.sl__s{font-size:14px;color:var(--ink-soft)}
+.sl__d{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 목회칼럼 on the photo: no paper box, white type straight on the dark picture */
+.col-letter{background:transparent;box-shadow:none;border-radius:0;padding:8px 0;color:#fff;max-width:920px;margin:0}
+.col-letter__head{border-bottom-color:rgb(255 255 255/.35);color:var(--yellow)}
+.col-letter__head span:last-child{color:rgb(255 255 255/.7)}
+.col-letter__title{color:#fff;font-size:clamp(28px,3.4vw,44px)}
+.col-letter__body{color:rgb(255 255 255/.86);background-image:none;font-size:19px;line-height:1.9}
+.col-letter__sign{color:#fff}
+.col-letter .col-note__more{color:#fff}
+.col-letter:hover .col-note__more,.col-letter:hover .col-letter__title{color:var(--yellow)}
+.col-desk{padding:112px 0}
+.col-desk::before{background:linear-gradient(90deg,rgb(19 35 54/.88) 0%,rgb(19 35 54/.72) 55%,rgb(19 35 54/.5) 100%)}
+@media (max-width:640px){.col-desk{padding:64px 0}.col-letter{padding:0}.col-letter__body{font-size:16.5px}}
+
+/* 말씀 모아 보기: live card on the left, four series in a 2×2 grid on the right */
+.pls{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.pls li:first-child{grid-column:span 2;grid-row:span 2}
+.pls li:first-child .pl{height:100%}
+.pls li:first-child .pl__img{flex:1;aspect-ratio:auto;min-height:260px}
+.pl--live .pl__img{background:var(--navy)}
+.pl--live .pl__img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(19 35 54/0) 40%,rgb(19 35 54/.75))}
+.pl__live{position:absolute;left:14px;top:14px;z-index:1;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:6px;background:#E5322D;color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em}
+.pl__live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:livepulse 1.6s infinite}
+@keyframes livepulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.pl__live::before{animation:none}}
+.pl__times{position:absolute;left:18px;bottom:16px;right:18px;z-index:1;color:#fff;font-size:15px;font-weight:600}
+@media (max-width:900px){.pls{grid-template-columns:1fr 1fr}.pls li:first-child{grid-column:1/-1;grid-row:auto}.pls li:first-child .pl__img{aspect-ratio:16/9;min-height:0}}
+
+/* 헌금: warm hero (no blue wash over the red hands), sky band, photo band */
+.page-hero--warm .page-hero__tint{background:linear-gradient(90deg,rgb(19 35 54/.88) 0%,rgb(19 35 54/.6) 55%,rgb(19 35 54/.3) 100%)}
+.section--sky .card--line{background:var(--white);border-color:transparent}
+.give-after{position:relative;overflow:hidden;isolation:isolate;margin:0}
+.give-after__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.give-after::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(255 255 255/.95) 0%,rgb(255 255 255/.88) 50%,rgb(255 255 255/.55) 100%)}
+@media (max-width:900px){.give-after::before{background:rgb(255 255 255/.88)}}
+main > .section--sky:first-child{margin-top:0}
+.give-after{padding-bottom:112px}
+@media (max-width:640px){.give-after{padding-bottom:72px}}

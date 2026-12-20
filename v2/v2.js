@@ -10,7 +10,7 @@
     var here = location.pathname.split('/').pop() || 'index.html';
     var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
     all('.nav__item').forEach(function (it) {
-      var hit = all('.nav__sub a', it).some(function (a) { return a.getAttribute('href').split('#')[0] === here; });
+      var hit = it.querySelector('.nav__top').getAttribute('href') === here || all('.nav__sub a', it).some(function (a) { return a.getAttribute('href').split('#')[0] === here; });
       if (hit) it.querySelector('.nav__top').setAttribute('aria-current', 'page');
     });
     all('.menu__group a').forEach(function (a) { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
@@ -57,6 +57,7 @@
   function sermons(list) {
     var box = q('[data-player]'); if (!box || !list || !list.length) return;
     var cur = list[0], ul = q('[data-sermons]');
+    var lim = ul && +ul.dataset.limit; if (lim) list = list.slice(0, lim);
     function show(s, play) {
       cur = s;
       var t = q('[data-now-title]'); if (t) t.textContent = s.title;
@@ -81,9 +82,9 @@
       list.forEach(function (s) {
         var li = el('li'), b = el('button');
         b.type = 'button'; b.dataset.id = s.id;
-        var t = el('span'); t.appendChild(el('span', 'row__t', s.title));
-        t.appendChild(el('span', 'row__v', '  ' + (s.scripture || '')));
-        b.appendChild(t); b.appendChild(el('span', 'row__v', dot(s.date)));
+        var t = el('span', 'sl__main'); var tt = el('span', 'row__t sl__t', s.title); tt.title = s.title; t.appendChild(tt);
+        if (s.scripture) t.appendChild(el('span', 'sl__s', s.scripture));
+        b.appendChild(t); b.appendChild(el('span', 'row__v sl__d', dot(s.date)));
         b.addEventListener('click', function () { show(s, true); box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
         li.appendChild(b); ul.appendChild(li);
       });
