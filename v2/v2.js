@@ -10,10 +10,10 @@
     var here = location.pathname.split('/').pop() || 'index.html';
     var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
     all('.nav__item').forEach(function (it) {
-      var hit = it.querySelector('.nav__top').getAttribute('href') === here || all('.nav__sub a', it).some(function (a) { return a.getAttribute('href').split('#')[0] === here; });
+      var top = it.querySelector('.nav__top').getAttribute('href'); var hit = top === here || (here === 'videos.html' && top === 'sermons.html') || all('.nav__sub a', it).some(function (a) { return a.getAttribute('href').split('#')[0] === here; });
       if (hit) it.querySelector('.nav__top').setAttribute('aria-current', 'page');
     });
-    all('.menu__group a').forEach(function (a) { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); });
+    all('.menu__group a').forEach(function (a) { var h = a.getAttribute('href'); if (h === here || (here === 'videos.html' && h === 'sermons.html')) a.setAttribute('aria-current', 'page'); });
     var menu = q('[data-menu]'), btn = q('[data-menu-open]');
     if (!menu || !btn) return;
     function open() { menu.hidden = false; menu.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; var c = q('[data-menu-close]'); if (c) c.focus(); }
