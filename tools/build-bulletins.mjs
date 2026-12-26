@@ -33,6 +33,12 @@ function dateOf(name) {
 const archive = existsSync(`${dir}/archive.json`) ? JSON.parse(readFileSync(`${dir}/archive.json`, 'utf8')) : [];
 const uploaded = files.map((f) => ({ date: dateOf(f), file: `${dir}/${encodeURIComponent(f)}`, name: f }));
 const dates = new Set(uploaded.map((b) => b.date));
+// bulletins/print/: the folded print copy (주보.인쇄용) of a Sunday, not listed on the page.
+// Its panels hold the 목회칼럼, so it is read for text when the listed (online) copy lacks it.
+const printDir = `${dir}/print`;
+const printFiles = existsSync(printDir) ? readdirSync(printDir).filter((f) => f.toLowerCase().endsWith('.pdf')) : [];
+const printOf = (date) => { const f = printFiles.find((x) => dateOf(x) === date); return f ? `${printDir}/${f}` : null; };
+
 const byDate = (a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
 const list = [...uploaded, ...archive.filter((b) => !dates.has(b.date))].sort(byDate);
 
@@ -111,7 +117,7 @@ if (newest) {
     if (!news.items.length && !news.schedule.length) {
       // the folded print bulletin: notices and schedule sit in panels, not on pages of their own
       const pdfjs = await loadPdfjs();
-      const pages = await readPanels(pdfjs, new Uint8Array(readFileSync(`${dir}/${newest.name}`)));
+      const pages = await readPanels(pdfjs, new Uint8Array(readFileSync(printOf(newest.date) || `${dir}/${newest.name}`)));
       news = { date: newest.date, ...newsFromPanels(pages, joinLines) };
       news.items = news.items.map((t) => t.replace(/『\s+/g, '『').replace(/\s+』/g, '』'));
     }
@@ -186,7 +192,7 @@ if (needColumn.length) {
     const glue = makeJoiner(corpus);
     for (const b of needColumn) {
       try {
-        const col = columnFromPanels(await readPanels(pdfjs, new Uint8Array(readFileSync(`${dir}/${b.name}`))), glue);
+        const col = columnFromPanels(await readPanels(pdfjs, new Uint8Array(readFileSync(printOf(b.date) || `${dir}/${b.name}`))), glue);
         if (!col || !col.paragraphs.length) continue;
         colByDate.set(b.date, { date: b.date, title: col.title, author: col.author || (titles[b.date] || {}).author || '김원재', paragraphs: col.paragraphs, from: 'bulletin' });
         console.log(`column from ${b.name} (${col.at}): ${col.title}`);
