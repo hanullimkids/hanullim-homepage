@@ -2,7 +2,7 @@
 :root{
   --blue:#2549E0; --blue-deep:#1d3cc0; --navy:#132336; --ink:#242323; --ink-soft:#555252; --muted:#636363;
   --line:#C7C7C7; --sky:#EAF0FF; --pale:#DCE4FF; --yellow:#FFD45A; --white:#FFFFFF;
-  --serif:'Noto Serif KR','Nanum Myeongjo',serif; --sans:'IBM Plex Sans KR',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:'Hahmlet',serif; --sans:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --wrap:1320px; --pad:32px;
 }
 *{box-sizing:border-box}
@@ -459,9 +459,9 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
 @media (max-width:360px){.menu__group a.menu__title{font-size:38px}}
 
 /* menu spacing, closer to the ATS menu: room around each title and between its pages */
-.menu{font-family:var(--sans);padding:0 32px 56px}
+.menu{font-family:"Pretendard Variable",Pretendard,var(--sans);padding:0 32px 56px}
 .menu__groups{gap:64px;padding:56px 0 56px}
-.menu__group a.menu__title{font:700 44px/1.1 var(--sans);letter-spacing:-.045em;color:#111!important;margin:0 0 26px}
+.menu__group a.menu__title{font:800 44px/1.1 "Pretendard Variable",Pretendard,var(--sans);letter-spacing:-.045em;color:#111!important;margin:0 0 26px}
 .menu__links{gap:22px}
 .menu__group .menu__links a{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.25;color:#8a8a8a!important;padding:0}
 .menu__group .menu__links a[aria-current="page"]{color:var(--blue)!important}
@@ -905,11 +905,6 @@ main > .sun-band:first-child{margin-top:0}
 .first-warm + .section{padding-top:64px}
 @media (max-width:640px){.sun-band + .section,.first-warm + .section{padding-top:44px;padding-bottom:44px}.first-warm{padding-top:44px!important;padding-bottom:44px!important}}
 
-/* brand type (from 시안 3): Noto Serif KR for headings, IBM Plex Sans KR for text */
-h1,h2,h3,.h2,.h3{font-weight:600}
-.page-hero h1{font-weight:600}
-.brand__ko{font-family:var(--serif);font-weight:700}
-
 /* 이번 주 설교: open-Bible photo under a soft wash, so it reads as its own section */
 .wsec{position:relative;overflow:hidden;isolation:isolate;padding:80px 0 88px}
 .wsec__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
@@ -921,3 +916,9 @@ h1,h2,h3,.h2,.h3{font-weight:600}
 .menu__title[aria-current="page"],.menu__group a.menu__title[aria-current="page"]{color:var(--blue-deep)!important;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-color:var(--yellow)}
 .menu__group .menu__links a[aria-current="page"]{color:var(--blue-deep)!important;font-weight:700}
 .menu__close{color:var(--blue-deep)}
+
+/* footer: © on one line, the three legal links together on the line below */
+.site-foot__legal{display:grid;grid-template-columns:repeat(3,auto);justify-content:end;align-items:center;gap:6px 18px}
+.site-foot__legal > span{grid-column:1/-1;justify-self:end}
+.site-foot__legal a{font-size:13px;white-space:nowrap}
+@media (max-width:640px){.site-foot__legal{justify-content:start}.site-foot__legal > span{justify-self:start}}
