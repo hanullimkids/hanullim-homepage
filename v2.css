@@ -918,10 +918,11 @@ main > .sun-band:first-child{margin-top:0}
 .menu__close{color:var(--blue-deep)}
 
 /* footer: © on one line, the three legal links together on the line below */
-.site-foot__legal{display:grid;grid-template-columns:repeat(3,auto);justify-content:end;align-items:center;gap:6px 18px}
+.site-foot__legal{display:grid;grid-template-columns:repeat(4,auto);justify-content:end;align-items:center;gap:6px 18px}
 .site-foot__legal > span{grid-column:1/-1;justify-self:end}
 .site-foot__legal a{font-size:13px;white-space:nowrap}
-@media (max-width:640px){.site-foot__legal{justify-content:start}.site-foot__legal > span{justify-self:start}}
+@media (max-width:640px){.site-foot__legal{justify-content:start;column-gap:14px}.site-foot__legal > span{justify-self:start}}
+@media (max-width:360px){.site-foot__legal{column-gap:10px}.site-foot__legal a{font-size:12px}}
 
 /* 목회칼럼: calm navy accents; title in the serif, body in the plain text font */
 .letter__head{border-bottom-color:var(--blue-deep);color:var(--blue-deep)}
