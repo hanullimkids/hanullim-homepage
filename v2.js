@@ -1,0 +1,307 @@
+// 한울림교회 시안 2 — fills pages from the same data the current site uses
+// (bulletins/index.json and columns/all.json), so uploading a bulletin
+// or a column updates these pages too.
+(function () {
+  var ROOT = '';
+  function abs(p) { return /^https?:/.test(p) ? p : ROOT + p; }
+
+  // main menu: mark where we are, and open the full menu on phones
+  (function () {
+    var here = location.pathname.split('/').pop() || 'index.html';
+    var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+    all('.nav__item').forEach(function (it) {
+      var top = it.querySelector('.nav__top').getAttribute('href'); var hit = top === here || (here === 'videos.html' && top === 'sermons.html') || all('.nav__sub a', it).some(function (a) { return a.getAttribute('href').split('#')[0] === here; });
+      if (hit) it.querySelector('.nav__top').setAttribute('aria-current', 'page');
+    });
+    all('.menu__group a').forEach(function (a) { var h = a.getAttribute('href'); if (h === here || (here === 'videos.html' && h === 'sermons.html')) a.setAttribute('aria-current', 'page'); });
+    var menu = q('[data-menu]'), btn = q('[data-menu-open]');
+    if (!menu || !btn) return;
+    function open() { menu.hidden = false; menu.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; var c = q('[data-menu-close]'); if (c) c.focus(); }
+    function close() { menu.hidden = true; menu.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; btn.focus(); }
+    btn.addEventListener('click', open);
+    q('[data-menu-close]').addEventListener('click', close);
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) { menu.hidden = true; document.body.style.overflow = ''; } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) close(); });
+  })();
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function dot(iso) { var p = (iso || '').split('-'); return p.length === 3 ? p[0] + '.' + Number(p[1]) + '.' + Number(p[2]) : ''; }
+  function kdate(iso) { var p = iso.split('-'); return Number(p[1]) + '월 ' + Number(p[2]) + '일'; }
+  function q(s) { return document.querySelector(s); }
+  function qa(s) { return document.querySelectorAll(s); }
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 오늘 요일 칸 강조 (New York time)
+  function today() {
+    var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })).getDay();
+    var cell = q('.day[data-day="' + d + '"]');
+    if (!cell) return;
+    cell.classList.add('is-today');
+    var pill = cell.querySelector('.today-pill'); if (pill) pill.hidden = false;
+  }
+
+  // 다음세대 탭
+  function tabs() {
+    var btns = qa('[role="tab"]'); if (!btns.length) return;
+    function pick(id) {
+      btns.forEach(function (b) {
+        var on = b.getAttribute('aria-controls') === id;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('aria-controls')); }); });
+    function fromHash() {
+      var h = location.hash.slice(1);
+      if (h === 'kids' || h === 'yg' || h === 'yam') { pick(h); var t = document.getElementById('ministries'); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+    }
+    fromHash();
+    addEventListener('hashchange', fromHash);
+    // a card that points at the tab already in the address bar still opens it
+    qa('a[href="#kids"], a[href="#yg"], a[href="#yam"]').forEach(function (a) {
+      a.addEventListener('click', function () { if (location.hash === a.getAttribute('href')) fromHash(); });
+    });
+  }
+
+  function sermons(list) {
+    var box = q('[data-player]'); if (!box || !list || !list.length) return;
+    var cur = list[0], ul = q('[data-sermons]');
+    var lim = ul && +ul.dataset.limit; if (lim) list = list.slice(0, lim);
+    function show(s, play) {
+      cur = s;
+      var t = q('[data-now-title]'); if (t) t.textContent = s.title;
+      var m = q('[data-now-meta]'); if (m) m.textContent = dot(s.date) + ' 주일 · ' + (s.scripture || '한울림교회 주일설교');
+      if (play) {
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + s.id + '?autoplay=1&rel=0';
+        f.title = s.title + ' 설교 영상';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        box.replaceChildren(f);
+      } else {
+        var img = box.querySelector('img');
+        if (img) { img.src = 'https://i.ytimg.com/vi/' + s.id + '/hqdefault.jpg'; img.alt = s.title + ' 설교 영상 미리보기'; }
+      }
+      if (ul) ul.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.id === s.id ? 'true' : 'false'); });
+    }
+    var play = box.querySelector('[data-play]');
+    if (play) play.addEventListener('click', function () { show(cur, true); });
+    if (ul) {
+      ul.replaceChildren();
+      list.forEach(function (s) {
+        var li = el('li'), b = el('button');
+        b.type = 'button'; b.dataset.id = s.id;
+        var t = el('span', 'sl__main'); var tt = el('span', 'row__t sl__t', s.title); tt.title = s.title; t.appendChild(tt);
+        if (s.scripture) t.appendChild(el('span', 'sl__s', s.scripture));
+        b.appendChild(t); b.appendChild(el('span', 'row__v sl__d', dot(s.date)));
+        b.addEventListener('click', function () { show(s, true); box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); });
+        li.appendChild(b); ul.appendChild(li);
+      });
+    }
+    show(cur, false);
+  }
+
+  function news(n, bulletins) {
+    var items = q('[data-news-list]'), sched = q('[data-news-schedule]');
+    if (!n) return;
+    qa('[data-news-date]').forEach(function (d) { d.textContent = kdate(n.date); });
+    var pdf = (bulletins || []).filter(function (b) { return b.date === n.date; })[0];
+    qa('[data-news-pdf]').forEach(function (a) { if (pdf) a.href = abs(pdf.file); });
+    if (items) {
+      items.replaceChildren();
+      var lim = Number(items.dataset.limit) || n.items.length;
+      n.items.slice(0, lim).forEach(function (t) { items.appendChild(el('li', null, t)); });
+    }
+    if (sched) {
+      sched.replaceChildren();
+      n.schedule.forEach(function (r) {
+        var li = el('li'), row = el('div', 'row');
+        row.appendChild(el('span', 'row__t', r.what)); row.appendChild(el('span', 'row__v', r.when));
+        li.appendChild(row); sched.appendChild(li);
+      });
+    }
+  }
+
+  function bulletinArchive(list) {
+    qa('[data-bulletin-latest]').forEach(function (a) {
+      if (!list.length) return;
+      a.href = abs(list[0].file);
+      var d = a.querySelector('[data-bulletin-date]'); if (d) d.textContent = kdate(list[0].date) + ' 주보';
+    });
+    var box = q('[data-bulletin-list]'); if (!box || !list.length) return;
+    // one year at a time, picked with the year buttons (there are bulletins from 2014 on)
+    var years = [];
+    list.forEach(function (b) { var y = b.date.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
+    var chips = el('div', 'chips'), ul = el('ul', 'rows');
+    chips.style.margin = '8px 0 28px';
+    function show(y) {
+      ul.replaceChildren();
+      list.filter(function (b) { return b.date.slice(0, 4) === y; }).forEach(function (b) {
+        var li = el('li'), a = el('a');
+        a.href = abs(b.file);
+        a.appendChild(el('span', 'row__t', kdate(b.date) + ' 주보'));
+        a.appendChild(el('span', 'row__v', 'PDF 열기'));
+        li.appendChild(a); ul.appendChild(li);
+      });
+      chips.querySelectorAll('button').forEach(function (c) { c.setAttribute('aria-pressed', c.textContent === y + '년' ? 'true' : 'false'); });
+    }
+    years.forEach(function (y) { var c = el('button', null, y + '년'); c.type = 'button'; c.addEventListener('click', function () { show(y); }); chips.appendChild(c); });
+    box.replaceChildren(chips, ul);
+    show(years[0]);
+  }
+
+  function columnTeaser(cols) {
+    if (!cols || !cols.length) return;
+    var c = cols[0];
+    qa('[data-column-card]').forEach(function (a) { a.href = 'columns.html?d=' + c.date; });
+    var t = q('[data-column-title]'); if (t) t.textContent = c.title || dot(c.date) + ' 칼럼';
+    var m = q('[data-column-meta]'); if (m) m.textContent = dot(c.date) + ' 주일 · ' + (c.author || '김원재') + ' 목사';
+    var x = q('[data-column-excerpt]'); if (x) x.textContent = c.excerpt || '';
+  }
+
+  function columnReader() {
+    var body = q('[data-col-body]'); if (!body) return;
+    fetch(ROOT + 'columns/all.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (cols) {
+      if (!cols || !cols.length) return;
+      var want = new URLSearchParams(location.search).get('d');
+      var i = Math.max(0, cols.findIndex(function (c) { return c.date === want; }));
+      var c = cols[i], name = c.title || dot(c.date) + ' 칼럼', who = c.author || '김원재';
+      document.title = name + ' | 한울림교회 목회칼럼';
+      q('[data-col-title]').textContent = name;
+      var sign = q('[data-col-sign]');
+      var role = { '김원재': ' 목사', '차유미': ' 목사', 'Nathan Gasaway': ' 목사', '박언약': ' 전도사' }[who] || '';
+      q('[data-col-meta]').textContent = sign ? dot(c.date) + ' 주일' : dot(c.date) + ' 주일 · ' + who + role;
+      if (sign) sign.textContent = who + role;
+      body.replaceChildren();
+      if (c.paragraphs) c.paragraphs.forEach(function (p) { body.appendChild(el('p', null, p)); });
+      else if (c.file) { var img = el('img'); img.src = abs(c.file); img.alt = '목회칼럼 「' + name + '」 전문'; body.appendChild(img); }
+      var pager = q('[data-col-pager]'); pager.replaceChildren();
+      [[cols[i + 1], '이전 칼럼', 'prev'], [cols[i - 1], '다음 칼럼', 'next']].forEach(function (p) {
+        if (!p[0]) return;
+        var a = el('a', p[2]); a.href = 'columns.html?d=' + p[0].date;
+        a.appendChild(el('small', null, p[1] + ' · ' + dot(p[0].date)));
+        a.appendChild(el('b', null, p[0].title || dot(p[0].date)));
+        pager.appendChild(a);
+      });
+      var years = [], ul = q('[data-col-list]'), chips = q('[data-col-years]');
+      cols.forEach(function (x) { var y = x.date.slice(0, 4); if (years.indexOf(y) < 0) years.push(y); });
+      function show(y) {
+        ul.replaceChildren();
+        cols.filter(function (x) { return x.date.slice(0, 4) === y; }).forEach(function (x) {
+          var li = el('li'), a = el('a');
+          a.href = 'columns.html?d=' + x.date;
+          if (x === c) a.setAttribute('aria-current', 'page');
+          var tt = el('span', 'row__t', (x.title || '칼럼') + (x.author && x.author !== '김원재' ? ' · ' + x.author : '')); tt.title = tt.textContent; a.appendChild(tt);
+          a.appendChild(el('span', 'row__v', dot(x.date)));
+          li.appendChild(a); ul.appendChild(li);
+        });
+        chips.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.textContent === y + '년' ? 'true' : 'false'); });
+      }
+      chips.replaceChildren();
+      years.forEach(function (y) { var b = el('button', null, y + '년'); b.type = 'button'; b.addEventListener('click', function () { show(y); }); chips.appendChild(b); });
+      show(c.date.slice(0, 4));
+    }).catch(function () {});
+  }
+
+  // 스크롤하면 아래에서 떠오르기: blocks rise into place as they come into view,
+  // and the 울림 bars start growing from the bottom only once they are on screen.
+  // The page head adds html.rv before anything is drawn; without this script it is removed again.
+  var io = null;
+  function gridLike(e) {
+    if (e.children.length < 2) return false;
+    if (e.tagName === 'SECTION') return true;
+    var s = getComputedStyle(e);
+    return s.display.indexOf('grid') >= 0 || (s.display.indexOf('flex') >= 0 && s.flexWrap === 'wrap' && s.flexDirection.indexOf('row') === 0) || /^(UL|OL)$/.test(e.tagName);
+  }
+  function mark(e, i, depth) {
+    if (e.hasAttribute('data-rv') || (e.parentElement && e.parentElement.closest('[data-rv]')) || /^(SCRIPT|STYLE|DIALOG|TEMPLATE)$/.test(e.tagName) || e.hidden || /__bg\b|hero-slides|hero-tint/.test(e.className)) return;
+    if (depth < 3 && (gridLike(e) || /\b(wrap|band__in|qtiles|qics)\b/.test(e.className))) { Array.prototype.forEach.call(e.children, function (c, j) { mark(c, j, depth + 1); }); return; }
+    e.setAttribute('data-rv', '');
+    e.style.setProperty('--rv-d', Math.min(i, 6) * 70 + 'ms');
+    io.observe(e);
+  }
+  function reveal(scope) {
+    if (!document.documentElement.classList.contains('rv')) return;
+    if (!io) {
+      if (!('IntersectionObserver' in window)) { document.documentElement.classList.remove('rv'); return; }
+      io = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }
+    var first = q('section');
+    var sections = scope ? [scope] : qa('main section, body > section');
+    Array.prototype.forEach.call(sections, function (s) {
+      if (!scope && (s === first || s.classList.contains('page-hero'))) return;
+      Array.prototype.forEach.call(s.children, function (c, i) { mark(c, i, 0); });
+    });
+    qa('.bars').forEach(function (b) { if (!b.classList.contains('is-in')) io.observe(b); });
+    // anything near the very bottom can't scroll far enough to be seen: show it when the page bottom is reached
+    if (!window.__rvEnd) { window.__rvEnd = true; addEventListener('scroll', function () {
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) qa('[data-rv]:not(.is-in)').forEach(function (e) { e.classList.add('is-in'); });
+    }, { passive: true }); }
+  }
+  window.hanullimReveal = function (scope) {
+    if (scope) Array.prototype.forEach.call(scope.querySelectorAll('[data-rv]'), function (e) { e.removeAttribute('data-rv'); });
+    reveal(scope);
+  };
+  window.rvReady = true;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    reveal();
+    today(); tabs(); columnReader();
+    if (!q('[data-player],[data-news-list],[data-news-schedule],[data-bulletin-list],[data-bulletin-latest],[data-column-card]')) return;
+    fetch(ROOT + 'bulletins/index.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) {
+        var list = Array.isArray(d) ? d : (d.bulletins || []);
+        sermons(d.sermons); news(d.news, list); bulletinArchive(list); columnTeaser(d.columns);
+      }).catch(function () {});
+  });
+})();
+
+/* home hero: photo slides with indicator bars, swipe, and autoplay */
+(function () {
+  var box = document.querySelector('[data-slides]'), dots = document.querySelector('[data-dots]');
+  if (!box || !dots) return;
+  var imgs = Array.prototype.slice.call(box.querySelectorAll('img')), cur = 0, timer = null;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  box.classList.add('js');
+  imgs.forEach(function (im, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', (i + 1) + '번째 사진 보기');
+    b.addEventListener('click', function () { go(i); restart(); });
+    dots.appendChild(b);
+  });
+  function go(n) {
+    cur = (n + imgs.length) % imgs.length;
+    imgs.forEach(function (im, i) { im.classList.toggle('is-on', i === cur); });
+    Array.prototype.forEach.call(dots.children, function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  function restart() { if (still) return; clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 6000); }
+  go(0); restart();
+  var hero = box.closest('section'), x0 = null, y0 = null;
+  hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchend', function (e) {
+    if (x0 == null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+    x0 = null;
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else restart(); });
+})();
+
+/* back to top: shows when scrolling back up after reading down the page */
+(function () {
+  var btn = document.querySelector('[data-top]'); if (!btn) return;
+  var last = scrollY, hideT;
+  addEventListener('scroll', function () {
+    var y = scrollY, up = y < last - 4;
+    if (y > 700 && up) { btn.hidden = false; requestAnimationFrame(function () { btn.classList.add('is-on'); }); clearTimeout(hideT); hideT = setTimeout(function () { btn.classList.remove('is-on'); }, 3000); }
+    else if (y < 300 || y > last + 4) { btn.classList.remove('is-on'); }
+    last = y;
+  }, { passive: true });
+  btn.addEventListener('click', function () {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); btn.classList.remove('is-on');
+    var skip = document.querySelector('.skip'); setTimeout(function () { (document.querySelector('.brand') || document.body).focus({ preventScroll: true }); }, 600);
+  });
+})();
