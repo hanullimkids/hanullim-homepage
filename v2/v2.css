@@ -752,3 +752,125 @@ main > .sun-band:first-child{margin-top:0}
 .archive-gate__links{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .archive-gate__sub{color:#fff!important;font-weight:700;border-bottom:1.5px solid currentColor}
 @media (max-width:640px){.archive-gate{padding:56px 0}.archive-gate__lead{font-size:16px}}
+
+/* ===== 1221a: brand, calmer blue, hero slides, legal pages ===== */
+:root{--blue-deep:#2A3A66}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand__mark{width:36px;height:36px;border-radius:9px;flex:none;box-shadow:0 0 0 1px rgb(255 255 255/.25)}
+.brand__word{display:flex;flex-direction:column;line-height:1}
+.brand__ko{font:700 22px/1 var(--serif);letter-spacing:-.01em}
+.brand__en{margin-top:5px;font:600 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.menu__head .brand .brand__mark{box-shadow:none}
+@media (max-width:640px){.brand__mark{width:32px;height:32px}.brand__ko{font-size:20px}}
+
+/* softer, less saturated blue wash on photos */
+.page-hero{background:var(--blue-deep)}
+.page-hero__tint{background:linear-gradient(180deg,rgb(38 52 92/.74),rgb(34 46 82/.82))}
+.site-foot{background:var(--blue-deep)}
+.hero-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgb(30 42 76/.62) 0%,rgb(30 42 76/.5) 45%,rgb(30 42 76/.72) 100%)}
+.hero-where{display:block;margin-top:10px;font-size:15px;opacity:.85}
+
+/* home hero: three worship photos crossfading */
+.hero-slides{position:absolute;inset:0;background:#1d2a4e}
+.hero-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:heroFade 18s infinite}
+.hero-slides img:nth-child(1){animation-delay:0s}
+.hero-slides img:nth-child(2){animation-delay:6s}
+.hero-slides img:nth-child(3){animation-delay:12s}
+@keyframes heroFade{0%{opacity:0;transform:scale(1.04)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-slides img{animation:none}.hero-slides img:first-child{opacity:1}}
+
+/* home: sermon series as buttons */
+.pl-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pl-btns > a{flex-direction:column;justify-content:flex-start!important;gap:2px!important;padding:16px 18px!important;border:1px solid #D5D9E4!important;border-radius:14px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.pl-btns > a:hover{border-color:var(--blue)!important;box-shadow:0 8px 20px -14px rgb(37 73 224/.6)}
+.pl-btns > div{display:none}
+@media (max-width:520px){.pl-btns{grid-template-columns:1fr}}
+
+/* pastors: same tone for photos taken at different times */
+.photo.r34{filter:saturate(.82) contrast(1.03) brightness(1.02);object-position:center 25%}
+
+/* footer legal links */
+.site-foot__legal{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:flex-end}
+.site-foot__legal a{color:inherit;opacity:.8;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.site-foot__legal a:hover{opacity:1}
+@media (max-width:640px){.site-foot__legal{justify-content:flex-start}}
+
+/* legal pages */
+.legal{max-width:760px}
+.legal h2{margin:44px 0 12px;font:700 24px/1.35 var(--serif);color:var(--navy)}
+.legal p,.legal li{font-size:17px;line-height:1.85;color:#3a3f4a}
+.legal ul{padding-left:22px}
+.legal li{margin:6px 0}
+.legal a{color:var(--blue);text-decoration:underline}
+.legal__date{color:var(--ink-soft);font-size:15px}
+.hero-tint{background:linear-gradient(90deg,rgb(26 36 66/.82) 0%,rgb(26 36 66/.6) 50%,rgb(26 36 66/.4) 100%),linear-gradient(180deg,rgb(26 36 66/0) 60%,rgb(26 36 66/.55) 100%)}
+
+/* home: quick links + this week's sermon (clean, like v3) */
+.qk{background:#F5F3EE;padding:56px 0}
+.qics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:36px}
+.qic{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--ink)!important;text-align:center;text-decoration:none}
+.qic span{width:76px;height:76px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 18px rgb(31 47 92/.08);transition:transform .2s}
+.qic svg{width:30px;height:30px;stroke:var(--blue-deep);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.qic:hover span{transform:translateY(-3px)}
+.qtiles{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.qtile{border-radius:22px;padding:26px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;color:#fff!important;text-decoration:none}
+.qtile svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.6}
+.qtile b{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.qtile small{display:block;margin-top:4px;font-size:15px;font-weight:400;opacity:.85}
+.qtile i{font-style:normal;transition:transform .2s}.qtile:hover i{transform:translateX(4px)}
+.qt1{background:var(--blue)}.qt2{background:var(--blue-deep)}.qt3{background:var(--yellow);color:var(--navy)!important}
+.wsec{padding:88px 0 40px}
+.wsec .h2{margin:0 0 28px}
+.wser{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.wser__meta{margin:0 0 8px;color:var(--ink-soft);font-size:15px}
+.wser__title{margin:0 0 10px;font:700 clamp(24px,2.6vw,32px)/1.35 var(--serif);color:var(--navy);text-wrap:balance}
+.wser__by{margin:0 0 24px;color:var(--ink-soft)}
+@media (max-width:900px){.qics{grid-template-columns:repeat(3,1fr);row-gap:22px}.qtiles,.wser{grid-template-columns:1fr}.qtile{min-height:0;gap:22px}.wsec{padding:56px 0 24px}}
+@media (max-width:420px){.qic span{width:64px;height:64px}.qic{font-size:14px}}
+.hero-slides{overflow:hidden}
+
+/* phones: 설교 영상 full width, then 목회칼럼 (2) + 헌금 안내 (1) on one row */
+@media (max-width:900px){
+.qtiles{grid-template-columns:2fr 1fr;gap:12px}
+.qt1{grid-column:1/-1}
+.qt2,.qt3{padding:20px 18px}
+.qt2 b,.qt3 b{font-size:19px}
+.qt3 b{flex-direction:column;align-items:flex-start;gap:6px}
+.qt3 small{font-size:13px}
+.qt2 svg,.qt3 svg{width:42px;height:42px}
+}
+
+/* first screen of every page rises in on load */
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.page-hero__body > *,.hero-in > *{animation:riseIn .9s cubic-bezier(.2,.7,.2,1) both}
+.page-hero__body > *:nth-child(2),.hero-in > *:nth-child(2){animation-delay:.15s}
+.page-hero__body > *:nth-child(3),.hero-in > *:nth-child(3){animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.page-hero__body > *,.hero-in > *{animation:none}}
+
+/* tiles about 85% as tall */
+.qtile{min-height:152px;padding:22px 24px}
+.qtile__logo{width:48px;height:48px;border-radius:12px;box-shadow:0 0 0 1.5px rgb(255 255 255/.55)}
+@media (max-width:900px){.qtile{padding:18px 20px;gap:16px}.qt2,.qt3{padding:17px 16px}.qtile svg,.qtile__logo{width:40px;height:40px}}
+
+/* official 한울림 logo mark (bars + cross), follows the text color */
+.brand__mark{width:44px;height:auto;border-radius:0;box-shadow:none!important;flex:none}
+.brand__en{font-family:"Avenir Next","Avenir","Nunito Sans",var(--sans);font-weight:500;letter-spacing:.2em}
+.qtile__logo{width:64px;height:auto;border-radius:0;box-shadow:none}
+@media (max-width:640px){.brand__mark{width:38px}}
+@media (max-width:900px){.qtile__logo{width:52px;height:auto}}
+@media (max-width:900px){
+.qtiles{grid-auto-rows:auto}
+.qt2,.qt3{gap:10px}
+.qt2 svg,.qt3 svg{width:34px;height:34px}
+.qt2 b,.qt3 b{font-size:18px}
+.qt2 small,.qt3 small{font-size:13px;line-height:1.4}
+.qt2 small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qt3 b{gap:2px}
+}
+@media (max-width:900px){
+.qt3 b{flex-direction:row;align-items:flex-end}
+.qt3 small{display:none}
+.qt3 i,.qt2 i{font-size:18px}
+.qt2 b span,.qt3 b span{min-width:0}
+}
+.qtile svg.qtile__logo{fill:currentColor;stroke:none}

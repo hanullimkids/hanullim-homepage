@@ -213,8 +213,8 @@
     return s.display.indexOf('grid') >= 0 || (s.display.indexOf('flex') >= 0 && s.flexWrap === 'wrap' && s.flexDirection.indexOf('row') === 0) || /^(UL|OL)$/.test(e.tagName);
   }
   function mark(e, i, depth) {
-    if (e.hasAttribute('data-rv') || (e.parentElement && e.parentElement.closest('[data-rv]')) || /^(SCRIPT|STYLE|DIALOG|TEMPLATE)$/.test(e.tagName) || e.hidden) return;
-    if (depth < 3 && gridLike(e)) { Array.prototype.forEach.call(e.children, function (c, j) { mark(c, j, depth + 1); }); return; }
+    if (e.hasAttribute('data-rv') || (e.parentElement && e.parentElement.closest('[data-rv]')) || /^(SCRIPT|STYLE|DIALOG|TEMPLATE)$/.test(e.tagName) || e.hidden || /__bg\b|hero-slides|hero-tint/.test(e.className)) return;
+    if (depth < 3 && (gridLike(e) || /\b(wrap|band__in|qtiles|qics)\b/.test(e.className))) { Array.prototype.forEach.call(e.children, function (c, j) { mark(c, j, depth + 1); }); return; }
     e.setAttribute('data-rv', '');
     e.style.setProperty('--rv-d', Math.min(i, 6) * 70 + 'ms');
     io.observe(e);
