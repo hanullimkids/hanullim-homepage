@@ -54,7 +54,7 @@
   // ---------- one album ----------
   function show(a) {
     album = a; photos = a.photos || [];
-    document.title = a.title + ' | 한울림교회 사진';
+    document.title = a.title + ' | 사진 | 한울림교회 Hanullim Church';
     hero.title.textContent = a.title;
     hero.lead.replaceChildren();
     hero.lead.appendChild(document.createTextNode([meta(a), photos.length + '장'].filter(Boolean).join(' · ') + ' · '));

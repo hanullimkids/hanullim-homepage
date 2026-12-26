@@ -165,7 +165,7 @@
       var want = new URLSearchParams(location.search).get('d');
       var i = Math.max(0, cols.findIndex(function (c) { return c.date === want; }));
       var c = cols[i], name = c.title || dot(c.date) + ' 칼럼', who = c.author || '김원재';
-      document.title = name + ' | 한울림교회 목회칼럼';
+      document.title = name + ' | 목회칼럼 | 한울림교회 Hanullim Church';
       q('[data-col-title]').textContent = name;
       var sign = q('[data-col-sign]');
       var role = { '김원재': ' 목사', '차유미': ' 목사', 'Nathan Gasaway': ' 목사', '박언약': ' 전도사' }[who] || '';
