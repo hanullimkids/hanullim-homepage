@@ -25,10 +25,10 @@ a:focus-visible{outline:3px solid #FFD45A;outline-offset:3px}
 </style>
 <style>@media (max-width: 640px){.bars{gap:2px !important;height:120px !important}.bar{min-width:1px !important}h1{font-size:44px !important}h2{font-size:32px !important;line-height:1.25 !important}}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="v2.css?v=1226e">
+<link rel="stylesheet" href="v2.css?v=1226h">
 <style>.hero{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}.hero .hero-in{flex:1 0 auto}.hero .bars{flex:none;width:100%;box-sizing:border-box}@media (max-width:640px){.hero .hero-in{padding:28px 20px 28px !important;gap:22px !important}.hero h1{font-size:40px !important}.hero .bars{padding:12px 20px 0 !important}}</style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rv');setTimeout(function(){if(!window.rvReady)document.documentElement.classList.remove('rv')},2500)}</script>
-<script src="v2.js?v=1226e" defer></script>
+<script src="v2.js?v=1226h" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -36,7 +36,7 @@ a:focus-visible{outline:3px solid #FFD45A;outline-offset:3px}
 
 <!-- 첫 화면: 울림 -->
 <section class="on-blue hero" style="background: #2A3A66; color: #FFFFFF; position: relative; overflow: hidden">
-<div class="hero-slides" aria-hidden="true"><img src="../photos/hero-slide-1.jpg" alt=""><img src="../photos/hero-slide-3.jpg" alt=""><img src="../photos/hero-slide-2.jpg" alt=""></div>
+<div class="hero-slides" aria-hidden="true" data-slides><img src="../photos/hero-worship-1.jpg" alt=""><img src="../photos/hero-worship-3.jpg" alt=""><img src="../photos/hero-worship-4.jpg" alt=""></div>
 <div class="hero-tint"></div>
 <header class="site-head wrap">
 <a class="brand" href="./" aria-label="한울림교회 홈"><svg class="brand__mark" viewBox="0 0 1381 951" fill="currentColor" aria-hidden="true"><rect x="0" y="213" width="76" height="738" rx="38"/><rect x="154" y="325" width="75" height="514" rx="37.5"/><rect x="308" y="439" width="74" height="280" rx="37"/><rect x="462" y="361" width="73" height="434" rx="36.5"/><rect x="846" y="361" width="73" height="434" rx="36.5"/><rect x="999" y="439" width="74" height="280" rx="37"/><rect x="1152" y="325" width="75" height="514" rx="37.5"/><rect x="1305" y="213" width="76" height="738" rx="38"/><rect x="652" y="0" width="76" height="865"/><rect x="458" y="216" width="464" height="76"/></svg><span class="brand__word"><span class="brand__ko">한울림교회</span><span class="brand__en">Hanullim Church</span></span></a>
@@ -62,6 +62,7 @@ a:focus-visible{outline:3px solid #FFD45A;outline-offset:3px}
 </div>
 </div>
 
+<div class="hero-dots" aria-label="첫 화면 사진 고르기" role="group" data-dots></div>
 <div class="bars" aria-hidden="true" style="position: relative; max-width: 1320px; margin: 0 auto; padding: 24px 32px 0; height: 200px; display: flex; align-items: flex-end; gap: 6px">
 <div class="bar" style="flex: 1 1 0; min-width: 2px; height: 30px; opacity: 0.51; animation-delay: 704ms, 2304ms; animation-duration: 1.6s, 1.6s; background: #FFFFFF; border-radius: 3px 3px 0 0"></div>
 <div class="bar" style="flex: 1 1 0; min-width: 2px; height: 45px; opacity: 0.54; animation-delay: 682ms, 2282ms; animation-duration: 1.6s, 2.7s; background: #FFFFFF; border-radius: 3px 3px 0 0"></div>
@@ -215,5 +216,6 @@ a:focus-visible{outline:3px solid #FFD45A;outline-offset:3px}
 </footer>
 
 </div>
+<button class="to-top" type="button" aria-label="맨 위로" data-top hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></button>
 </body>
 </html>

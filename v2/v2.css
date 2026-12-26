@@ -874,3 +874,33 @@ main > .sun-band:first-child{margin-top:0}
 .qt2 b span,.qt3 b span{min-width:0}
 }
 .qtile svg.qtile__logo{fill:currentColor;stroke:none}
+
+/* four worship photos, 6s each */
+.hero-slides img{animation:heroFade4 24s infinite}
+.hero-slides img:nth-child(1){animation-delay:0s}.hero-slides img:nth-child(2){animation-delay:6s}
+.hero-slides img:nth-child(3){animation-delay:12s}.hero-slides img:nth-child(4){animation-delay:18s}
+@keyframes heroFade4{0%{opacity:0;transform:scale(1.04)}5%{opacity:1}25%{opacity:1}30%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero-slides img{animation:none}}
+
+/* hero slides driven by script */
+.hero-slides.js img{animation:none!important;opacity:0;transform:scale(1.03);transition:opacity 1.2s ease,transform 7s ease-out}
+.hero-slides.js img.is-on{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.hero-slides.js img{transition:none;transform:none}}
+.hero-dots{position:relative;z-index:2;max-width:1320px;margin:0 auto;padding:0 32px;display:flex;gap:8px}
+.hero-dots button{width:32px;height:16px;padding:0;border:0;background:transparent;cursor:pointer;position:relative}
+.hero-dots button::before{content:"";position:absolute;left:0;right:0;top:6px;height:3px;border-radius:2px;background:rgb(255 255 255/.45);transition:background .3s}
+.hero-dots button[aria-current="true"]::before{background:#fff}
+.hero-dots button:hover::before{background:rgb(255 255 255/.8)}
+@media (max-width:640px){.hero-dots{padding:0 20px}}
+
+/* back-to-top button */
+.to-top{position:fixed;right:18px;bottom:22px;z-index:900;width:48px;height:48px;border-radius:50%;border:0;background:var(--blue-deep);color:#fff;box-shadow:0 10px 24px -8px rgb(20 30 60/.55);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.to-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero: three slides */
+/* 예배 page: tighter spacing around 주중 예배 · 처음 오신다면 · 한 주의 리듬 */
+.sun-band + .section{padding-top:64px;padding-bottom:64px}
+.first-warm{margin-top:0!important;padding-top:64px!important;padding-bottom:64px!important}
+.first-warm + .section{padding-top:64px}
+@media (max-width:640px){.sun-band + .section,.first-warm + .section{padding-top:44px;padding-bottom:44px}.first-warm{padding-top:44px!important;padding-bottom:44px!important}}

@@ -257,3 +257,51 @@
       }).catch(function () {});
   });
 })();
+
+/* home hero: photo slides with indicator bars, swipe, and autoplay */
+(function () {
+  var box = document.querySelector('[data-slides]'), dots = document.querySelector('[data-dots]');
+  if (!box || !dots) return;
+  var imgs = Array.prototype.slice.call(box.querySelectorAll('img')), cur = 0, timer = null;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  box.classList.add('js');
+  imgs.forEach(function (im, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', (i + 1) + '번째 사진 보기');
+    b.addEventListener('click', function () { go(i); restart(); });
+    dots.appendChild(b);
+  });
+  function go(n) {
+    cur = (n + imgs.length) % imgs.length;
+    imgs.forEach(function (im, i) { im.classList.toggle('is-on', i === cur); });
+    Array.prototype.forEach.call(dots.children, function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  function restart() { if (still) return; clearInterval(timer); timer = setInterval(function () { go(cur + 1); }, 6000); }
+  go(0); restart();
+  var hero = box.closest('section'), x0 = null, y0 = null;
+  hero.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  hero.addEventListener('touchend', function (e) {
+    if (x0 == null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { go(cur + (dx < 0 ? 1 : -1)); restart(); }
+    x0 = null;
+  }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearInterval(timer); else restart(); });
+})();
+
+/* back to top: shows when scrolling back up after reading down the page */
+(function () {
+  var btn = document.querySelector('[data-top]'); if (!btn) return;
+  var last = scrollY, hideT;
+  addEventListener('scroll', function () {
+    var y = scrollY, up = y < last - 4;
+    if (y > 700 && up) { btn.hidden = false; requestAnimationFrame(function () { btn.classList.add('is-on'); }); clearTimeout(hideT); hideT = setTimeout(function () { btn.classList.remove('is-on'); }, 3000); }
+    else if (y < 300 || y > last + 4) { btn.classList.remove('is-on'); }
+    last = y;
+  }, { passive: true });
+  btn.addEventListener('click', function () {
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); btn.classList.remove('is-on');
+    var skip = document.querySelector('.skip'); setTimeout(function () { (document.querySelector('.brand') || document.body).focus({ preventScroll: true }); }, 600);
+  });
+})();
