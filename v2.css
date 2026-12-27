@@ -935,3 +935,11 @@ main > .sun-band:first-child{margin-top:0}
 .col-letter__body{font-family:var(--sans)}
 @media (max-width:640px){.letter__body p{font-size:16.5px}}
 .chips button[aria-pressed="true"]{background:var(--blue-deep);border-color:var(--blue-deep)}
+
+/* 헌금: 손바닥 하트가 다 보이도록 사진을 줄여 오른쪽에 둠 */
+.page-hero--give{background:#120f10}
+@media (min-width:700px){
+  .page-hero--give .page-hero__photo{left:auto;right:0;width:auto;max-width:72%;height:100%;object-fit:cover;object-position:center}
+  .page-hero--give .page-hero__tint{background:linear-gradient(90deg,#120f10 0%,#120f10 30%,rgb(18 15 16/.75) 50%,rgb(18 15 16/.25) 75%,rgb(18 15 16/.15) 100%)}
+}
+@media (max-width:699px){.page-hero--give .page-hero__photo{object-position:center 45%}}
