@@ -1,6 +1,19 @@
 {
  "albums": [
   {
+   "id": "b88c30ae98",
+   "title": "2026 Christmas",
+   "date": "2026-12-24",
+   "place": "",
+   "count": 32,
+   "cover": {
+    "u": "https://lh3.googleusercontent.com/pw/AP1GczM1EyfeXnokbdXCT0Lfbfzrusrdzuo2zyLLf6IYNJxNVAzh7WhuioCI-HaGFHAEQ9EHGPq6addWjZAmRKQIerlMwU46DyqNucwraehWdwOfYB5eY-pr",
+    "w": 3464,
+    "h": 4618
+   },
+   "link": "https://photos.app.goo.gl/iwDzgMVP26HkuuKf6"
+  },
+  {
    "id": "c347cd6b97",
    "title": "추수감사주일",
    "date": "2026-11-22",
