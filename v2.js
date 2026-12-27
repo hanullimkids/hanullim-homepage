@@ -50,15 +50,62 @@
       });
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('aria-controls')); }); });
-    function fromHash() {
-      var h = location.hash.slice(1);
-      if (h === 'kids' || h === 'yg' || h === 'yam') { pick(h); var t = document.getElementById('ministries'); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+    // open the tab, then show the section from its heading ("다음세대 · Starkids · YG · YAM") and the tab buttons,
+    // not from the panel the address points at
+    function toHead(smooth) {
+      var head = q('#ministries .section-head'); if (!head) return;
+      var y = head.getBoundingClientRect().top + window.pageYOffset - 24;
+      window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
     }
+    function isTab() { var h = location.hash.slice(1); return h === 'kids' || h === 'yg' || h === 'yam' ? h : ''; }
+    function fromHash(e) {
+      var h = isTab(); if (!h) return;
+      pick(h); toHead(!!e && !reduceMotion());
+    }
+    function reduceMotion() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
     fromHash();
+    if (isTab()) {
+      // the browser jumps to #kids on its own after the page loads; move back to the heading after that jump
+      addEventListener('load', function () { setTimeout(function () { toHead(false); }, 60); });
+    }
     addEventListener('hashchange', fromHash);
     // a card that points at the tab already in the address bar still opens it
     qa('a[href="#kids"], a[href="#yg"], a[href="#yam"]').forEach(function (a) {
-      a.addEventListener('click', function () { if (location.hash === a.getAttribute('href')) fromHash(); });
+      a.addEventListener('click', function () { if (location.hash === a.getAttribute('href')) fromHash(true); });
+    });
+  }
+
+  // 다음세대: 부서 앨범 미리보기 (갤러리 데이터에서 앨범마다 사진 3장)
+  function albumPreviews() {
+    qa('[data-albums]').forEach(function (box) {
+      var ids = box.getAttribute('data-albums').split(',');
+      Promise.all(ids.map(function (id) {
+        return fetch('gallery/albums/' + id.trim() + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      })).then(function (list) {
+        list.forEach(function (a) {
+          if (!a || !a.photos || !a.photos.length) return;
+          var ph = a.photos, n = ph.length, picks = [];
+          var ci = a.cover ? ph.findIndex(function (p) { return p.u === a.cover.u; }) : 0;
+          [ci < 0 ? 0 : ci, Math.floor(n / 3), Math.floor(2 * n / 3)].forEach(function (i) { if (picks.indexOf(i) < 0 && i < n) picks.push(i); });
+          for (var k = 1; picks.length < Math.min(3, n) && k < n; k++) if (picks.indexOf(k) < 0) picks.push(k);
+          var url = 'gallery.html?album=' + encodeURIComponent(a.id);
+          var card = document.createElement('article'); card.className = 'kid-album';
+          var thumbs = document.createElement('div'); thumbs.className = 'kid-album__thumbs';
+          picks.forEach(function (i, idx) {
+            var l = document.createElement('a'); l.href = url + '#' + (i + 1);
+            var img = document.createElement('img'); img.loading = 'lazy'; img.alt = a.title + ' 사진 ' + (idx + 1);
+            img.src = ph[i].u + (idx === 0 ? '=w900-h600-c' : '=w440-h330-c');
+            l.appendChild(img); thumbs.appendChild(l);
+          });
+          var meta = document.createElement('a'); meta.className = 'kid-album__meta'; meta.href = url;
+          var d = (a.date || '').replace(/-/g, '.');
+          meta.innerHTML = '<b></b><span></span><i aria-hidden="true">앨범 보기 →</i>';
+          meta.querySelector('b').textContent = a.title === 'Vbs' ? 'VBS 여름성경학교' : a.title;
+          meta.querySelector('span').textContent = d + ' · 사진 ' + (a.count || n) + '장';
+          card.appendChild(thumbs); card.appendChild(meta); box.appendChild(card);
+        });
+        if (!box.children.length) box.parentNode.hidden = true;
+      });
     });
   }
 
@@ -247,7 +294,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     reveal();
-    today(); tabs(); columnReader();
+    today(); tabs(); columnReader(); albumPreviews();
     if (!q('[data-player],[data-news-list],[data-news-schedule],[data-bulletin-list],[data-bulletin-latest],[data-column-card]')) return;
     fetch(ROOT + 'bulletins/index.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })

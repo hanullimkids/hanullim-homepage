@@ -943,3 +943,37 @@ main > .sun-band:first-child{margin-top:0}
   .page-hero--give .page-hero__tint{background:linear-gradient(90deg,#120f10 0%,#120f10 30%,rgb(18 15 16/.75) 50%,rgb(18 15 16/.25) 75%,rgb(18 15 16/.15) 100%)}
 }
 @media (max-width:699px){.page-hero--give .page-hero__photo{object-position:center 45%}}
+
+/* Starkids: 미션 · 담당 목사 한마디 */
+.mission{margin:0 0 24px;padding:20px 22px;background:#f4f6fb;border-radius:14px}
+.mission__label{margin:0 0 6px;font-weight:700;color:var(--blue-deep);font-size:15px}
+.mission p:not(.mission__label){margin:0 0 10px;font-size:16px;line-height:1.75;color:var(--ink-soft)}.mission p:last-child{margin-bottom:0}
+.pastor-note{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:start;margin:0 0 28px}
+.pastor-note img{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block}
+.pastor-note blockquote{margin:0}
+.pastor-note blockquote p{margin:0 0 8px;font-size:16px;line-height:1.75;color:var(--ink);font-style:italic}
+.pastor-note figcaption{font-size:14px;font-weight:700;color:var(--navy)}
+.yam__more{grid-column:1/-1;justify-self:end;font-weight:700;color:var(--blue-deep);text-decoration:none;font-size:15px}
+.yam__more:hover{text-decoration:underline}
+@media (max-width:560px){.pastor-note{grid-template-columns:56px 1fr;gap:12px}.pastor-note img{width:56px;height:56px}}
+
+/* 부서 앨범 미리보기 */
+.kid-albums{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.kid-albums__head{margin:0 0 18px;font:700 24px/1.3 var(--serif);color:var(--navy)}
+.kid-albums__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.kid-album{display:flex;flex-direction:column;gap:12px}
+.kid-album__thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kid-album__thumbs a:first-child{grid-column:1/-1}
+.kid-album__thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#e9ecf3}
+.kid-album__thumbs a:first-child img{aspect-ratio:3/2}
+.kid-album__meta{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;text-decoration:none;color:var(--ink)}
+.kid-album__meta b{font-size:17px;color:var(--navy)}
+.kid-album__meta span{grid-row:2;font-size:14px;color:var(--ink-soft)}
+.kid-album__meta i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;color:var(--blue-deep);font-size:15px;white-space:nowrap}
+.kid-album__meta:hover b{text-decoration:underline}
+@media (max-width:700px){.kid-albums__grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);margin:0 calc(-1 * var(--pad));padding:0 var(--pad) 8px;scrollbar-width:none}.kid-albums__grid::-webkit-scrollbar{display:none}.kid-album{flex:0 0 78%;scroll-snap-align:start}.kid-albums__head::after{content:'  옆으로 넘겨 보세요';font:400 13px/1 var(--sans);color:var(--ink-soft)}}
+@media (min-width:1100px){.kid-albums__grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.kid-album__meta{grid-template-columns:1fr}.kid-album__meta i{grid-row:auto;grid-column:auto;margin-top:4px}}
+
+.kid-albums__grid:has(> .kid-album:only-child) .kid-album{max-width:560px}
+@media (min-width:1100px){.kid-albums__grid:has(> .kid-album:only-child){grid-template-columns:minmax(0,560px)}}
+.kid-albums:has(.kid-album:only-child) .kid-albums__head::after{content:none}
