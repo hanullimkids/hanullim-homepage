@@ -50,7 +50,7 @@
       });
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('aria-controls')); }); });
-    // open the tab, then show the section from its heading ("다음세대 · Starkids · YG · YAM") and the tab buttons,
+    // open the tab, then show the section from its heading ("다음세대 · Starkids · Youth · YAM") and the tab buttons,
     // not from the panel the address points at
     function toHead(smooth) {
       var head = q('#ministries .section-head'); if (!head) return;
