@@ -339,11 +339,29 @@
 /* back to top: shows when scrolling back up after reading down the page */
 (function () {
   var btn = document.querySelector('[data-top]'); if (!btn) return;
+  // on phones a slim bar with the church name and the menu button slides down from the top while scrolling up
+  var opener = document.querySelector('[data-menu-open]'), brand = document.querySelector('.site-head .brand'), fab = null;
+  if (opener && brand) {
+    fab = document.createElement('div');
+    fab.className = 'mbar'; fab.hidden = true;
+    var b2 = brand.cloneNode(true); b2.removeAttribute('id');
+    var m2 = document.createElement('button');
+    m2.type = 'button'; m2.className = 'menu-btn'; m2.setAttribute('aria-label', '메뉴 열기');
+    m2.innerHTML = '<span></span><span></span><span></span>';
+    m2.addEventListener('click', function () { fab.classList.remove('is-on'); btn.classList.remove('is-on'); opener.click(); });
+    fab.appendChild(b2); fab.appendChild(m2);
+    document.body.appendChild(fab);
+  }
   var last = scrollY, hideT;
   addEventListener('scroll', function () {
-    var y = scrollY, up = y < last - 4;
+    var y = scrollY, up = y < last - 4, down = y > last + 4;
     if (y > 700 && up) { btn.hidden = false; requestAnimationFrame(function () { btn.classList.add('is-on'); }); clearTimeout(hideT); hideT = setTimeout(function () { btn.classList.remove('is-on'); }, 3000); }
-    else if (y < 300 || y > last + 4) { btn.classList.remove('is-on'); }
+    else if (y < 300 || down) { btn.classList.remove('is-on'); }
+    if (fab) {
+      // the bar stays while reading back up, and leaves when reading on or when the real header is in view
+      if (y > 160 && up) { fab.hidden = false; requestAnimationFrame(function () { fab.classList.add('is-on'); }); }
+      else if (y < 90 || down) { fab.classList.remove('is-on'); }
+    }
     last = y;
   }, { passive: true });
   btn.addEventListener('click', function () {

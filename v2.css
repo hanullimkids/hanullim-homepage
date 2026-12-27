@@ -977,3 +977,14 @@ main > .sun-band:first-child{margin-top:0}
 .kid-albums__grid:has(> .kid-album:only-child) .kid-album{max-width:560px}
 @media (min-width:1100px){.kid-albums__grid:has(> .kid-album:only-child){grid-template-columns:minmax(0,560px)}}
 .kid-albums:has(.kid-album:only-child) .kid-albums__head::after{content:none}
+/* 휴대폰 사파리: 맨 아래 주소창 뒤가 하얗게 비지 않도록 페이지 바깥색을 바닥과 같은 남색으로 */
+html{background:var(--blue-deep)}
+.site-foot{padding-bottom:env(safe-area-inset-bottom)}
+
+/* 휴대폰: 위로 올릴 때 내려오는 머리줄 (로고 + 메뉴) */
+.mbar{position:fixed;left:0;right:0;top:0;z-index:950;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) var(--pad,20px) 10px;background:rgb(42 58 102/.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 20px -10px rgb(10 20 50/.6);transform:translateY(-110%);transition:transform .28s ease}
+.mbar.is-on{transform:none}
+.mbar .brand{color:#fff;text-decoration:none;font-size:20px}
+.mbar .menu-btn{display:flex;background:rgb(255 255 255/.16)}
+@media (min-width:901px){.mbar{display:none}}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}
