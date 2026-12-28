@@ -12,7 +12,7 @@
 // "cover" is the photo number to use as the album cover.
 // "hide": [5, 12] leaves those photo numbers out of the page.
 // "show": [3, 8, 21] shows only those photo numbers (photos picked by hand).
-// Albums with more than 30 photos are trimmed automatically to the good ones (tools/curate.mjs):
+// Albums with 6 photos or more are trimmed automatically to the good ones (tools/curate.mjs):
 // blurry, dark and repeated shots drop out, and at most 100 stay.
 // "pick": 60 changes that 100; "pick": "all" shows every photo.
 //
@@ -29,7 +29,7 @@ const OUT = `${DIR}/albums`;
 mkdirSync(OUT, { recursive: true });
 const CACHE = `${DIR}/cache`;
 mkdirSync(CACHE, { recursive: true });
-const AUTO_OVER = 30, AUTO_LIMIT = 100;
+const AUTO_OVER = 5, AUTO_LIMIT = 100; // albums of 6 photos or more are checked; small ones (≤30) only lose clearly bad shots
 
 // ---- the album list from the Google Sheet ----
 function parseCsv(text) {
@@ -220,7 +220,7 @@ for (const a of albums) {
     const cache = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : {};
     const limit = Number.isInteger(a.pick) && a.pick > 0 ? a.pick : AUTO_LIMIT;
     const cand = photos.map((p, i) => ({ p, i })).filter(({ i }) => !hide.has(i));
-    const r = await curate(cand.map((c) => c.p), { limit, cache });
+    const r = await curate(cand.map((c) => c.p), { limit, cache, small: photos.length <= 30 });
     writeFileSync(cacheFile, JSON.stringify(r.cache) + '\n');
     if (r.keep) chosen = new Set(r.keep.map((k) => cand[k].i));
   }

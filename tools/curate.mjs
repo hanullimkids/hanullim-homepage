@@ -62,7 +62,7 @@ const hamming = (a, b) => {
 
 // photos: [{u,w,h,t}] in time order. Returns the indexes to keep, in time order,
 // or null when the photos couldn't be looked at (then the album is shown whole).
-export async function curate(photos, { limit = 100, cache = {}, fetchSmall } = {}) {
+export async function curate(photos, { limit = 100, cache = {}, fetchSmall, small = false } = {}) {
   if (!(await sharp())) { console.warn('  (sharp is not installed: showing every photo)'); return { keep: null, cache }; }
   const get = fetchSmall || (async (u) => {
     const r = await fetch(u + SMALL);
@@ -89,7 +89,8 @@ export async function curate(photos, { limit = 100, cache = {}, fetchSmall } = {
   // sharpness is judged within the album: phones and lighting differ from event to event
   const laps = feats.filter(Boolean).map((f) => f.lap).sort((a, b) => a - b);
   const q = (p) => laps[Math.min(laps.length - 1, Math.floor(p * laps.length))] || 0;
-  const blurLine = Math.min(q(0.2), 60);
+  // a small album only drops shots that are clearly out of focus; a big one also drops its softest fifth
+  const blurLine = small ? Math.min(q(0.1), 35) : Math.min(q(0.2), 60);
   const score = (f) => Math.log(1 + f.lap) - (f.mean < 45 || f.mean > 225 ? 1.5 : 0) - f.clip * 3;
 
   let cand = [];
