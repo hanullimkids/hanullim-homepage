@@ -1267,3 +1267,10 @@ html{background:var(--blue-deep)}
 .prayer-band .card--line{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.22);color:#fff;max-width:640px;backdrop-filter:blur(2px)}
 .prayer-band .card--line .small{color:rgb(255 255 255/.88)}
 .prayer-band .welcome-card__t{color:var(--yellow)}
+.prayer-band .section-head{display:block;max-width:640px;margin-bottom:28px}
+.prayer-band .section-head .note{margin-top:12px}
+.prayer-band{padding-top:96px;padding-bottom:96px}
+.prayer-band::before{background:linear-gradient(90deg,rgb(20 22 34/.94) 0%,rgb(20 22 34/.85) 42%,rgb(20 22 34/.25) 75%,rgb(20 22 34/.1) 100%)}
+.prayer-band .card--line{background:none;border:0;padding:0;backdrop-filter:none}
+@media (max-width:800px){.prayer-band{padding-top:64px;padding-bottom:64px}.prayer-band__bg{object-position:78% center;opacity:.55}.prayer-band::before{background:rgb(20 22 34/.7)}}
+.prayer-band .section-head,.prayer-band .card--line{max-width:500px}
