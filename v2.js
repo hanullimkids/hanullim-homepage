@@ -76,6 +76,34 @@
   }
 
   // 다음세대: 부서 앨범 미리보기 (갤러리 데이터에서 앨범마다 사진 3장)
+
+  // 찬양 오디오 목록: praise/*.json  {"tracks":[{"date":"2026-12-20","title":"곡 제목","note":"주일 2부","src":"...mp3"}]}
+  function tracks() {
+    qa('[data-tracks]').forEach(function (box) {
+      fetch(box.getAttribute('data-tracks'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
+        var list = (d && d.tracks) || []; if (!list.length) return;
+        list.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+        var byYear = {}; list.forEach(function (t) { var y = (t.date || '').slice(0, 4) || '기타'; (byYear[y] = byYear[y] || []).push(t); });
+        box.textContent = '';
+        Object.keys(byYear).sort().reverse().forEach(function (y, i) {
+          var det = document.createElement('details'); det.className = 'tracks__year'; if (i === 0) det.open = true;
+          var sum = document.createElement('summary'); sum.textContent = y + '년 · ' + byYear[y].length + '곡'; det.appendChild(sum);
+          var ol = document.createElement('ol'); ol.className = 'tracks__list';
+          byYear[y].forEach(function (t) {
+            var li = document.createElement('li');
+            var meta = document.createElement('div'); meta.className = 'tracks__meta';
+            var tt = document.createElement('b'); tt.textContent = t.title || '찬양';
+            var dd = document.createElement('span'); dd.textContent = (t.date || '').replace(/-/g, '.') + (t.note ? ' · ' + t.note : '');
+            meta.appendChild(tt); meta.appendChild(dd);
+            var au = document.createElement('audio'); au.controls = true; au.preload = 'none'; au.src = t.src;
+            au.addEventListener('play', function () { qa('.tracks audio').forEach(function (o) { if (o !== au) o.pause(); }); });
+            li.appendChild(meta); li.appendChild(au); ol.appendChild(li);
+          });
+          det.appendChild(ol); box.appendChild(det);
+        });
+      });
+    });
+  }
   function albumPreviews() {
     var boxes = qa('[data-albums]'); if (!boxes.length) return;
     // fixed albums (data-albums) + any album whose title matches data-album-match, newest first
@@ -306,7 +334,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     reveal();
-    today(); tabs(); columnReader(); albumPreviews();
+    today(); tabs(); columnReader(); albumPreviews(); tracks();
     if (!q('[data-player],[data-news-list],[data-news-schedule],[data-bulletin-list],[data-bulletin-latest],[data-column-card]')) return;
     fetch(ROOT + 'bulletins/index.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
