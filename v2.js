@@ -78,6 +78,18 @@
   // 다음세대: 부서 앨범 미리보기 (갤러리 데이터에서 앨범마다 사진 3장)
 
   // 찬양 오디오 목록: praise/*.json  {"tracks":[{"date":"2026-12-20","title":"곡 제목","note":"주일 2부","src":"...mp3"}]}
+  function vals() {
+    var list = document.querySelector('[data-vals]');
+    if (!list || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    list.classList.add('is-live');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) e.target.classList.add('is-on');
+        else if (e.boundingClientRect.top > 0) e.target.classList.remove('is-on');
+      });
+    }, { rootMargin: '0px 0px -35% 0px' });
+    list.querySelectorAll('.vals__row').forEach(function (r) { io.observe(r); });
+  }
   function tracks() {
     qa('[data-tracks]').forEach(function (box) {
       fetch(box.getAttribute('data-tracks'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
@@ -334,7 +346,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     reveal();
-    today(); tabs(); columnReader(); albumPreviews(); tracks();
+    today(); tabs(); columnReader(); albumPreviews(); tracks(); vals();
     if (!q('[data-player],[data-news-list],[data-news-schedule],[data-bulletin-list],[data-bulletin-latest],[data-column-card]')) return;
     fetch(ROOT + 'bulletins/index.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
