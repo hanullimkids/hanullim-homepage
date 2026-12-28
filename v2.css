@@ -990,3 +990,7 @@ html{background:var(--blue-deep)}
 @media (min-width:901px){.mbar{display:none}}
 @media (prefers-reduced-motion:reduce){.mbar{transition:none}}
 
+
+.page-hero__photo--b{opacity:0;animation:heroSwap 14s ease-in-out infinite}
+@keyframes heroSwap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.page-hero__photo--b{animation:none}}
