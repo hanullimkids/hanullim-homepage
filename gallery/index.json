@@ -1,6 +1,19 @@
 {
  "albums": [
   {
+   "id": "471cfaf440",
+   "title": "아동부 겨울 Outdoor Activity",
+   "date": "2026-12-27",
+   "place": "",
+   "count": 28,
+   "cover": {
+    "u": "https://lh3.googleusercontent.com/pw/AP1GczOJ-Rbze73jvroVuqxXDnuShZ6MS8FZpVM0-5xV9O1WBRDTi-p4GQuovuOr0YaqM7BEninPgI36oxIDPfYYv9ZUN4B8dE3Oh8ivStMq7locjMKppjZf",
+    "w": 1080,
+    "h": 1920
+   },
+   "link": "https://photos.app.goo.gl/UqSXRxxBbc4tKkRZ8"
+  },
+  {
    "id": "b88c30ae98",
    "title": "2026 Christmas",
    "date": "2026-12-24",
@@ -12,6 +25,19 @@
     "h": 4618
    },
    "link": "https://photos.app.goo.gl/iwDzgMVP26HkuuKf6"
+  },
+  {
+   "id": "387de6c72e",
+   "title": "YAM Christmas party",
+   "date": "2026-12-11",
+   "place": "",
+   "count": 40,
+   "cover": {
+    "u": "https://lh3.googleusercontent.com/pw/AP1GczPtgIhFFp_r1MOguGrpKQp049ydVgZh5HbbFRPAMhrpMvFv0R4nJNjbcUupgvYQnVFhWf34BlW-6PqaNuT3Yvuw5j_6GgyB_2ZIMkTFmuZ_fUV27Yce",
+    "w": 4618,
+    "h": 3464
+   },
+   "link": "https://photos.app.goo.gl/ywEZVt9PRPG1437w7"
   },
   {
    "id": "c347cd6b97",
@@ -96,9 +122,9 @@
    "title": "중고등부 Lock-in",
    "date": "2026-08-21",
    "place": "",
-   "count": 47,
+   "count": 32,
    "cover": {
-    "u": "https://lh3.googleusercontent.com/pw/AP1GczP811D64dBJ-d0NMZVNMuLxNgHhonvFc5nRnwvEovSLg-91FYlSOMd6ZE633UiFdVp3UKODrdwvnvyGf3j2PDAtQsZQocGMDr6QvBHj2Rj0Q8nx0xUp",
+    "u": "https://lh3.googleusercontent.com/pw/AP1GczOpFBVv47E1ieWlA6kjnrijmrPmzn_0S3jDlK8L6yaP_yIFL8iRRI0JQyAkzTx4fzQK7npAV_CwBSb1ASHQm-gsxZJDqVd5NSh8uHO6lxmEW8BH2RTW",
     "w": 5712,
     "h": 4284
    },
