@@ -1208,3 +1208,13 @@ html{background:var(--blue-deep)}
 .sun__time{display:flex;align-items:flex-start;gap:8px;margin:0 0 16px;font:700 clamp(44px,4.4vw,60px)/1 var(--serif);letter-spacing:-.02em;color:#fff}
 .sun__time sup{position:static;margin-top:.2em;font:700 var(--fs-small)/1 var(--sans);letter-spacing:0;color:var(--yellow)}
 @media (max-width:900px){.sun__time{font-size:44px}}
+/* 소개: light statement after the dark hero, slim footer, vertical steps on phones */
+.statement{background:#F5F3EE;color:var(--navy);padding:112px 0}
+.statement::before{content:none}
+.statement__eyebrow{color:var(--blue)}
+.statement__t{color:var(--navy-brand)}
+.statement__en{color:var(--ink-soft)}
+.statement__body{color:var(--ink)}
+.site-foot--slim .site-foot__bottom{padding-top:40px}
+.site-foot--slim .site-foot__bottom::before{content:none}
+@media (max-width:900px){.steps--4{grid-template-columns:1fr}}
