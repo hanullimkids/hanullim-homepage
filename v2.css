@@ -1246,3 +1246,15 @@ html{background:var(--blue-deep)}
 .archive-gate--navy::before{background:linear-gradient(90deg,rgb(16 30 56/.9) 0%,rgb(16 30 56/.72) 55%,rgb(16 30 56/.45) 100%)}
 .archive-gate--warm::before{background:linear-gradient(90deg,rgb(52 36 22/.9) 0%,rgb(52 36 22/.6) 50%,rgb(52 36 22/.1) 100%)}
 .archive-gate--warm .archive-gate__bg{object-position:center 40%}
+/* 함께 섬기는 분들: 시무장로 사진 */
+.elders{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.elder{display:flex;align-items:center;gap:16px}
+.elder__ph{flex:none;width:88px;height:88px;border-radius:50%;background:var(--pale) center/cover no-repeat;display:grid;place-items:center;font:700 30px/1 var(--serif);color:var(--navy-brand)}
+.elder b{display:block;font-size:var(--fs-body)}
+.elder span:last-child{display:block;font-size:var(--fs-small);color:var(--muted)}
+.elder > b,.elder > span:last-child{grid-column:2}
+.elder{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:2px;align-items:center}
+.elder__ph{grid-row:1/3}
+.elder > b{align-self:end}.elder > span:last-child{align-self:start}
+@media (max-width:800px){.elders{grid-template-columns:1fr 1fr;gap:20px 16px}.elder__ph{width:64px;height:64px;font-size:22px}}
+.elders--staff{margin-bottom:0}
