@@ -1018,3 +1018,47 @@ html{background:var(--blue-deep)}
 :where(.home) .hero{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}:where(.home) .hero .hero-in{flex:1 0 auto}:where(.home) .hero .bars{flex:none;width:100%;box-sizing:border-box}
 @media (max-width:640px){:where(.home) .hero .hero-in{padding:28px 20px 28px !important;gap:22px !important}:where(.home) .hero h1{font-size:40px !important}:where(.home) .hero .bars{padding:12px 20px 0 !important}}
 .welcome-card__t{font-size:var(--fs-lead);font-weight:700}.welcome-card__d{font-size:var(--fs-body);line-height:28px;color:var(--ink-soft)}.welcome-card__a{font-size:var(--fs-body);font-weight:700}
+
+/* 연혁 */
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:56px}
+.hist__era{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:40px;padding-top:32px;border-top:2px solid var(--navy-brand)}
+.hist__yr{display:inline-block;font-size:var(--fs-label);font-weight:700;letter-spacing:.04em;color:var(--white);background:var(--navy-brand);padding:4px 12px;border-radius:var(--r-pill)}
+.hist__title{margin:14px 0 8px;font-family:var(--serif);font-size:var(--fs-h3);line-height:1.3;font-weight:700}
+.hist__desc{margin:0;font-size:var(--fs-small);line-height:1.7;color:var(--ink-soft)}
+.hist__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hist__list li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:var(--fs-body);line-height:1.6}
+.hist__list li:last-child{border-bottom:0}
+.hist__list time{font-size:var(--fs-small);color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.hist__list li.is-key span{font-weight:700;color:var(--navy-brand)}
+@media (max-width:800px){.hist{gap:40px}.hist__era{grid-template-columns:1fr;gap:16px;padding-top:24px}.hist__list li{grid-template-columns:96px 1fr;gap:12px}}
+
+/* 함께 섬기는 분들 */
+.serve{margin-top:48px;padding-top:32px;border-top:1px solid var(--line-soft)}
+.serve__title{margin:0 0 16px;font-size:var(--fs-lead);font-weight:700}
+.serve__list{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px}
+.serve__list div{display:flex;flex-direction:column;gap:4px}
+.serve__list dt{font-size:var(--fs-label);font-weight:700;color:var(--muted)}
+.serve__list dd{margin:0;font-size:var(--fs-body);font-weight:700}
+.serve__list dd .small{display:block;font-weight:400;color:var(--ink-soft)}
+/* 공동체 */
+.section--cream{background:#F5F3EE}
+#community .card .small{margin:0}
+/* 새가족 과정 */
+.newcomer{margin-top:40px;padding:32px;border-radius:var(--r-lg);background:rgb(255 255 255/.92)}
+.newcomer .h3{margin-bottom:20px}
+.newcomer__steps{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:st}
+.newcomer__steps li{display:flex;flex-direction:column;gap:6px;counter-increment:st}
+.newcomer__steps li::before{content:counter(st);display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:var(--r-pill);background:var(--navy-brand);color:var(--white);font-weight:700;font-size:var(--fs-small)}
+.newcomer__steps b{font-size:var(--fs-lead)}
+.newcomer__steps span{font-size:var(--fs-small);line-height:1.7;color:var(--ink-soft)}
+.newcomer > .small{margin:0;color:var(--ink-soft)}
+@media (max-width:900px){.newcomer__steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.newcomer{padding:24px}.newcomer__steps{grid-template-columns:1fr}}
+.hist-staff{margin-top:56px;padding-top:32px;border-top:2px solid var(--navy-brand)}
+.hist-staff__title{margin:0 0 16px;font-family:var(--serif);font-size:var(--fs-h3);font-weight:700}
+.hist-staff__list{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+.hist-staff__list li{break-inside:avoid;display:grid;grid-template-columns:84px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:var(--fs-small);line-height:1.6}
+.hist-staff__list time{color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:800px){.hist-staff__list{columns:1}}
+.hist-staff__list b{font-weight:700;color:var(--navy-brand);margin-right:4px}
+.hist-ord .hist-staff__list li{grid-template-columns:96px 1fr}
