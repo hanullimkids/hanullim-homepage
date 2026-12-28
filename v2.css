@@ -1184,3 +1184,27 @@ html{background:var(--blue-deep)}
 .member-note{margin:32px 0 0;color:var(--ink-soft)}
 #sunday,#week,#first,#member{scroll-margin-top:24px}
 @media (max-width:700px){.week--6{grid-template-columns:1fr;min-width:0}}
+.sun__list li.sun__inline{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px}
+.sun__inline .sun__live{margin-top:0}
+.sun__inline .sun__sub{margin-top:0}
+#first .band__bg{object-position:center 42%}
+.sun__list li.sun__inline{column-gap:8px}
+.sun__inline .sun__sub{font-size:var(--fs-small)}
+.sun__inline .sun__place{font-size:var(--fs-label)}
+.sun__inline .sun__live{padding:3px 10px}
+@media (min-width:1025px){.sun__slot{padding-left:22px;padding-right:22px}}
+.sun__list li.sun__inline{column-gap:7px}
+.sun__inline .sun__sub{font-size:14px}
+.sun__inline .sun__live{padding:2px 9px}
+.sun__list li.sun__inline{column-gap:6px}
+.sun__inline .sun__name{font-size:var(--fs-lead)}
+.sun__inline .sun__sub{font-size:var(--fs-small)}
+.sun__inline .sun__place{font-size:var(--fs-small)}
+@media (min-width:1025px){.sun__inline .sun__name{font-size:var(--fs-body)}.sun__inline .sun__place{font-size:var(--fs-label)}}
+@media (min-width:1025px){.sun__inline .sun__sub{font-size:14px}}
+.sun__list li.sun__inline{column-gap:5px}
+.sun__inline .sun__live{padding:2px 8px}
+/* 주일 예배 time: big serif number, small superscript label (same as 가치 01–05) */
+.sun__time{display:flex;align-items:flex-start;gap:8px;margin:0 0 16px;font:700 clamp(44px,4.4vw,60px)/1 var(--serif);letter-spacing:-.02em;color:#fff}
+.sun__time sup{position:static;margin-top:.2em;font:700 var(--fs-small)/1 var(--sans);letter-spacing:0;color:var(--yellow)}
+@media (max-width:900px){.sun__time{font-size:44px}}
