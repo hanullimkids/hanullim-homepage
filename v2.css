@@ -1258,3 +1258,12 @@ html{background:var(--blue-deep)}
 .elder > b{align-self:end}.elder > span:last-child{align-self:start}
 @media (max-width:800px){.elders{grid-template-columns:1fr 1fr;gap:20px 16px}.elder__ph{width:64px;height:64px;font-size:22px}}
 .elders--staff{margin-bottom:0}
+/* 기도사역네트워크: 기도하는 손 배경 */
+.prayer-band{position:relative;overflow:hidden;isolation:isolate;background:#1d2236;color:#fff}
+.prayer-band__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-2}
+.prayer-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgb(20 22 34/.92) 0%,rgb(20 22 34/.78) 50%,rgb(20 22 34/.35) 100%)}
+.prayer-band .h2{color:#fff}
+.prayer-band .note{color:rgb(255 255 255/.8)}
+.prayer-band .card--line{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.22);color:#fff;max-width:640px;backdrop-filter:blur(2px)}
+.prayer-band .card--line .small{color:rgb(255 255 255/.88)}
+.prayer-band .welcome-card__t{color:var(--yellow)}
