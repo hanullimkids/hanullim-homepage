@@ -1243,3 +1243,6 @@ html{background:var(--blue-deep)}
 .house__tile span{min-height:calc(1.7em * 4)}
 .house__tile::after{background:linear-gradient(180deg,rgb(16 30 56/0) 20%,rgb(16 30 56/.55) 52%,rgb(16 30 56/.9) 100%)}
 @media (max-width:800px){.house__tile span{min-height:0}}
+.archive-gate--navy::before{background:linear-gradient(90deg,rgb(16 30 56/.9) 0%,rgb(16 30 56/.72) 55%,rgb(16 30 56/.45) 100%)}
+.archive-gate--warm::before{background:linear-gradient(90deg,rgb(52 36 22/.9) 0%,rgb(52 36 22/.6) 50%,rgb(52 36 22/.1) 100%)}
+.archive-gate--warm .archive-gate__bg{object-position:center 40%}
