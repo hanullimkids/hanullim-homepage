@@ -1218,3 +1218,28 @@ html{background:var(--blue-deep)}
 .site-foot--slim .site-foot__bottom{padding-top:40px}
 .site-foot--slim .site-foot__bottom::before{content:none}
 @media (max-width:900px){.steps--4{grid-template-columns:1fr}}
+
+/* 1228y: 가정교회 사진 타일 */
+.house{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.house__tile{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;background:var(--navy-brand)}
+.house__tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.house__tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(16 30 56/.05) 25%,rgb(16 30 56/.86) 100%)}
+.house__tile figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:28px;color:#fff;display:flex;flex-direction:column;gap:10px}
+.house__tile b{font-family:var(--serif);font-size:var(--fs-h3);font-weight:700}
+.house__tile span{font-size:var(--fs-small);line-height:1.7;color:rgb(255 255 255/.9)}
+@media (max-width:800px){.house{grid-template-columns:1fr}.house__tile{aspect-ratio:4/3}}
+/* 오시는 길: 제목·안내 한 줄로, 사진과 지도 같은 크기 */
+.visit-head{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;margin-bottom:40px}
+.visit-head .h2{margin:0}
+.visit-head .note{margin:0}
+.visit-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.visit-pair > *{width:100%;aspect-ratio:4/3;height:auto;border:0;border-radius:var(--r-lg);object-fit:cover;display:block;background:var(--white)}
+.visit-info{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:28px}
+@media (max-width:800px){.visit-head,.visit-pair{grid-template-columns:1fr}.visit-head{gap:12px}}
+/* 알림: 주보 줄 */
+.news-bul{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:36px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.news-bul .h3{margin:0 0 6px}
+.news-bul p{margin:0;color:var(--ink-soft)}
+.house__tile span{min-height:calc(1.7em * 4)}
+.house__tile::after{background:linear-gradient(180deg,rgb(16 30 56/0) 20%,rgb(16 30 56/.55) 52%,rgb(16 30 56/.9) 100%)}
+@media (max-width:800px){.house__tile span{min-height:0}}
