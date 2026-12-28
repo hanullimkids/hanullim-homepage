@@ -530,6 +530,7 @@ html.rv .bars:not(.is-in) span,html.rv .bars:not(.is-in) .bar{animation-play-sta
 .word-now__side .rows{margin-top:6px}
 .word-now__side .btn{align-self:flex-start;margin-top:8px}
 .btn--blue{background:var(--blue);color:var(--white)!important}
+@media (min-width:901px){.word-now{grid-template-columns:1fr 1.55fr}.word-now__video{order:2}}
 @media (max-width:900px){.word-now{grid-template-columns:1fr;gap:36px}}
 
 .col-desk{position:relative;overflow:hidden;isolation:isolate;padding:96px 0;background:var(--navy)}
@@ -988,3 +989,4 @@ html{background:var(--blue-deep)}
 .mbar .menu-btn{display:flex;background:rgb(255 255 255/.16)}
 @media (min-width:901px){.mbar{display:none}}
 @media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+
