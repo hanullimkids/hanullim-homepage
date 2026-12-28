@@ -77,8 +77,21 @@
 
   // 다음세대: 부서 앨범 미리보기 (갤러리 데이터에서 앨범마다 사진 3장)
   function albumPreviews() {
-    qa('[data-albums]').forEach(function (box) {
-      var ids = box.getAttribute('data-albums').split(',');
+    var boxes = qa('[data-albums]'); if (!boxes.length) return;
+    // fixed albums (data-albums) + any album whose title matches data-album-match, newest first
+    fetch('gallery/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (idx) {
+      var all = (idx && idx.albums) || [];
+      boxes.forEach(function (box) { fill(box, all); });
+    });
+  }
+  function fill(box, all) {
+      var fixed = box.getAttribute('data-albums').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      var m = box.getAttribute('data-album-match'), re = m ? new RegExp(m, 'i') : null;
+      var max = +box.getAttribute('data-album-max') || 4;
+      var pool = all.filter(function (a) { return fixed.indexOf(a.id) >= 0 || (re && re.test(a.title || '')); });
+      fixed.forEach(function (id) { if (!pool.some(function (a) { return a.id === id; })) pool.push({ id: id, date: '' }); });
+      pool.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+      var ids = pool.slice(0, max).map(function (a) { return a.id; });
       Promise.all(ids.map(function (id) {
         return fetch('gallery/albums/' + id.trim() + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
       })).then(function (list) {
@@ -106,7 +119,6 @@
         });
         if (!box.children.length) box.parentNode.hidden = true;
       });
-    });
   }
 
   function sermons(list) {
