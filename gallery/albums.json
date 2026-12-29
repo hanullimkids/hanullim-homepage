@@ -20,7 +20,7 @@
   {"link":"https://photos.app.goo.gl/UmA6ymrAQcetDBmE6","title":"홀리윈&찬양의밤"},
   {"link":"https://photos.app.goo.gl/wb1qi7QmuRGGKGh57","title":"독서토론회"},
   {"link":"https://photos.app.goo.gl/JQKzPpibYGB2nNk26","title":"추수감사주일","cover":20},
-  {"link":"https://photos.app.goo.gl/iwDzgMVP26HkuuKf6","title":"2026 Christmas"},
-  {"link":"https://photos.app.goo.gl/ywEZVt9PRPG1437w7"},
-  {"link":"https://photos.app.goo.gl/UqSXRxxBbc4tKkRZ8","title":"아동부 겨울 Outdoor Activity"}
+  {"link":"https://photos.app.goo.gl/iwDzgMVP26HkuuKf6","title":"2026 Christmas","cover":7},
+  {"link":"https://photos.app.goo.gl/ywEZVt9PRPG1437w7","cover":15,"hide":[19,24,28,29,30,31,32]},
+  {"link":"https://photos.app.goo.gl/UqSXRxxBbc4tKkRZ8","title":"아동부 겨울 Outdoor Activity","cover":23}
 ]
