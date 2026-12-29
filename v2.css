@@ -1315,3 +1315,11 @@ html.rv [data-rv]{transform:translateY(14px);transition:opacity .6s ease-out,tra
 .person p{word-break:keep-all}
 @media (max-width:1000px){.people{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.people{grid-template-columns:1fr}.person{display:grid;grid-template-columns:96px 1fr;column-gap:20px;row-gap:6px;align-content:start}.person .photo{width:96px;grid-row:1/6}.person > :not(.photo){grid-column:2}}
+/* 칸 사이 간격: 위아래 64px(휴대폰 44px)로 통일, 배경색이 바뀔 때 생기던 빈 띠 없애기 */
+main > .section,.letter-desk,.col-desk,.archive-gate,.more,main > .prayer-band,main > .give-after,.wsec{padding-top:64px;padding-bottom:64px}
+.recap-sec{padding-top:64px}.recap__bars{margin-top:40px}
+.sec{padding-top:64px;padding-bottom:64px}
+.statement{padding:88px 0}
+main > .section--sky,.site-foot{margin-top:0}
+main > .section.wrap + .section.wrap{padding-top:32px}
+@media (max-width:640px){main > .section,.letter-desk,.col-desk,.archive-gate,.more,main > .prayer-band,main > .give-after,.wsec{padding-top:44px;padding-bottom:44px}.recap-sec{padding-top:44px}.statement{padding:60px 0}main > .section.wrap + .section.wrap{padding-top:20px}}
