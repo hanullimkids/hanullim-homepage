@@ -100,13 +100,14 @@
       fetch(box.getAttribute('data-tracks'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
         var list = (d && d.tracks) || []; if (!list.length) return;
         list.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
-        var byYear = {}; list.forEach(function (t) { var y = (t.date || '').slice(0, 4) || '기타'; (byYear[y] = byYear[y] || []).push(t); });
+        var monthly = box.hasAttribute('data-monthly'), groups = {};
+        list.forEach(function (t) { var k = (t.date || '').slice(0, monthly ? 7 : 4) || '기타'; (groups[k] = groups[k] || []).push(t); });
         box.textContent = '';
-        Object.keys(byYear).sort().reverse().forEach(function (y, i) {
+        Object.keys(groups).sort().reverse().forEach(function (k, i) {
           var det = document.createElement('details'); det.className = 'tracks__year'; if (i === 0) det.open = true;
-          var sum = document.createElement('summary'); sum.textContent = y + '년 · ' + byYear[y].length + '곡'; det.appendChild(sum);
+          var sum = document.createElement('summary'); sum.textContent = (/^\d{4}-/.test(k) ? k.slice(0, 4) + '년 ' + (+k.slice(5)) + '월 찬양곡 다시듣기' : /^\d/.test(k) ? k + '년' : k) + ' · ' + groups[k].length + '곡'; det.appendChild(sum);
           var ol = document.createElement('ol'); ol.className = 'tracks__list';
-          byYear[y].forEach(function (t) {
+          groups[k].forEach(function (t) {
             var li = document.createElement('li');
             var meta = document.createElement('div'); meta.className = 'tracks__meta';
             var tt = document.createElement('b'); tt.textContent = t.title || '찬양';
