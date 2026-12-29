@@ -1363,3 +1363,4 @@ main > .section.wrap + .section.wrap{padding-top:32px}
 .zine__body h3{margin:36px 0 10px;font:600 var(--fs-lead)/1.5 var(--serif);color:var(--navy)}
 .zine__fig{margin:8px 0 28px}
 .zine__fig img{display:block;max-width:100%;height:auto;max-height:720px;width:auto;margin:0 auto}
+.zine__flip{margin:0 0 32px}
