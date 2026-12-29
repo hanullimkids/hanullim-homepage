@@ -1324,3 +1324,42 @@ main > .section--sky,.site-foot{margin-top:0}
 main > .section.wrap + .section.wrap{padding-top:32px}
 @media (max-width:640px){main > .section,.letter-desk,.col-desk,.archive-gate,.more,main > .prayer-band,main > .give-after,.wsec{padding-top:44px;padding-bottom:44px}.recap-sec{padding-top:44px}.statement{padding:60px 0}main > .section.wrap + .section.wrap{padding-top:20px}}
 .crumb:has(+ .section--cream){padding-bottom:20px}
+
+/* 소식지 아나톨레 (newsletter.html) */
+.zine__cover{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:72px;align-items:start}
+.zine__cover img,.zine-gate img{display:block;width:100%;height:auto;box-shadow:var(--sh-2);border-radius:4px}
+.zine__name{margin:20px 0 32px;max-width:620px;font-size:var(--fs-body);line-height:1.8;color:var(--ink-soft)}
+.zine__toc{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--navy)}
+.zine__toc a{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line-soft);color:var(--navy);text-decoration:none}
+.zine__toc b{font:500 var(--fs-lead)/1.45 var(--serif)}
+.zine__toc a:hover b{color:var(--blue)}
+.zine__cat{margin:0;font-size:var(--fs-small);font-weight:700;color:#B8401F}
+.zine__art{display:grid;grid-template-columns:minmax(0,340px) minmax(0,680px);gap:72px;padding:64px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.zine__head{position:sticky;top:32px;align-self:start}
+.zine__head .h3{margin:10px 0 14px;font-family:var(--serif);line-height:1.4;text-wrap:balance;word-break:keep-all}
+.zine__by{margin:0;font-size:var(--fs-small);color:var(--muted)}
+.zine__body p{margin:0 0 26px;font:400 var(--fs-body)/1.95 var(--serif);color:#1f2633}
+.zine__body blockquote{margin:0 0 32px;padding:4px 0 4px 24px;border-left:3px solid #E8693C;font:500 var(--fs-lead)/1.75 var(--serif);color:var(--navy)}
+.zine__body cite{display:block;margin-top:8px;font:400 var(--fs-small)/1.5 var(--sans);color:var(--muted)}
+.zine__letter{margin-bottom:32px;padding:32px 36px 6px;background:#F5F3EE;border-radius:4px}
+.zine__special{padding:28px 32px;background:#F5F3EE;border-radius:4px}
+.zine__special h3{margin:0 0 12px;font:500 var(--fs-h4)/1.4 var(--serif);color:var(--navy)}
+.zine__special ul{list-style:none;margin:0;padding:0}
+.zine__special li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding:9px 0;font-size:var(--fs-body)}
+.zine__special li b{color:#B8401F}
+.zine__special li span:last-child{color:var(--ink-soft)}
+.zine__colophon{margin:0;padding:32px 0 64px;border-top:1px solid var(--line);font-size:var(--fs-small);line-height:1.8;color:var(--muted)}
+.zine-gate a{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:64px;align-items:center;color:inherit;text-decoration:none}
+.zine-gate__text{display:block;margin:18px 0 28px;max-width:520px;font-size:var(--fs-body);line-height:1.8;color:var(--ink-soft)}
+@media (max-width:900px){
+  .zine__cover,.zine__art{grid-template-columns:1fr;gap:28px}
+  .zine__cover img{max-width:240px}
+  .zine__head{position:static}
+  .zine__art{padding:44px 0}
+  .zine__toc a{grid-template-columns:1fr;gap:2px}
+  .zine-gate a{grid-template-columns:110px minmax(0,1fr);gap:24px;align-items:start}
+  .zine__letter{padding:24px 22px 1px}
+}
+.zine__body h3{margin:36px 0 10px;font:600 var(--fs-lead)/1.5 var(--serif);color:var(--navy)}
+.zine__fig{margin:8px 0 28px}
+.zine__fig img{display:block;max-width:100%;height:auto;max-height:720px;width:auto;margin:0 auto}
