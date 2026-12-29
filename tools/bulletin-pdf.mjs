@@ -122,3 +122,15 @@ export function columnFromPanels(pages, glue) {
   }
   return { title, author, paragraphs, at: best.at };
 }
+
+// The bulletin prints the Zoom meeting number and password; the public news page must not.
+const CODE = String.raw`(?:\b(?:P\/?W|passcode|password)\b|비밀\s*번호|비번|패스워드)`;
+const MEETING = String.raw`(?:\bID\b|아이디|회의\s*번호)\s*[:：]?\s*\d[\d\s-]{7,}\d`;
+export function hideMeetingCodes(text) {
+  return text
+    .replace(new RegExp(String.raw`\s*[(\[][^()\[\]]*(?:${CODE}|${MEETING})[^()\[\]]*[)\]]`, 'gi'), '')
+    .replace(new RegExp(String.raw`[\s,/]*${MEETING}`, 'gi'), '')
+    .replace(new RegExp(String.raw`[\s,/]*${CODE}\s*(?:는|은)?\s*[:：]?\s*[A-Za-z0-9]+`, 'gi'), '')
+    .replace(/\s*https?:\/\/\S*zoom\.us\S*/gi, '')
+    .trim();
+}

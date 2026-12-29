@@ -10,7 +10,7 @@
 import { readdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { readPanels, newsFromPanels, columnFromPanels, makeJoiner } from './bulletin-pdf.mjs';
+import { readPanels, newsFromPanels, columnFromPanels, makeJoiner, hideMeetingCodes } from './bulletin-pdf.mjs';
 
 const dir = 'bulletins';
 const files = readdirSync(dir).filter((f) => f.toLowerCase().endsWith('.pdf'));
@@ -249,6 +249,10 @@ if (RECAP_PLAYLIST) {
   }
 }
 
+if (news) {
+  news.items = news.items.map(hideMeetingCodes).filter(Boolean);
+  for (const s of news.schedule || []) s.what = hideMeetingCodes(s.what);
+}
 const out = { news, sermons, recaps, columns, bulletins: list.map(({ date, file }) => ({ date, file })) };
 writeFileSync(`${dir}/index.json`, JSON.stringify(out, null, 2) + '\n');
 console.log(`bulletins/index.json: ${list.length} bulletins, latest ${list[0]?.date ?? 'none'}, news ${news ? news.items.length + ' items' : 'none'}, ${sermons.length} sermons, ${columns.length} columns`);
