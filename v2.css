@@ -96,7 +96,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .r43{aspect-ratio:4/3}.r169{aspect-ratio:16/9}.r34{aspect-ratio:3/4}
 
 /* people */
-.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .person{display:flex;flex-direction:column;gap:12px}
 .person__name{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .person__name b{font-family:var(--serif);font-size:var(--fs-h4)}
@@ -1243,7 +1243,6 @@ html{background:var(--blue-deep)}
 .house__tile span{min-height:calc(1.7em * 4)}
 .house__tile::after{background:linear-gradient(180deg,rgb(16 30 56/0) 20%,rgb(16 30 56/.55) 52%,rgb(16 30 56/.9) 100%)}
 @media (max-width:800px){.house__tile span{min-height:0}}
-.archive-gate--navy::before{background:linear-gradient(90deg,rgb(16 30 56/.9) 0%,rgb(16 30 56/.72) 55%,rgb(16 30 56/.45) 100%)}
 .archive-gate--warm::before{background:linear-gradient(90deg,rgb(52 36 22/.9) 0%,rgb(52 36 22/.6) 50%,rgb(52 36 22/.1) 100%)}
 .archive-gate--warm .archive-gate__bg{object-position:center 40%}
 /* 함께 섬기는 분들: 시무장로 사진 */
@@ -1294,3 +1293,25 @@ html{background:var(--blue-deep)}
 /* 덜 기계적으로: 떠오르기는 짧고 조용하게, 카드가 들썩이는 효과는 빼기 */
 html.rv [data-rv]{transform:translateY(14px);transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:0ms}
 .stage__front{letter-spacing:0}
+/* 한울림 소개: 가정교회에서 교회 공동체로 이어지는 카드 */
+.onebody{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border-radius:var(--r-lg);overflow:hidden;background:var(--white)}
+.onebody__lead{position:relative;isolation:isolate;display:flex;align-items:flex-end;padding:40px 28px;color:#fff;background:var(--navy-brand)}
+.onebody__lead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.onebody__lead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(16 30 56/.25) 0%,rgb(16 30 56/.9) 100%)}
+.onebody__lead h3{margin:0 0 12px;font:700 clamp(26px,2.8vw,36px)/1.35 var(--serif);color:#fff;word-break:keep-all}
+.onebody__lead p{margin:0;max-width:30em;line-height:1.7;color:rgb(255 255 255/.9);word-break:keep-all}
+.onebody__list{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr}
+.onebody__list li + li{border-top:1px solid var(--line-soft)}
+.onebody__list a{height:100%;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:32px;color:var(--ink);text-decoration:none;transition:background-color .2s}
+.onebody__list b{display:flex;justify-content:space-between;align-items:center;gap:16px;font:700 var(--fs-h4)/1.3 var(--serif)}
+.onebody__list .more__arrow{width:24px;height:24px;color:var(--blue)}
+.onebody__list span{color:var(--ink-soft);line-height:1.6;word-break:keep-all}
+.onebody__list a:is(:hover,:focus-visible){background:var(--sky)}
+.onebody__list a:is(:hover,:focus-visible) .more__arrow{transform:translateX(6px)}
+.onebody__list a:focus-visible{outline-offset:-3px}
+@media (max-width:800px){.onebody{grid-template-columns:1fr}.onebody__lead{min-height:300px;padding:28px}.onebody__list a{padding:24px 28px}}
+/* 섬기는 사람들: 교역자 사진 작게 */
+.person .photo{width:180px;height:auto;aspect-ratio:1}
+.person p{word-break:keep-all}
+@media (max-width:1000px){.people{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.people{grid-template-columns:1fr}.person{display:grid;grid-template-columns:96px 1fr;column-gap:20px;row-gap:6px;align-content:start}.person .photo{width:96px;grid-row:1/6}.person > :not(.photo){grid-column:2}}
