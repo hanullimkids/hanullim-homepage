@@ -1119,8 +1119,8 @@ html{background:var(--blue-deep)}
 
 /* 찬양 */
 .subtabs{display:flex;gap:8px;padding-top:28px;flex-wrap:wrap}
-.subtabs a{padding:10px 20px;border-radius:var(--r-pill);border:1.5px solid var(--line);font-weight:700;font-size:var(--fs-small);color:var(--ink);text-decoration:none}
-.subtabs a[aria-current]{background:var(--navy-brand);border-color:var(--navy-brand);color:var(--white)}
+.subtabs a,.subtabs button{font-family:inherit;background:transparent;cursor:pointer;padding:10px 20px;border-radius:var(--r-pill);border:1.5px solid var(--line);font-weight:700;font-size:var(--fs-small);color:var(--ink);text-decoration:none}
+.subtabs a[aria-current],.subtabs [aria-selected="true"]{background:var(--navy-brand);border-color:var(--navy-brand);color:var(--white)}
 .praise-intro{max-width:720px;display:flex;flex-direction:column;gap:18px}
 .praise-intro .note{margin:0}
 .facts{margin:8px 0 0;display:flex;flex-direction:column;border-top:1px solid var(--line-soft)}

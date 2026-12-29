@@ -50,11 +50,11 @@
       });
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('aria-controls')); }); });
-    // open the tab, then show the section from its heading ("다음세대 · Starkids · Youth · YAM") and the tab buttons,
+    // open the tab, then show the page from the tab buttons,
     // not from the panel the address points at
     function toHead(smooth) {
-      var head = q('#ministries .section-head'); if (!head) return;
-      var y = head.getBoundingClientRect().top + window.pageYOffset - 24;
+      var head = q('.subtabs'); if (!head) return;
+      var y = head.getBoundingClientRect().top + window.pageYOffset;
       window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
     }
     function isTab() { var h = location.hash.slice(1); return h === 'kids' || h === 'yg' || h === 'yam' ? h : ''; }
@@ -65,13 +65,18 @@
     function reduceMotion() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
     fromHash();
     if (isTab()) {
-      // the browser jumps to #kids on its own after the page loads; move back to the heading after that jump
+      // the browser jumps to #kids on its own after the page loads; move back to the buttons after that jump
       addEventListener('load', function () { setTimeout(function () { toHead(false); }, 60); });
     }
     addEventListener('hashchange', fromHash);
-    // a card that points at the tab already in the address bar still opens it
-    qa('a[href="#kids"], a[href="#yg"], a[href="#yam"]').forEach(function (a) {
-      a.addEventListener('click', function () { if (location.hash === a.getAttribute('href')) fromHash(true); });
+    // menu links on this page
+    qa('a[href$="#kids"], a[href$="#yg"], a[href$="#yam"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (a.pathname !== location.pathname) return;
+        e.preventDefault(); // the browser would scroll past the buttons to the panel
+        if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+        fromHash(true);
+      });
     });
   }
 
