@@ -54,7 +54,7 @@
     // not from the panel the address points at
     function toHead(smooth) {
       var head = q('.subtabs'); if (!head) return;
-      var y = head.getBoundingClientRect().top + window.pageYOffset;
+      var bar = q('.mbar'), y = head.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.offsetHeight : 0); // the bar slides in over the top
       window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
     }
     function isTab() { var h = location.hash.slice(1); return h === 'kids' || h === 'yg' || h === 'yam' ? h : ''; }
