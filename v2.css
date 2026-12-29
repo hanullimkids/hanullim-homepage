@@ -1293,6 +1293,4 @@ html{background:var(--blue-deep)}
 @media (max-width:800px){.stage__plot{grid-template-columns:1fr 1fr;gap:28px 16px;padding:28px 16px 20px}.stage__pos--lead{order:-1;grid-column:1/-1}.stage__mark{width:60px;height:60px}.stage__mark svg{width:26px;height:26px}}
 /* 덜 기계적으로: 떠오르기는 짧고 조용하게, 카드가 들썩이는 효과는 빼기 */
 html.rv [data-rv]{transform:translateY(14px);transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:0ms}
-.qic:hover span,.guide-page:hover,.foot-icons a:hover svg{transform:none}
-@media (hover:hover){.pager a:hover{transform:none}}
 .stage__front{letter-spacing:0}
