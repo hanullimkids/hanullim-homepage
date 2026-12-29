@@ -1,9 +1,11 @@
 (function () {
-  // the page says which book it is: <div class="book" data-dir data-pages data-width data-height data-name>; pages are 01.jpg, 02.jpg … (data-last is for the admin upload)
+  // the page says which book it is: <div class="book" data-dir data-pages data-width data-height data-name>; pages are 01.jpg, 02.jpg … ; data-issues="2026-01:1 2026-02:4" (month:first page) shows the newest issue first, the admin upload adds to it
   var stage = document.querySelector('.stage'), book = document.querySelector('.book');
   var PAGES = +book.dataset.pages, RATIO = book.dataset.width / book.dataset.height;
   var range = document.querySelector('input'), out = document.querySelector('output');
   var prev = document.querySelector('[data-prev]'), next = document.querySelector('[data-next]');
+  var starts = (book.dataset.issues || ':1').split(' ').map(function (s) { return +s.split(':')[1]; }), files = [];
+  starts.forEach(function (s, i) { var one = []; for (var n = s; n < (starts[i + 1] || PAGES + 1); n++) one.push(n); files = one.concat(files); });
   var two, leaves, max, cur = 0; // cur = how many leaves are turned
 
   function face(n, back) {
@@ -12,7 +14,7 @@
     if (n) {
       var i = new Image();
       i.alt = n === 1 ? '앞표지' : n === PAGES ? '뒤표지' : book.dataset.name + ' ' + n + '번째 쪽';
-      i.dataset.src = book.dataset.dir + (n < 10 ? '0' : '') + n + '.jpg';
+      i.dataset.src = book.dataset.dir + (files[n - 1] < 10 ? '0' : '') + files[n - 1] + '.jpg';
       i.draggable = false;
       f.appendChild(i);
     }
