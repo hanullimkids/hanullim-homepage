@@ -1323,3 +1323,4 @@ main > .section,.letter-desk,.col-desk,.archive-gate,.more,main > .prayer-band,m
 main > .section--sky,.site-foot{margin-top:0}
 main > .section.wrap + .section.wrap{padding-top:32px}
 @media (max-width:640px){main > .section,.letter-desk,.col-desk,.archive-gate,.more,main > .prayer-band,main > .give-after,.wsec{padding-top:44px;padding-bottom:44px}.recap-sec{padding-top:44px}.statement{padding:60px 0}main > .section.wrap + .section.wrap{padding-top:20px}}
+.crumb:has(+ .section--cream){padding-bottom:20px}
