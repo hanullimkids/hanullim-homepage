@@ -1273,16 +1273,10 @@ html{background:var(--blue-deep)}
 .prayer-band .card--line{background:none;border:0;padding:0;backdrop-filter:none}
 @media (max-width:800px){.prayer-band{padding-top:64px;padding-bottom:64px}.prayer-band__bg{object-position:78% center;opacity:.55}.prayer-band::before{background:rgb(20 22 34/.7)}}
 .prayer-band .section-head,.prayer-band .card--line{max-width:500px}
-/* 수요찬양단 소개 */
-.stage{background:var(--navy);color:#fff}
-.stage .h2{color:#fff}
-.stage__intro{display:grid;grid-template-columns:1fr 2fr;gap:20px 48px}
-.stage__lead{margin:0;max-width:34em;font-size:var(--fs-lead);line-height:1.8}
-.stage__join{margin:24px 0 0;color:rgb(255 255 255/.8);font-size:var(--fs-small,.9rem)}
-.stage__join a{color:var(--yellow)}
-.stage__photos{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.stage__photos img,.praise-photo{display:block;width:100%;height:auto;border-radius:var(--r-md)}
-@media (max-width:800px){.stage__intro,.stage__photos{grid-template-columns:1fr}}
+/* 찬양 페이지 사진 */
+.praise-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px}
+.praise-photo{display:block;width:100%;height:auto;border-radius:var(--r-md)}
+@media (max-width:800px){.praise-photos{grid-template-columns:1fr;margin-bottom:32px}}
 /* 덜 기계적으로: 떠오르기는 짧고 조용하게, 카드가 들썩이는 효과는 빼기 */
 html.rv [data-rv]{transform:translateY(14px);transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:0ms}
 /* 한울림 소개: 가정교회에서 교회 공동체로 이어지는 카드 */
