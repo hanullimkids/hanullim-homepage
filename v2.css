@@ -1280,7 +1280,9 @@ html{background:var(--blue-deep)}
 .stage__lead{margin:0;max-width:34em;font-size:var(--fs-lead);line-height:1.8}
 .stage__join{margin:24px 0 0;color:rgb(255 255 255/.8);font-size:var(--fs-small,.9rem)}
 .stage__join a{color:var(--yellow)}
-@media (max-width:800px){.stage__intro{grid-template-columns:1fr}}
+.stage__photos{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.stage__photos img,.praise-photo{display:block;width:100%;height:auto;border-radius:var(--r-md)}
+@media (max-width:800px){.stage__intro,.stage__photos{grid-template-columns:1fr}}
 /* 덜 기계적으로: 떠오르기는 짧고 조용하게, 카드가 들썩이는 효과는 빼기 */
 html.rv [data-rv]{transform:translateY(14px);transition:opacity .6s ease-out,transform .6s ease-out;transition-delay:0ms}
 /* 한울림 소개: 가정교회에서 교회 공동체로 이어지는 카드 */
