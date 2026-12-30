@@ -1310,8 +1310,11 @@ html.rv .world[data-rv]:not(.is-in) path{stroke-dashoffset:1}
 @keyframes beat{0%,100%{transform:scaleY(.4)}45%{transform:scaleY(1)}}
 @media (prefers-reduced-motion:reduce){.beat i{animation:none}}
 .week-pick{display:none}
+.day:not(.is-today):not(:hover) .beat,.week-pick [aria-pressed="false"] .beat{opacity:0}
+.day:not(.is-today):not(:hover) .beat i,.week-pick [aria-pressed="false"] .beat i{animation:none}
+.beat{transition:opacity .25s}
 @media (min-width:901px){
-  .week{padding-top:80px}
+  .week{padding-top:52px}
   .day{position:relative}
   .day .beat{position:absolute;left:0;right:0;bottom:calc(100% + 3px);gap:4px}
   .day.is-today .beat{left:14px;right:14px}
@@ -1321,7 +1324,7 @@ html.rv .world[data-rv]:not(.is-in) path{stroke-dashoffset:1}
   .day .beat{display:none}
   .week-pick{display:flex;gap:4px}
   .week-pick button{flex:1 1 0;min-width:0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end}
-  .week-pick .beat{height:76px;gap:2px;padding:0 3px}
+  .week-pick .beat{height:50px;gap:2px;padding:0 3px}
   .week-pick b{border-top:3px solid var(--navy-brand);font:700 var(--fs-body)/44px var(--serif);position:relative}
   .week-pick .is-now b::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--blue)}
   .week-pick [aria-pressed="true"] .beat i{background:var(--blue)}

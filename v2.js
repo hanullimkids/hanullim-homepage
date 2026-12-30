@@ -40,6 +40,7 @@
   }
 
   // 한 주의 리듬: 울림 bars that swell from Monday to Sunday, taller on days with more gatherings.
+  // Only today (or the day pointed at / picked) shows them, so they do not compete with the hero bars.
   // On phones the bars are day buttons and one day shows at a time, today first.
   function beats() {
     var week = q('.week'); if (!week) return;
@@ -57,7 +58,7 @@
     }
     function pick(d) { days.forEach(function (x, i) { x.classList.toggle('is-picked', x === d); bar.children[i].setAttribute('aria-pressed', x === d); }); }
     days.forEach(function (d, k) {
-      var tall = [8, 30, 48, 72][Math.min(d.querySelectorAll('strong').length, 3)];
+      var tall = [8, 26, 38, 48][Math.min(d.querySelectorAll('strong').length, 3)];
       var b = el('button', d.classList.contains('is-today') ? 'is-now' : null); b.type = 'button';
       b.appendChild(beat(k, 6, tall)); b.appendChild(el('b', null, d.querySelector('b').textContent));
       b.addEventListener('click', function () { pick(d); });
