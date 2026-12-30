@@ -29,6 +29,9 @@
     if (z) { e.preventDefault(); var img = new Image(); img.src = z.href; img.alt = z.querySelector('img').alt; open(img); }
   });
 
+  // the monthly cover opens the newest year's book (the admin upload adds that button first)
+  q('#monthly .res__pic').href = q('#monthly .res__btns a').href;
+
   // the Daniel fast menu and the quiz each open in their own window
   qa('[data-open]').forEach(function (b) { b.addEventListener('click', function () { document.getElementById(b.getAttribute('data-open')).showModal(); }); });
   qa('.quiz-win').forEach(function (w) {

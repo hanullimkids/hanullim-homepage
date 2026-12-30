@@ -5,6 +5,8 @@
   var range = document.querySelector('input'), out = document.querySelector('output');
   var prev = document.querySelector('[data-prev]'), next = document.querySelector('[data-next]');
   var starts = (book.dataset.issues || ':1').split(' ').map(function (s) { return +s.split(':')[1]; }), files = [];
+  // monthly-2026.html#2026-11 opens at that issue
+  var hash = location.hash.slice(1), want = hash && (((book.dataset.issues || '').split(' ').filter(function (s) { return s.split(':')[0] === hash; })[0] || '').split(':')[1]);
   starts.forEach(function (s, i) { var one = []; for (var n = s; n < (starts[i + 1] || PAGES + 1); n++) one.push(n); files = one.concat(files); });
   var two, leaves, max, cur = 0; // cur = how many leaves are turned
 
@@ -72,7 +74,7 @@
     book.style.setProperty('--w', pw + 'px');
     book.style.setProperty('--h', Math.round(pw / RATIO) + 'px');
     book.style.setProperty('--n', two ? 2 : 1);
-    if (was !== two) build(leaves ? (was ? Math.max(1, cur * 2) : cur + 1) : 1);
+    if (was !== two) build(leaves ? (was ? Math.max(1, cur * 2) : cur + 1) : Math.max(1, files.indexOf(+want) + 1));
   }
 
   prev.onclick = function () { go(cur - 1); };

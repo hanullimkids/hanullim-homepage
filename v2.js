@@ -212,6 +212,19 @@
     show(cur, false);
   }
 
+  // "월간한울림 1월호가 나왔습니다" opens that issue, once it has been uploaded to its year's book
+  function linkMonthly(li, text, date) {
+    var m = text.match(/월간\s*한울림\s*(\d{1,2})\s*월호/); if (!m) return;
+    var y = +date.slice(0, 4), mon = +m[1], now = +date.slice(5, 7);
+    if (mon - now > 6) y--; else if (now - mon > 6) y++; // a December bulletin talks about January's issue
+    var id = y + '-' + (mon < 10 ? '0' : '') + mon, page = 'monthly-' + y + '.html';
+    fetch(abs(page)).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      if (((h.match(/data-issues="([^"]*)"/) || [])[1] || '').split(' ').every(function (s) { return s.split(':')[0] !== id; })) return;
+      var a = el('a', null, m[0]); a.href = abs(page) + '#' + id;
+      li.replaceChildren(text.slice(0, m.index), a, text.slice(m.index + m[0].length));
+    }).catch(function () {});
+  }
+
   function news(n, bulletins) {
     var items = q('[data-news-list]'), sched = q('[data-news-schedule]');
     if (!n) return;
@@ -221,7 +234,7 @@
     if (items) {
       items.replaceChildren();
       var lim = Number(items.dataset.limit) || n.items.length;
-      n.items.slice(0, lim).forEach(function (t) { items.appendChild(el('li', null, t)); });
+      n.items.slice(0, lim).forEach(function (t) { var li = el('li', null, t); items.appendChild(li); linkMonthly(li, t, n.date); });
     }
     if (sched) {
       sched.replaceChildren();

@@ -1280,3 +1280,26 @@ main > .section.wrap + .section.wrap{padding-top:32px}
 .res__btns{display:flex;flex-wrap:wrap;gap:10px}
 .res__btns .btn{padding:10px 18px}
 @media (max-width:900px){.res{grid-template-columns:1fr;gap:24px;padding:44px 0}}
+
+/* 선교하는 교회: 세계 지도 (나라를 밝히지 않는 지역은 점 없이 넓은 색으로만) */
+.mission__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 64px;align-items:start}
+.mission__head p{margin:0 0 14px;max-width:620px;line-height:1.85;word-break:keep-all}
+.world{margin-top:40px;overflow:hidden}
+.world__map{position:relative}
+.world__map img{display:block;width:100%;height:auto}
+.world__map svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round}
+.world__map path{stroke-dasharray:1;transition:stroke-dashoffset 1.6s ease-out .3s}
+html.rv .world[data-rv]:not(.is-in) path{stroke-dashoffset:1}
+.world__pins{list-style:none;margin:0;padding:0}
+.world__pins li{position:absolute;white-space:nowrap;font:700 var(--fs-body)/1 var(--sans);color:var(--navy);text-shadow:0 0 4px #F5F3EE,0 0 4px #F5F3EE,0 0 6px #F5F3EE,0 0 6px #F5F3EE}
+.world__pin{width:0;height:0}
+.world__pin::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:var(--blue);border:2px solid #fff}
+.world__pin--us::before{left:-10px;top:-10px;width:20px;height:20px;background:var(--yellow);border:4px solid var(--navy)}
+.world__pins .world__pin{text-indent:14px;line-height:0}
+.world__pins .world__pin--us{text-indent:18px;direction:rtl}
+.world__pins .world__pin--np{direction:rtl}
+.world__pins .world__area{left:80%;top:9%;transform:translate(-50%,-50%);color:var(--navy-brand);font-family:var(--serif)}
+.mission__safe{margin:20px 0 0;color:var(--ink-soft)}
+.prayer-band .card + .card{margin-top:28px}
+@media (max-width:800px){.mission__head{grid-template-columns:1fr}.world{margin-top:24px}.world__map{width:142%;margin-left:-24%}.world__pins .world__area{left:72.5%;top:7%}.world__pins li{font-size:var(--fs-small)}.world__pin::before{transform:scale(.7)}.world__pin--us span{display:none}.world__pins .world__pin--th{text-indent:-14px;line-height:44px}.world__map svg{stroke-width:3.5}}
+@media (prefers-reduced-motion:reduce){.world__map path{transition:none}}
