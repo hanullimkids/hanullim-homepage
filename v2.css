@@ -1303,3 +1303,57 @@ html.rv .world[data-rv]:not(.is-in) path{stroke-dashoffset:1}
 .prayer-band .card + .card{margin-top:28px}
 @media (max-width:800px){.mission__head{grid-template-columns:1fr}.world{margin-top:24px}.world__map{width:142%;margin-left:-24%}.world__pins .world__area{left:72.5%;top:7%}.world__pins li{font-size:var(--fs-small)}.world__pin::before{transform:scale(.7)}.world__pin--us span{display:none}.world__pins .world__pin--th{text-indent:-14px;line-height:44px}.world__map svg{stroke-width:3.5}}
 @media (prefers-reduced-motion:reduce){.world__map path{transition:none}}
+
+/* 한 주의 리듬: 요일마다 울림 막대. 휴대폰에서는 막대가 요일 버튼이 되어 하루씩 보여 줌 */
+.beat{display:flex;align-items:flex-end}
+.beat i{flex:1 1 0;border-radius:3px 3px 0 0;background:var(--navy-brand);transform-origin:bottom;animation:beat 3s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scaleY(.4)}45%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.beat i{animation:none}}
+.week-pick{display:none}
+@media (min-width:901px){
+  .week{padding-top:80px}
+  .day{position:relative}
+  .day .beat{position:absolute;left:0;right:0;bottom:calc(100% + 3px);gap:4px}
+  .day.is-today .beat{left:14px;right:14px}
+  .day.is-today .beat i{background:var(--blue)}
+}
+@media (max-width:900px){
+  .day .beat{display:none}
+  .week-pick{display:flex;gap:4px}
+  .week-pick button{flex:1 1 0;min-width:0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end}
+  .week-pick .beat{height:76px;gap:2px;padding:0 3px}
+  .week-pick b{border-top:3px solid var(--navy-brand);font:700 var(--fs-body)/44px var(--serif);position:relative}
+  .week-pick .is-now b::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--blue)}
+  .week-pick [aria-pressed="true"] .beat i{background:var(--blue)}
+  .week-pick [aria-pressed="true"] b{background:var(--blue);border-color:var(--blue);color:#fff;border-radius:0 0 var(--r-md) var(--r-md)}
+  .week-pick [aria-pressed="true"] b::after{background:var(--yellow)}
+  .week-pick button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:var(--r-md)}
+  .week--pick,.week--pick.week--6{display:block;min-width:0;border:0;margin-top:12px}
+  .week--pick .day{display:none}
+  .week--pick .day.is-picked,.week--pick .day.is-today.is-picked{display:grid;grid-template-columns:72px 1fr;align-content:start;min-height:200px;padding:20px;border:1px solid var(--line-soft);border-radius:var(--r-lg);background:none;color:var(--ink)}
+  .week--pick.week--6 .day.is-picked{min-height:148px}
+  .week--pick .day span{font-size:var(--fs-body)}
+  .week--pick .day .today-pill{font-size:var(--fs-label)}
+}
+@media (min-width:901px){.week{min-width:0;grid-template-columns:repeat(7,minmax(0,1fr))}.week--6{grid-template-columns:repeat(6,minmax(0,1fr))}.day.is-today{padding:20px 14px}}
+/* 처음 오신다면: 접고 펼치는 질문과 늘 보이는 문의 */
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr;gap:32px 72px}
+.first .h2{margin:0}
+.first__list{grid-column:2;grid-row:1/3;border-top:1px solid rgb(58 42 28/.25)}
+.first__list details{border-bottom:1px solid rgb(58 42 28/.25)}
+.first__list summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:18px 4px;font:700 var(--fs-h4)/1.35 var(--serif);color:#3A2A1C}
+.first__list summary::-webkit-details-marker{display:none}
+.first__list summary::after{content:"";flex:none;width:10px;height:10px;margin:-6px 6px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.first__list details[open] summary::after{transform:rotate(225deg);margin-top:6px}
+.first__list summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.first__list summary span{flex:1}
+.first__i{flex:none;width:56px;height:56px;padding:12px;box-sizing:border-box;border-radius:50%;background:var(--yellow);fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.first__a{padding:0 4px 24px 76px}
+.first__a p{margin:0 0 14px;line-height:1.75;color:var(--ink);word-break:keep-all}
+.first__a a{display:inline-block;padding:6px 0;font-weight:700}
+.first__ask{align-self:end}
+.first__ask b{font-size:var(--fs-lead)}
+.first__ask p{margin:8px 0 18px;line-height:1.7;color:var(--ink);word-break:keep-all}
+.first__ask .btn-row{margin:0;gap:10px}
+.first__ask .btn{white-space:nowrap}
+@media (max-width:900px){.first{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:24px}.first__list{grid-column:auto;grid-row:auto}.first__list summary{font-size:var(--fs-lead);gap:14px;padding:14px 0}.first__i{width:48px;height:48px;padding:10px}.first__a{padding:0 0 22px 62px}.first__ask{padding:22px;border-radius:var(--r-lg);background:rgb(255 255 255/.92)}.first__ask .btn{flex:1 1 100%;justify-content:center;text-align:center}.band--welcome::before{background:rgb(255 248 238/.93)}}

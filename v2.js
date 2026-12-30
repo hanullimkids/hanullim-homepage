@@ -39,6 +39,35 @@
     var pill = cell.querySelector('.today-pill'); if (pill) pill.hidden = false;
   }
 
+  // 한 주의 리듬: 울림 bars that swell from Monday to Sunday, taller on days with more gatherings.
+  // On phones the bars are day buttons and one day shows at a time, today first.
+  function beats() {
+    var week = q('.week'); if (!week) return;
+    var days = Array.prototype.slice.call(week.querySelectorAll('.day')), bar = el('div', 'week-pick');
+    bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', '요일 고르기');
+    function beat(day, n, tall) {
+      var box = el('span', 'beat'); box.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < n; i++) {
+        var b = el('i'), at = (i + .5) / n;
+        b.style.height = Math.round(tall * (.4 + .6 * Math.sin(Math.PI * at)) * (i % 2 ? .78 : 1)) + 'px';
+        b.style.animationDelay = ((day + at) * .32 - 3).toFixed(2) + 's';
+        box.appendChild(b);
+      }
+      return box;
+    }
+    function pick(d) { days.forEach(function (x, i) { x.classList.toggle('is-picked', x === d); bar.children[i].setAttribute('aria-pressed', x === d); }); }
+    days.forEach(function (d, k) {
+      var tall = [8, 30, 48, 72][Math.min(d.querySelectorAll('strong').length, 3)];
+      var b = el('button', d.classList.contains('is-today') ? 'is-now' : null); b.type = 'button';
+      b.appendChild(beat(k, 6, tall)); b.appendChild(el('b', null, d.querySelector('b').textContent));
+      b.addEventListener('click', function () { pick(d); });
+      bar.appendChild(b);
+      d.insertBefore(beat(k, 14, tall), d.firstChild);
+    });
+    week.parentNode.insertBefore(bar, week); week.classList.add('week--pick');
+    pick(week.querySelector('.is-today') || days[0]);
+  }
+
   // 다음세대 탭
   function tabs() {
     var btns = qa('[role="tab"]'); if (!btns.length) return;
@@ -372,7 +401,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     reveal();
-    today(); tabs(); columnReader(); albumPreviews(); tracks(); vals();
+    today(); beats(); tabs(); columnReader(); albumPreviews(); tracks(); vals();
     if (!q('[data-player],[data-news-list],[data-news-schedule],[data-bulletin-list],[data-bulletin-latest],[data-column-card]')) return;
     fetch(ROOT + 'bulletins/index.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })
