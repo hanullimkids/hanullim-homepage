@@ -115,6 +115,13 @@
             meta.appendChild(tt); meta.appendChild(dd);
             var au = document.createElement('audio'); au.controls = true; au.preload = 'none'; au.src = t.src;
             au.addEventListener('play', function () { qa('.tracks audio').forEach(function (o) { if (o !== au) o.pause(); }); });
+            // 같은 달 다음 곡 이어 듣기. 아이폰은 누르지 않은 재생기의 자동 재생을 막으므로, 재생하던 재생기를 다음 곡과 맞바꾼다
+            if (monthly) au.addEventListener('ended', function () {
+              var here = au.parentNode, next = here.nextElementSibling; if (!next) return;
+              var other = next.querySelector('audio'), src = other.src;
+              other.src = au.src; au.src = src;
+              here.appendChild(other); next.appendChild(au); au.play().catch(function () {});
+            });
             li.appendChild(meta); li.appendChild(au); ol.appendChild(li);
           });
           det.appendChild(ol); box.appendChild(det);
