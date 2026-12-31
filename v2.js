@@ -478,3 +478,15 @@
     var skip = document.querySelector('.skip'); setTimeout(function () { (document.querySelector('.brand') || document.body).focus({ preventScroll: true }); }, 600);
   });
 })();
+
+/* 첫 화면 영상: 핸드폰은 세로, 컴퓨터는 가로 영상. 움직임 줄이기를 켠 경우엔 사진 그대로 */
+(function(){
+  var v = document.querySelector('[data-hero-video]');
+  if (!v) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var tall = window.matchMedia('(max-width:700px)').matches;
+  v.src = tall ? v.getAttribute('data-tall') : v.getAttribute('data-wide');
+  v.muted = true;
+  v.addEventListener('playing', function(){ v.closest('.hero').classList.add('has-video'); }, { once: true });
+  var p = v.play(); if (p && p.catch) p.catch(function(){});
+})();

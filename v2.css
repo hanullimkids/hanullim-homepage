@@ -935,7 +935,7 @@ html{background:var(--blue-deep)}
 .sec--40{gap:40px}
 
 :where(.home) .hero{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}:where(.home) .hero .hero-in{flex:1 0 auto}:where(.home) .hero .bars{flex:none;width:100%;box-sizing:border-box}
-@media (max-width:640px){:where(.home) .hero .hero-in{padding:28px 20px 28px !important;gap:22px !important}:where(.home) .hero h1{font-size:40px !important}:where(.home) .hero .bars{padding:12px 20px 0 !important}}
+@media (max-width:640px){:where(.home) .hero .hero-in{padding:28px 20px 28px !important;gap:22px !important}:where(.home) .hero h1{font-size:30px !important}:where(.home) .hero .bars{padding:12px 20px 0 !important}}
 .welcome-card__t{font-size:var(--fs-lead);font-weight:700}.welcome-card__d{font-size:var(--fs-body);line-height:28px;color:var(--ink-soft)}.welcome-card__a{font-size:var(--fs-body);font-weight:700}
 
 /* 연혁 */
@@ -1360,3 +1360,8 @@ html.rv .world[data-rv]:not(.is-in) path{stroke-dashoffset:1}
 .first__ask .btn-row{margin:0;gap:10px}
 .first__ask .btn{white-space:nowrap}
 @media (max-width:900px){.first{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:24px}.first__list{grid-column:auto;grid-row:auto}.first__list summary{font-size:var(--fs-lead);gap:14px;padding:14px 0}.first__i{width:48px;height:48px;padding:10px}.first__a{padding:0 0 22px 62px}.first__ask{padding:22px;border-radius:var(--r-lg);background:rgb(255 255 255/.92)}.first__ask .btn{flex:1 1 100%;justify-content:center;text-align:center}.band--welcome::before{background:rgb(255 248 238/.93)}}
+/* 첫 화면 영상: 재생되면 사진 슬라이드 위로 서서히 나타남 */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+.hero.has-video .hero-video{opacity:1}
+.hero.has-video .hero-dots{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
