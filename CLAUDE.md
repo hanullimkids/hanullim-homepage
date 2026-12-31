@@ -10,6 +10,7 @@ GitHub Pages로 운영하는 정적 사이트입니다. 빌드 도구 없이 HTM
 - 주보·칼럼: `columns/archive.json`(2014–2021 수작업), `tools/build-bulletins.mjs`가 주보 PDF에서 `columns/all.json`, `index.json`을 만듦 (bulletin-bot)
 - 갤러리: `gallery/albums.json`에 구글 포토 공유 링크 → `tools/build-gallery.mjs`가 매일 빌드 (gallery-bot)
 - 찬양 녹음: `praise/choir.json`, `praise/wednesday.json`
+- 교회 일정: `events.json`(연간 계획, 손으로 고침) + 최근 주보의 교회 일정(자동) → 메인 '한 주의 리듬'과 `calendar.html`. 형식 `{date, end?, title, time?, place?, instead?}`, `instead: true`는 그날 정기 모임을 대신함. 매달 마지막 수요일 수요찬양예배는 자동. 고친 뒤 `node tools/events.test.mjs`
 
 ## 꼭 지킬 것
 - 브랜드: 공식 로고(한울림로고2020)만 쓰고 새로 그리지 말 것. 글꼴 Hahmlet + Noto Sans KR. 색은 v2.css의 변수 그대로.

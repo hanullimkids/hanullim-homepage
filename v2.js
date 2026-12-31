@@ -69,6 +69,106 @@
     pick(week.querySelector('.is-today') || days[0]);
   }
 
+  // 교회 일정: events.json (the year plan, edited by hand) + the schedule printed in the latest bulletin.
+  // events.json: { date, end?, title, time?, place?, instead? } — "instead" replaces that day's regular gatherings.
+  function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function plus(s, n) { var p = s.split('-'); return iso(new Date(p[0], p[1] - 1, +p[2] + n)); }
+  function weekday(s) { var p = s.split('-'); return new Date(p[0], p[1] - 1, p[2]).getDay(); }
+  function nyToday() { return iso(new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }))); }
+  function lastWednesday(s) { return weekday(s) === 3 && plus(s, 7).slice(0, 7) !== s.slice(0, 7); }
+  function mergeEvents(plan, news) {
+    var days = {};
+    function add(s, ev) { (days[s] = days[s] || []).push(ev); }
+    plan.forEach(function (e) { for (var s = e.date, n = 0; s <= (e.end || e.date) && n < 60; s = plus(s, 1), n++) add(s, e); });
+    var printed = (news && news.date || '').split('-');
+    (news && news.schedule || []).forEach(function (r) {
+      var m = /^(\d+)\/(\d+)/.exec(r.when); if (!m) return;
+      var year = +printed[0] + (m[1] - printed[1] < -6 ? 1 : 0); // a December bulletin lists January
+      var s = iso(new Date(year, m[1] - 1, m[2]));
+      r.what.split('/').forEach(function (w) {
+        w = w.trim();
+        var known = (days[s] || []).some(function (e) { return e.title.indexOf(w) >= 0 || w.indexOf(e.title) >= 0; });
+        if (w && !known) add(s, { date: s, title: w });
+      });
+    });
+    return days;
+  }
+  function eventsOn(days, s) {
+    var evs = days[s] || [];
+    return lastWednesday(s) && !evs.some(function (e) { return e.instead; }) ? evs.concat({ title: '수요찬양예배', time: '오후 8:00' }) : evs;
+  }
+  function loadEvents() {
+    function get(u, empty) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : empty; }).catch(function () { return empty; }); }
+    return Promise.all([get('events.json', []), get('bulletins/index.json', {})]).then(function (d) { return mergeEvents(d[0], d[1].news); });
+  }
+  function when(s) { return Number(s.slice(5, 7)) + '월 ' + Number(s.slice(8)) + '일 ' + ['주일', '월', '화', '수', '목', '금', '토'][weekday(s)]; }
+
+  // 메인 한 주의 리듬: this week's dates, and what is special about each day
+  function weekEvents() {
+    var week = q('.week[data-dated]'); if (!week) return;
+    var now = nyToday(), monday = plus(now, -((weekday(now) + 6) % 7));
+    var cells = Array.prototype.slice.call(week.querySelectorAll('.day'));
+    cells.forEach(function (cell, i) {
+      var s = plus(monday, i), a = el('a', 'day__date', Number(s.slice(5, 7)) + '/' + Number(s.slice(8)));
+      a.href = 'calendar.html#' + s; a.setAttribute('aria-label', when(s) + ' 일정 보기');
+      cell.querySelector('.day__name b').insertAdjacentElement('afterend', a);
+      var last = cell.querySelector('[data-last-week]'); if (last) last.remove(); // comes back as an event in the last week
+    });
+    loadEvents().then(function (days) {
+      cells.forEach(function (cell, i) {
+        var s = plus(monday, i), evs = eventsOn(days, s), first = cell.querySelector('.day__name').nextSibling;
+        if (!evs.length) return;
+        if (evs.some(function (e) { return e.instead; })) while (first) { var gone = first; first = first.nextSibling; gone.remove(); }
+        evs.forEach(function (e) {
+          var a = el('a', 'day__event'); a.href = 'calendar.html#' + s;
+          a.appendChild(el('strong', null, e.title)); if (e.time) a.appendChild(document.createTextNode(e.time));
+          cell.insertBefore(a, first);
+        });
+      });
+    });
+  }
+
+  // calendar.html: one month at a time; #2027-01-10 opens that month and marks the day
+  function calendar() {
+    var table = q('[data-cal]'); if (!table) return;
+    var body = table.querySelector('tbody'), list = q('[data-cal-list]'), now = nyToday(), month, picked, days = {};
+    function draw() {
+      var first = month + '-01', s = plus(first, -weekday(first));
+      q('[data-cal-title]').textContent = Number(month.slice(0, 4)) + '년 ' + Number(month.slice(5)) + '월';
+      body.textContent = ''; list.textContent = '';
+      do {
+        var tr = el('tr');
+        for (var i = 0; i < 7; i++, s = plus(s, 1)) {
+          var td = el('td'); tr.appendChild(td);
+          if (s.slice(0, 7) !== month) continue;
+          td.appendChild(el('span', 'cal__n', Number(s.slice(8))));
+          if (s === now) { td.className = 'is-now'; td.setAttribute('aria-current', 'date'); }
+          if (s === picked) td.classList.add('is-picked');
+          eventsOn(days, s).forEach(function (e) {
+            td.appendChild(el('span', 'cal__e', e.title));
+            var li = el('li', s === picked ? 'is-picked' : null), r = el('div', 'row');
+            r.appendChild(el('span', 'row__t', e.title)); r.appendChild(el('span', 'row__v', [when(s), e.time, e.place].filter(Boolean).join(', ')));
+            li.appendChild(r); list.appendChild(li);
+          });
+        }
+        body.appendChild(tr);
+      } while (s.slice(0, 7) === month);
+      if (!list.children.length) list.appendChild(el('li', 'cal-empty', '이 달에 등록된 일정이 아직 없습니다.'));
+    }
+    function fromHash() {
+      var m = /^#(\d{4}-(?:0[1-9]|1[0-2])-\d\d)$/.exec(location.hash);
+      picked = m ? m[1] : null; month = (picked || now).slice(0, 7); draw();
+    }
+    Array.prototype.forEach.call(qa('[data-cal-go]'), function (b) {
+      b.addEventListener('click', function () {
+        var n = +b.getAttribute('data-cal-go');
+        month = n ? plus(month + '-15', n * 30).slice(0, 7) : now.slice(0, 7); draw();
+      });
+    });
+    addEventListener('hashchange', fromHash); fromHash();
+    loadEvents().then(function (d) { days = d; draw(); });
+  }
+
   // 다음세대 탭
   function tabs() {
     var btns = qa('[role="tab"]'); if (!btns.length) return;
@@ -402,7 +502,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     reveal();
-    today(); beats(); tabs(); columnReader(); albumPreviews(); tracks(); vals();
+    today(); weekEvents(); beats(); calendar(); tabs(); columnReader(); albumPreviews(); tracks(); vals();
     if (!q('[data-player],[data-news-list],[data-news-schedule],[data-bulletin-list],[data-bulletin-latest],[data-column-card]')) return;
     fetch(ROOT + 'bulletins/index.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : {}; })

@@ -1365,3 +1365,32 @@ html.rv .world[data-rv]:not(.is-in) path{stroke-dashoffset:1}
 .hero.has-video .hero-video{opacity:1}
 .hero.has-video .hero-dots{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+/* 교회 일정: 메인 한 주의 리듬에 붙는 날짜와 일정, 달력 페이지 */
+.day__date{margin-right:auto;font-size:var(--fs-small);color:inherit;text-decoration:none}
+.day__date:hover{text-decoration:underline}
+.day__event{display:block;color:inherit!important;font-size:var(--fs-small);line-height:1.45;text-decoration:none}
+.day__event:hover{text-decoration:underline}
+@media (max-width:900px){.day__event{font-size:var(--fs-body)}}
+.cal-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.cal-nav{display:flex;gap:8px}
+.cal-nav button{min-width:44px;height:44px;padding:0 14px;border:1.5px solid var(--navy);border-radius:var(--r-pill);background:none;color:var(--navy);font:700 var(--fs-body)/1 var(--sans);cursor:pointer}
+.cal-nav button:hover{background:var(--navy);color:var(--white)}
+.cal{width:100%;table-layout:fixed;border-collapse:collapse}
+.cal th{padding:0 8px 10px;text-align:left;font-size:var(--fs-small);border-bottom:3px solid var(--navy-brand)}
+.cal td{height:116px;padding:8px;vertical-align:top;border-bottom:1px solid var(--line)}
+.cal__n{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;font-family:var(--serif);font-weight:700}
+.is-now .cal__n{background:var(--blue);color:var(--white)}
+.cal__e{display:block;margin-top:4px;padding:4px 8px;border-radius:var(--r-sm);background:var(--yellow);color:var(--navy);font-size:var(--fs-small);line-height:1.35;font-weight:700}
+.cal td.is-picked,.cal-list .is-picked{background:var(--sky)}
+.cal-list{margin:48px 0 24px}
+.cal-list .row{padding:16px 8px}
+.cal-list .row__t{font-weight:700}
+.cal-empty{padding:16px 8px}
+@media (max-width:700px){
+  .cal th,.cal td{padding-left:0;padding-right:0;text-align:center}
+  .cal td{height:56px}
+  .cal__e{width:8px;height:8px;margin:2px auto 0;padding:0;border-radius:50%;background:var(--blue);font-size:0}
+  .cal__e+.cal__e{display:none}
+  .cal-list{margin-top:32px}
+}
