@@ -1391,3 +1391,23 @@ html.rv .world[data-rv]:not(.is-in) path{stroke-dashoffset:1}
   .cal__e+.cal__e{display:none}
   .cal-list{margin-top:32px}
 }
+
+/* 휴대폰: 칸 사이와 바닥 안내 위의 빈칸을 줄임 (!important는 먼저 있던 !important와 인라인 여백 때문) */
+@media (max-width:640px){
+  main > .section,.letter-desk,.col-desk,.archive-gate,.more,main > .prayer-band,main > .give-after,.wsec,.sun-band,.sun-band + .section,.first-warm + .section{padding-top:32px;padding-bottom:32px}
+  .first-warm{padding-top:32px!important;padding-bottom:32px!important}
+  .band__in{padding-top:36px!important;padding-bottom:36px!important}
+  .home-foot{padding-top:36px!important;gap:36px!important}
+  .site-foot__top{padding-top:36px}
+  .qk{padding:36px 0}
+  .section-head{margin-bottom:28px}
+  .hist{gap:28px}
+  .hist-staff,.serve,.kid-albums{margin-top:36px;padding-top:28px}
+  .letter-desk .pager{margin-top:24px}
+  .statement{padding:44px 0}
+  .g-year{padding-bottom:40px}
+  .g-year:last-child{padding-bottom:0}
+  .res,.zine__art{padding:32px 0}
+  .zine__colophon{padding-bottom:0}
+  .week--pick .day.is-picked,.week--pick .day.is-today.is-picked{min-height:148px}
+}
