@@ -1096,13 +1096,11 @@ html{background:var(--blue-deep)}
 .sun__live{align-self:flex-start;margin-top:6px;padding:4px 12px;border-radius:var(--r-pill);background:var(--yellow);color:var(--navy);font-size:var(--fs-label);font-weight:700;text-decoration:none}
 .sun__live::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#E5484D;vertical-align:1px}
 .sun__live:hover{background:#fff}
-.week--6{grid-template-columns:repeat(6,minmax(140px,1fr));min-width:880px}
-.week-note{margin:16px 0 0;color:var(--ink-soft)}
+.week-note{margin:16px 0 24px;color:var(--ink-soft)}
 .steps--4{grid-template-columns:repeat(4,1fr)}
 .steps--4 .steps__y{font-size:var(--fs-h4)}
 .member-note{margin:32px 0 0;color:var(--ink-soft)}
 #sunday,#week,#first,#member{scroll-margin-top:24px}
-@media (max-width:700px){.week--6{grid-template-columns:1fr;min-width:0}}
 .sun__list li.sun__inline{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:4px}
 .sun__inline .sun__live{margin-top:0}
 .sun__inline .sun__sub{margin-top:0}
@@ -1331,14 +1329,13 @@ html.rv .world[data-rv]:not(.is-in) path{stroke-dashoffset:1}
   .week-pick [aria-pressed="true"] b{background:var(--blue);border-color:var(--blue);color:#fff;border-radius:0 0 var(--r-md) var(--r-md)}
   .week-pick [aria-pressed="true"] b::after{background:var(--yellow)}
   .week-pick button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:var(--r-md)}
-  .week--pick,.week--pick.week--6{display:block;min-width:0;border:0;margin-top:12px}
+  .week--pick{display:block;min-width:0;border:0;margin-top:12px}
   .week--pick .day{display:none}
   .week--pick .day.is-picked,.week--pick .day.is-today.is-picked{display:grid;grid-template-columns:72px 1fr;align-content:start;min-height:200px;padding:20px;border:1px solid var(--line-soft);border-radius:var(--r-lg);background:none;color:var(--ink)}
-  .week--pick.week--6 .day.is-picked{min-height:148px}
   .week--pick .day span{font-size:var(--fs-body)}
   .week--pick .day .today-pill{font-size:var(--fs-label)}
 }
-@media (min-width:901px){.week{min-width:0;grid-template-columns:repeat(7,minmax(0,1fr))}.week--6{grid-template-columns:repeat(6,minmax(0,1fr))}.day.is-today{padding:20px 14px}}
+@media (min-width:901px){.week{min-width:0;grid-template-columns:repeat(7,minmax(0,1fr))}.day.is-today{padding:20px 14px}}
 /* 처음 오신다면: 접고 펼치는 질문과 늘 보이는 문의 */
 .first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);grid-template-rows:auto 1fr;gap:32px 72px}
 .first .h2{margin:0}
