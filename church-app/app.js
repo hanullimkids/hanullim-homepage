@@ -1,0 +1,176 @@
+(()=>{
+const SITE="https://hanullimkids.github.io/hanullim-homepage/",TUBE="https://www.youtube.com/@hanullimtv";
+const $=i=>document.getElementById(i);
+const mem={get(k){try{return localStorage.getItem("ha_"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("ha_"+k,v)}catch(e){}}};
+/* tiny element builder: text always goes in as text */
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null)continue;if(n==="class")e.className=v;else if(n.startsWith("on"))e[n]=v;else e.setAttribute(n,v)}e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
+const ic=n=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","ic");s.setAttribute("aria-hidden","true");const u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#i-"+n);s.append(u);return s};
+const ext={target:"_blank",rel:"noopener"};
+let ui=mem.get("ui")||((navigator.language||"ko").startsWith("ko")?"ko":"en");
+const W={ko:{home:"홈",live:"통역",word:"말씀",photos:"사진",info:"안내",next:"다음 예배",now:"지금 예배를 통역하고 있어요",hear:"통역 듣기",open:"실시간 통역 열기",latest:"최근 주일 설교",bul:"이번 주 주보",alb:"교회 사진",byev:"행사별로 보기",cal:"교회 일정",news:"교회 소식",all:"소식 더 보기",less:"접기",ser:"설교",col:"목회칼럼",buls:"주보",photosS:"행사마다 한 묶음으로 모았어요",load:"불러오는 중이에요",fail:"불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.",back:"뒤로",times:"예배 시간",con:"연락과 오시는 길",give:"헌금 안내",giveS:"수표, Bill Pay, Zelle",yt:"한울림tv",ytS:"유튜브에서 예배드리기",site:"교회 홈페이지",dir:"오시는 길",q1:"최신 설교",q2:"이번 주 주보",q3:"목회칼럼",q4:"교회 사진",wk:"이번 주",rest:"모임이 없는 날이에요",today:"오늘",see:"모두 보기",tel:"전화",mail:"이메일",lang:"Use the app in English",inst:"홈 화면에 추가하기",instB:"추가하기",ios:"Safari 아래쪽 공유 버튼을 누르고 ‘홈 화면에 추가’를 고르세요. 그다음부터 앱처럼 열 수 있어요.",oth:"브라우저 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 고르세요.",older:"더 보기",sheet:"장",motto:"다시 세우고 새롭게 하라",mottoS:"2027 표어, 예레미야애가 5:21"},
+en:{home:"Home",live:"Listen",word:"Sermons",photos:"Photos",info:"Info",next:"Next service",now:"The service is being interpreted now",hear:"Listen now",open:"Open live interpretation",latest:"Latest Sunday sermon",bul:"This week's bulletin",alb:"Church photos",byev:"Browse by event",cal:"Church calendar",news:"Church news (Korean)",all:"Show more news",less:"Show less",ser:"Sermons",col:"Pastor's column",buls:"Bulletins",photosS:"One album for each event",load:"Loading",fail:"This didn't load. Check your internet connection and open it again.",back:"Back",times:"Service times",con:"Contact and directions",give:"Giving",giveS:"Check, Bill Pay, Zelle",yt:"Hanullim TV",ytS:"Worship with us on YouTube",site:"Church website",dir:"Directions",q1:"Latest sermon",q2:"Bulletin",q3:"Column",q4:"Photos",wk:"This week",rest:"Nothing scheduled",today:"Today",see:"See all",tel:"Phone",mail:"Email",lang:"한국어로 앱 쓰기",inst:"Add to your home screen",instB:"Add",ios:"In Safari, tap the Share button at the bottom, then choose Add to Home Screen. It opens like an app from then on.",oth:"In your browser menu, choose Add to Home screen or Install app.",older:"Show more",sheet:"photos",motto:"Restore us and make us new",mottoS:"2027 theme, Lamentations 5:21"}};
+const t=k=>W[ui][k];
+const day=d=>{const[y,m,x]=d.split("-").map(Number);return ui==="ko"?`${y}년 ${m}월 ${x}일`:new Date(y,m-1,x).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"})};
+
+/* data from the church homepage; the last copy is kept for when the phone is offline */
+const box={};
+const data=p=>box[p]||(box[p]=fetch(SITE+p).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(e=>{delete box[p];throw e}));
+const wait=(v,...k)=>v.replaceChildren(...k,el("p",{class:"msg"},t("load")));
+const fail=(v,...k)=>v.replaceChildren(...k,el("p",{class:"msg"},t("fail")));
+
+/* services, always in New York time */
+const S=[[0,9,0,"1부 예배","1st service (Korean)"],[0,11,0,"2부 예배","2nd service (Korean)"],[0,13,30,"3부 예배 (English Service)","3rd service (English)"]];
+function nextService(){
+ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour12:false,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+ const now=Date.UTC(p.year,p.month-1,p.day,p.hour%24,p.minute);
+ for(let d=0;d<8;d++){const D=new Date(Date.UTC(p.year,p.month-1,p.day+d));if(D.getUTCDay())continue;
+  for(const[,h,m,ko,en]of S){const at=Date.UTC(p.year,p.month-1,p.day+d,h,m);if(at>now)return{d,h,m,date:D,name:ui==="ko"?ko:en}}}
+}
+const clock=(h,m)=>ui==="ko"?`${h<12?"오전":"오후"} ${h%12||12}:${String(m).padStart(2,"0")}`:`${h%12||12}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`;
+
+/* ---- home ---- */
+function hero(){
+ const n=nextService(),air=onAir(),when=n.d===0?(ui==="ko"?"오늘":"Today"):n.d===1?(ui==="ko"?"내일":"Tomorrow"):n.date.toLocaleDateString(ui==="ko"?"ko-KR":"en-US",{timeZone:"UTC",month:"long",day:"numeric",weekday:"long"});
+ const logo=document.createElementNS("http://www.w3.org/2000/svg","svg");logo.innerHTML='<use href="#logo"/>';
+ return el("section",{class:"hero on-dark",id:"hero"},el("div",{class:"br"},logo,ui==="ko"?"한울림교회":"Hanullim Church"),
+  air?el("h1",{class:"air"},t("now")):[el("p",{class:"k"},`${t("next")}, ${when}`),el("h1",{},clock(n.h,n.m)),el("p",{class:"s"},n.name+(ui==="ko"?", 미스바 예배당":", Mizpah Sanctuary"))],
+  el("a",{class:"cta"+(air?"":" q"),href:"#live"},ic("live"),air?t("hear"):t("open")))}
+/* this week: pick a day, see what is on */
+let wd=null;
+const DAWN={2:["Zoom","Zoom"],3:["Zoom","Zoom"],4:["예배당, Zoom","Sanctuary and Zoom"],5:["예배당, Zoom","Sanctuary and Zoom"],6:["예배당","Sanctuary"]};
+const nyToday=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date()).map(x=>[x.type,+x.value]));return Date.UTC(p.year,p.month-1,p.day)};
+function dayItems(D,ev){const iso=D.toISOString().slice(0,10),w=D.getUTCDay(),k=ui==="ko",own=ev.filter(e=>e.date<=iso&&(e.end||e.date)>=iso),o=own.map(e=>[e.time||"",e.title,e.place||""]);
+ if(own.some(e=>e.instead))return o;
+ const a=[];if(w===0)S.forEach(([,h,m,ko,en])=>a.push([clock(h,m),k?ko:en,k?"미스바 예배당":"Mizpah Sanctuary"]));
+ if(w>=2)a.push([clock(5,30),k?"새벽기도회":"Early morning prayer",DAWN[w][k?0:1]]);
+ if(w===3&&new Date(+D+7*864e5).getUTCMonth()!==D.getUTCMonth())a.push([clock(20,0),k?"수요찬양예배":"Wednesday praise service",""]);return[...a,...o]}
+function week(ev){const t0=nyToday(),ds=[...Array(7)].map((_,i)=>new Date(t0+i*864e5));if(wd==null||wd>6)wd=0;const bx=el("div",{class:"wk"}),out=el("div",{class:"wl","aria-live":"polite"});
+ const fill=()=>{bx.replaceChildren(...ds.map((d,i)=>el("button",{"aria-pressed":String(i===wd),"aria-label":d.toLocaleDateString(ui==="ko"?"ko-KR":"en-US",{timeZone:"UTC",month:"long",day:"numeric",weekday:"long"}),onclick:()=>{wd=i;fill()}},el("small",{},i?d.toLocaleDateString(ui==="ko"?"ko-KR":"en-US",{timeZone:"UTC",weekday:"short"}):t("today")),el("b",{},String(d.getUTCDate())))));
+  const it=dayItems(ds[wd],ev);out.replaceChildren(...(it.length?it.map(([c,n,p])=>el("p",{},el("b",{},c),el("span",{},n,p&&el("small",{},p)))):[el("p",{class:"sub"},t("rest"))]))};fill();return el("div",{},bx,out)}
+let newsOpen=false;
+async function home(){
+ const v=$("home");if(!v.firstChild)v.replaceChildren(hero(),el("p",{class:"msg"},t("load")));
+ let b,g;try{b=await data("bulletins/index.json")}catch(e){return v.replaceChildren(hero(),el("p",{class:"msg"},t("fail")))}
+ try{g=await data("gallery/index.json")}catch(e){}
+ let ev=[];try{ev=await data("events.json")}catch(e){}
+ const al=g?.albums?.[0],co=b.columns?.[0],s=b.sermons?.[0],bu=b.bulletins?.[0],items=b.news?.items||[],sch=(b.news?.schedule||[]).filter(x=>{const m=/^(\d{1,2})\/(\d{1,2})/.exec(x.when);if(!m||!b.news.date)return true;const[y,mo]=b.news.date.split("-").map(Number);return Date.UTC(y+(+m[1]<mo-6?1:0),m[1]-1,+m[2])>=nyToday()});
+ const list=el("ul",{class:"news"},(newsOpen?items:items.slice(0,4)).map(x=>el("li",{},x)));
+ v.replaceChildren(hero(),
+  el("nav",{class:"qk","aria-label":t("home")},[[s&&"https://www.youtube.com/watch?v="+s.id,"play","q1",1],[bu&&SITE+bu.file,"doc","q2",1],[co&&"#word/"+co.date,"word","q3"],["#photos","photos","q4"]].filter(x=>x[0]).map(([h,i,k,o])=>el("a",{href:h,...(o?ext:{})},ic(i),t(k)))),
+  al&&el("a",{class:"big",href:"#photos/"+al.id},el("img",{src:al.cover.u+"=w900-h675-c",alt:"",referrerpolicy:"no-referrer"}),el("span",{},el("b",{},al.title),el("small",{},ui==="ko"?`사진 ${al.count}장`:`${al.count} photos`))),
+  s&&el("a",{class:"ser",href:"https://www.youtube.com/watch?v="+s.id,...ext},el("span",{},el("b",{},t("latest")),el("h2",{},s.title),el("p",{class:"sub"},[s.scripture,day(s.date)].filter(Boolean).join(", "))),el("span",{class:"pl"},ic("tri"))),
+  el("h2",{},t("wk")),week(ev),
+  sch.length&&el("h2",{},t("cal")),sch.length&&el("ul",{class:"sch"},sch.map(x=>el("li",{},el("b",{},x.when),el("span",{},x.what)))),
+  items.length&&el("h2",{},t("news")),items.length&&list,
+  items.length>4&&el("button",{class:"more",onclick:()=>{newsOpen=!newsOpen;home()}},newsOpen?t("less"):t("all")),
+  g?.albums?.length>3&&el("a",{class:"pb",href:"#photos"},el("span",{class:"pg"},g.albums.slice(1,4).map(a=>el("img",{src:a.cover.u+"=w360-h360-c",alt:"",loading:"lazy",referrerpolicy:"no-referrer"}))),el("span",{class:"pt"},el("b",{},t("alb")),el("span",{class:"sub"},t("byev"))),ic("go")),
+  el("p",{class:"motto"},t("motto"),el("small",{},t("mottoS"))));
+ [...v.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()});
+}
+/* ---- sermons, columns, bulletins ---- */
+let wt="ser",wn=20;
+const seg=(list,cur,pick)=>el("div",{class:"seg"},list.map(([k,l])=>el("button",{"aria-pressed":String(k===cur),onclick:()=>pick(k)},l)));
+async function word(sub){
+ const v=$("word");if(sub)return column(v,sub);
+ const head=()=>[el("h1",{},t("word")),seg([["ser",t("ser")],["col",t("col")],["bul",t("buls")]],wt,k=>{wt=k;wn=20;word()})];
+ wait(v,...head());let b;try{b=await data("bulletins/index.json")}catch(e){return fail(v,...head())}
+ let rows,total;
+ if(wt==="ser"){rows=b.sermons.map(s=>el("a",{class:"li",href:"https://www.youtube.com/watch?v="+s.id,...ext},el("span",{},el("h3",{},s.title),el("p",{class:"sub"},[s.scripture,day(s.date)].filter(Boolean).join(", "))),el("span",{class:"pl"},ic("tri"))));rows.push(el("a",{class:"li",href:TUBE,...ext},el("span",{},el("h3",{},t("yt")),el("p",{class:"sub"},t("ytS"))),ic("go")));total=0}
+ else if(wt==="col"){const c=b.columns.filter((x,i,a)=>!i||x.title!==a[i-1].title);total=c.length;rows=c.slice(0,wn).map(x=>el("a",{class:"li",href:"#word/"+x.date},el("span",{},el("h3",{},x.title),el("p",{class:"sub"},[x.author,day(x.date)].filter(Boolean).join(", "))),ic("go")))}
+ else{total=b.bulletins.length;rows=b.bulletins.slice(0,wn).map(x=>el("a",{class:"li",href:/^https?:/.test(x.file)?x.file:SITE+x.file,...ext},ic("doc"),el("h3",{},day(x.date)),ic("go")))}
+ v.replaceChildren(...head(),el("div",{},rows));if(total>wn)v.append(el("button",{class:"more",onclick:()=>{wn+=30;const y=scrollY;word().then(()=>scrollTo(0,y))}},t("older")));
+}
+async function column(v,d){
+ const bk=el("a",{class:"bk",href:"#word"},ic("back"),t("col"));wt="col";wait(v,bk);
+ try{const c=(await data("columns/all.json")).find(x=>x.date===d);if(!c)throw 0;
+  v.replaceChildren(bk,el("article",{class:"art"},el("p",{class:"sub",style:"margin:0;font-size:15px"},[c.author,day(c.date)].filter(Boolean).join(", ")),el("h1",{},c.title),c.paragraphs.map(p=>el("p",{},p))))}catch(e){fail(v,bk)}
+}
+/* ---- photos ---- */
+let yr=null;
+async function photos(sub){
+ const v=$("photos");if(sub)return album(v,sub);
+ const head=()=>[el("h1",{},t("photos")),el("p",{class:"sub"},t("photosS"))];wait(v,...head());
+ let g;try{g=(await data("gallery/index.json")).albums}catch(e){return fail(v,...head())}
+ const ys=[...new Set(g.map(a=>a.date.slice(0,4)))].sort().reverse();if(!ys.includes(yr))yr=ys[0];
+ v.replaceChildren(...head(),seg(ys.map(y=>[y,ui==="ko"?y+"년":y]),yr,y=>{yr=y;photos()}),el("div",{class:"al"},g.filter(a=>a.date.startsWith(yr)).map(a=>el("a",{href:"#photos/"+a.id},el("img",{src:a.cover.u+"=w800-h533-c",alt:"",loading:"lazy",referrerpolicy:"no-referrer"}),el("div",{},el("h2",{},a.title),el("span",{},ui==="ko"?`${+a.date.slice(5,7)}월, ${a.count}장`:`${a.count} photos`))))));
+}
+let shots=[],si=0;
+async function album(v,id){
+ const bk=el("a",{class:"bk",href:"#photos"},ic("back"),t("photos"));wait(v,bk);if(!/^[\w-]+$/.test(id))return fail(v,bk);
+ try{const a=await data(`gallery/albums/${id}.json`);shots=a.photos;
+  v.replaceChildren(bk,el("h1",{},a.title),el("p",{class:"sub"},day(a.date)),el("div",{class:"gr"},a.photos.map((p,i)=>el("button",{style:p.w&&p.h?`aspect-ratio:${p.w}/${p.h}`:null,"aria-label":`${i+1}/${a.photos.length}`,onclick:()=>show(i)},el("img",{src:p.u+"=w500",alt:"",loading:"lazy",referrerpolicy:"no-referrer"})))))}catch(e){fail(v,bk)}
+}
+const lb=$("lb"),li=lb.querySelector("img");li.referrerPolicy="no-referrer";
+function show(i){si=(i+shots.length)%shots.length;li.src=shots[si].u+"=w1600";if(!lb.open)lb.showModal()}
+lb.querySelector(".x").onclick=()=>lb.close();lb.querySelector(".p").onclick=()=>show(si-1);lb.querySelector(".n").onclick=()=>show(si+1);
+lb.onclick=e=>{if(e.target===lb)lb.close()};lb.onkeydown=e=>{if(e.key==="ArrowLeft")show(si-1);if(e.key==="ArrowRight")show(si+1)};
+let tx=null;lb.ontouchstart=e=>{tx=e.touches.length===1?e.touches[0].clientX:null};lb.ontouchend=e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(si+(d<0?1:-1))};
+/* ---- info ---- */
+let ask=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if(cur==="info")info()});
+function info(){
+ const k=ui==="ko",app=matchMedia("(display-mode:standalone)").matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent);
+ const row=(a,b,c)=>el("div",{class:"ti"},el("span",{},a,c&&el("small",{},c)),el("b",{},b));
+ const act=(i,h,b,s,o)=>el("a",{class:"ac",href:h,...(o?ext:{})},ic(i),el("span",{},el("b",{},b),s&&el("small",{},s)));
+ $("info").replaceChildren(el("h1",{},t("info")),
+  app?"":el("div",{class:"inst"},el("b",{},t("inst")),ask?el("div",{},el("button",{class:"b",onclick:async()=>{ask.prompt();await ask.userChoice;ask=null;info()}},t("instB"))):el("p",{class:"sub",style:"margin-top:6px"},ios?t("ios"):t("oth"))),
+  el("h2",{},t("times")),
+  el("div",{},S.map(([,h,m,ko,en])=>row(k?"주일 "+ko:"Sunday "+en,clock(h,m),k?"미스바 예배당":"Mizpah Sanctuary")),
+   row("Starkids",k?"오전 11:00, 오후 1:30":"11:00 AM, 1:30 PM",k?"테바 아동부실":"Children"),row("Youth",clock(11,0),k?"헵시바 중고등부실":"Middle and high school"),
+   row(k?"수요찬양예배":"Wednesday praise service",clock(20,0),k?"매달 마지막 수요일":"Last Wednesday of the month"),row(k?"새벽기도회":"Early morning prayer",clock(5,30),k?"화요일부터 토요일":"Tuesday to Saturday")),
+  el("h2",{},t("con")),
+  el("div",{},act("pin","https://www.google.com/maps/search/?api=1&query=219+Westbury+Ave+Carle+Place+NY+11514",t("dir"),"219 Westbury Ave, Carle Place, NY 11514",1),act("tel","tel:+18452446305",t("tel"),"845-244-6305~6"),act("mail","mailto:hello@hanullim.org",t("mail"),"hello@hanullim.org"),
+   act("gift",SITE+"offering.html",t("give"),t("giveS"),1),act("play",TUBE,t("yt"),t("ytS"),1),act("web",k?SITE:"https://english.hanullim.org",t("site"),k?"":"english.hanullim.org",1),
+   el("button",{class:"ac",onclick:()=>{ui=k?"en":"ko";mem.set("ui",ui);route()}},ic("web"),el("span",{},el("b",{},t("lang"))))));
+}
+
+/* ---- live interpretation ---- */
+const L={en:["English","영어"],ko:["한국어","Korean"],es:["Español","스페인어"],zh:["中文","중국어"]};
+const T={en:{ti:"Live interpretation",on:"On air",off:"Waiting",re:"Reconnecting",play:"Listen with earphones",mute:"Turn sound off",org:"Show original",wait:"Captions will appear here when the sermon begins. Keep this screen open.",no:"This language isn't being broadcast right now. Choose another one above."},
+ ko:{ti:"실시간 통역",on:"방송 중",off:"대기 중",re:"다시 연결 중",play:"이어폰으로 듣기",mute:"소리 끄기",org:"원문 같이 보기",wait:"설교가 시작되면 여기에 자막이 나와요. 이 화면을 켜 두세요.",no:"지금은 이 언어로 방송하지 않아요. 위에서 다른 언어를 골라 주세요."},
+ es:{ti:"Interpretación en vivo",on:"En vivo",off:"En espera",re:"Reconectando",play:"Escuchar con audífonos",mute:"Apagar sonido",org:"Ver original",wait:"Los subtítulos aparecerán aquí cuando comience el sermón. Mantenga esta pantalla abierta.",no:"Este idioma no se está transmitiendo ahora. Elija otro arriba."},
+ zh:{ti:"实时翻译",on:"直播中",off:"等待中",re:"正在重新连接",play:"用耳机收听",mute:"关闭声音",org:"显示原文",wait:"讲道开始后，字幕会显示在这里。请保持屏幕开启。",no:"目前没有播出这种语言。请在上方选择其他语言。"}};
+let lang=L[mem.get("lang")]?mem.get("lang"):null,caps=[],size=+(mem.get("size")||30),sound=false,live=false,net=false,seen=0,langsOn=null,src="ko",main=null,au=null,parts={},q=[],playing=false,was=false;
+const onAir=()=>live&&Date.now()-seen<25000;
+const SIL=(()=>{const n=800,b=new Uint8Array(44+n).fill(128),d=new DataView(b.buffer),w=(o,s)=>[...s].forEach((c,k)=>b[o+k]=c.charCodeAt(0));w(0,"RIFF");d.setUint32(4,36+n,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,"data");d.setUint32(40,n,true);return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))})();
+const A=new Audio();
+const sb=window.supabase?.createClient("https://gfwlckxdnrpztnzenjdm.supabase.co","sb_publishable_UUcgQ_2z2IiSUGZuknEqgg_sC7Q82vA",{auth:{persistSession:false}});
+function status(){const on=onAir();document.querySelector("#nav .d")?.classList.toggle("on",on);
+ if(on!==was){was=on;const h=$("hero");if(h)h.replaceWith(hero())}
+ if(!lang)return;$("st").textContent=!net?T[lang].re:on?T[lang].on:T[lang].off;$("st").classList.toggle("on",net&&on)}
+function draw(){
+ $("lp").hidden=!!lang;$("lr").hidden=!lang;$("lr").style.display=lang?"contents":"none";if(!lang)return status();
+ const x=T[lang];$("lti").textContent=x.ti;$("snd").textContent=sound?x.mute:x.play;$("snd").setAttribute("aria-pressed",sound);$("org").textContent=x.org;
+ $("langs").replaceChildren(...Object.keys(L).map(id=>el("button",{role:"radio","aria-checked":String(id===lang),onclick:()=>choose(id)},L[id][0])));
+ const see=caps.map(c=>[lang===src?c.s:c.t[lang],c.s]).filter(y=>y[0]).slice(-30),has=see.length,b=$("caps");b.style.setProperty("--s",size+"px");
+ if(!has)see.push([live&&langsOn&&lang!==src&&!langsOn.includes(lang)?x.no:x.wait,""]);
+ b.replaceChildren(...see.map(([y,s],i)=>el("div",{class:"c"+(has&&i===see.length-1?" now":"")},el("p",{},y),s&&s!==y&&el("small",{},s))));b.scrollTop=b.scrollHeight;status()}
+const add=c=>{if(!c||!c.t||typeof c.s!=="string"||caps.some(y=>y.i===c.i))return false;caps.push(c);caps.sort((a,b)=>a.i-b.i);if(caps.length>60)caps.shift();return true};
+function choose(id){if(id===lang)return;lang=id;mem.set("lang",id);if(!mem.get("ui")){ui=id==="ko"?"ko":"en";nav()}hush();draw();listen()}
+function connect(){if(!sb)return;main=sb.channel("sermon",{config:{private:true,presence:{key:"p"+Math.random().toString(36).slice(2)}}})
+ .on("broadcast",{event:"cap"},({payload:c})=>{live=true;seen=Date.now();if(add(c))draw()})
+ .on("broadcast",{event:"hb"},({payload:h})=>{live=!!h.on;seen=Date.now();src=h.src||src;langsOn=h.langs;let n=false;(h.last||[]).forEach(c=>n=add(c)||n);if(n||!caps.length)draw();else status()})
+ .on("presence",{event:"sync"},()=>{});
+ main.subscribe(s=>{net=s==="SUBSCRIBED";if(net&&cur==="live")main.track({l:lang}).catch?.(()=>{});status()})}
+function listen(){if(au){sb.removeChannel(au);au=null}parts={};if(!sound||!sb)return;
+ au=sb.channel("sermon-"+lang,{config:{private:true}}).on("broadcast",{event:"au"},({payload:m})=>{const k=parts[m.i]=parts[m.i]||[];k[m.p]=m.d;if(k.filter(Boolean).length<m.n)return;delete parts[m.i];
+  const b=atob(k.join("")),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);q.push(URL.createObjectURL(new Blob([u],{type:"audio/mpeg"})));while(q.length>5)URL.revokeObjectURL(q.shift());play()}).subscribe()}
+function play(){if(playing||!q.length||!sound)return;playing=true;const u=q.shift(),end=()=>{A.onended=A.onerror=null;URL.revokeObjectURL(u);playing=false;play()};
+ A.onended=A.onerror=end;A.src=u;A.playbackRate=q.length>1?1.2:q.length?1.1:1;A.play().catch(e=>{if(e.name==="NotAllowedError"){sound=false;draw()}end()})}
+function hush(){A.onended=A.onerror=null;A.pause();q.forEach(u=>URL.revokeObjectURL(u));q=[];playing=false}
+$("snd").onclick=()=>{sound=!sound;if(sound){A.src=SIL;A.play().catch(()=>{});wake()}else hush();listen();draw()};
+$("sm").onclick=()=>{size=Math.max(20,size-5);mem.set("size",size);draw()};$("lg").onclick=()=>{size=Math.min(60,size+5);mem.set("size",size);draw()};
+$("caps").classList.add("nosrc");$("org").onclick=()=>$("org").setAttribute("aria-pressed",!$("caps").classList.toggle("nosrc"));
+$("pick").append(...Object.entries(L).map(([id,[n,h]])=>el("button",{onclick:()=>choose(id)},n,el("small",{},h))));
+let wl;const wake=async()=>{if(cur!=="live"&&!sound)return;try{wl=await navigator.wakeLock?.request("screen")}catch(e){}};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){wake();status()}});
+setInterval(status,5000);setInterval(()=>{const h=$("hero");if(h&&cur==="home")h.replaceWith(hero())},60000);
+
+/* ---- navigation ---- */
+let cur="home";const V={home,live:draw,word,photos,info};
+function nav(){$("nav").replaceChildren(...Object.keys(V).map(k=>el("a",{href:"#"+k,"aria-current":k===cur?"page":null},el("span",{class:"d"},ic(k)),t(k))));$("nav").querySelectorAll(".d").forEach((d,i)=>{if(i!==1)d.className=""})}
+function route(){const[a,sub]=location.hash.slice(1).split("/");const before=cur;cur=V[a]?a:"home";Object.keys(V).forEach(k=>$(k).hidden=k!==cur);document.body.classList.toggle("dark",cur==="live");
+ document.documentElement.lang=cur==="live"&&lang?lang:ui;document.querySelector("meta[name=theme-color]").content=cur==="live"?"#132336":cur==="home"?"#2A3A66":"#FFFFFF";
+ nav();if(lb.open)lb.close();V[cur](sub&&decodeURIComponent(sub));scrollTo(0,0);status();if(cur==="live"){wake();if(net&&main)main.track({l:lang}).catch?.(()=>{})}else{if(before==="live"&&net)main?.untrack?.();if(!sound)wl?.release?.().catch(()=>{})}}
+addEventListener("hashchange",route);route();connect();
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
