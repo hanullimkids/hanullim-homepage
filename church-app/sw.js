@@ -1,4 +1,4 @@
-const V="hanullim-app-2",SHELL=["./","app.js","supabase.js","manifest.webmanifest","icon-192.png","icon-180.png"];
+const V="hanullim-app-4",SHELL=["./","app.js","supabase.js","manifest.webmanifest","icon-192.png","icon-180.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("hanullim-app-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // newest first; the saved copy only when the network fails

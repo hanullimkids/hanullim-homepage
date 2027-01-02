@@ -7,8 +7,8 @@ const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Obje
 const ic=n=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","ic");s.setAttribute("aria-hidden","true");const u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#i-"+n);s.append(u);return s};
 const ext={target:"_blank",rel:"noopener"};
 let ui=mem.get("ui")||((navigator.language||"ko").startsWith("ko")?"ko":"en");
-const W={ko:{home:"홈",live:"통역",word:"말씀",photos:"사진",more:"더보기",svc:"예배 안내",noti:"알림 설정",lng:"언어 설정",bulT:"주보",bulA:"지난 주보 보기",bulN:"주보를 펴는 중이에요",copy:"복사",copied:"복사했어요",setL:"앱 화면 언어",setI:"통역 듣는 언어",notiS:"받고 싶은 소식을 골라 두세요.",notiW:"알림은 앱스토어와 구글 플레이 앱이 나오면 오기 시작해요. 지금 고른 내용은 이 폰에 저장돼요.",n1:"예배 시작 전",n1s:"주일예배와 수요찬양예배",n2:"실시간 통역 시작",n2s:"통역 방송이 켜질 때",n3:"새 주보",n3s:"이번 주 주보가 올라올 때",n4:"교회 소식",n4s:"행사와 일정이 바뀔 때",next:"다음 예배",now:"지금 예배를 통역하고 있어요",hear:"통역 듣기",open:"실시간 통역 열기",latest:"최근 주일 설교",bul:"이번 주 주보",alb:"교회 사진",byev:"행사별로 보기",cal:"교회 일정",news:"교회 소식",all:"소식 더 보기",less:"접기",ser:"설교",col:"목회칼럼",buls:"주보",photosS:"행사마다 한 묶음으로 모았어요",load:"불러오는 중이에요",fail:"불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.",back:"뒤로",times:"예배 시간",con:"교회 연락처",give:"헌금 안내",giveS:"Zelle, Bill Pay, 수표",yt:"한울림tv",ytS:"유튜브에서 예배드리기",site:"교회 홈페이지",dir:"오시는 길",q1:"최신 설교",q2:"이번 주 주보",q3:"목회칼럼",q4:"교회 사진",wk:"이번 주",rest:"모임이 없는 날이에요",today:"오늘",see:"모두 보기",tel:"전화",mail:"이메일",inst:"홈 화면에 추가하기",instB:"추가하기",ios:"Safari 아래쪽 공유 버튼을 누르고 ‘홈 화면에 추가’를 고르세요. 그다음부터 앱처럼 열 수 있어요.",oth:"브라우저 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 고르세요.",older:"더 보기",sheet:"장",motto:"다시 세우고 새롭게 하라",mottoS:"2027 표어, 예레미야애가 5:21"},
-en:{home:"Home",live:"Listen",word:"Sermons",photos:"Photos",more:"More",svc:"Services",noti:"Notifications",lng:"Language",bulT:"Bulletin (Korean)",bulA:"Past bulletins",bulN:"Opening the bulletin",copy:"Copy",copied:"Copied",setL:"App language",setI:"Interpretation language",notiS:"Choose what you want to hear about.",notiW:"Notifications begin when the App Store and Google Play versions come out. Your choices are saved on this phone.",n1:"Before services",n1s:"Sunday and Wednesday praise services",n2:"Live interpretation starts",n2s:"When interpretation goes on air",n3:"New bulletin",n3s:"When this week's bulletin is posted",n4:"Church news",n4s:"Events and schedule changes",next:"Next service",now:"The service is being interpreted now",hear:"Listen now",open:"Open live interpretation",latest:"Latest Sunday sermon",bul:"This week's bulletin",alb:"Church photos",byev:"Browse by event",cal:"Church calendar",news:"Church news (Korean)",all:"Show more news",less:"Show less",ser:"Sermons",col:"Pastor's column",buls:"Bulletins",photosS:"One album for each event",load:"Loading",fail:"This didn't load. Check your internet connection and open it again.",back:"Back",times:"Service times",con:"Contact and directions",give:"Giving",giveS:"Zelle, Bill Pay, check",yt:"Hanullim TV",ytS:"Worship with us on YouTube",site:"Church website",dir:"Directions",q1:"Latest sermon",q2:"Bulletin",q3:"Column",q4:"Photos",wk:"This week",rest:"Nothing scheduled",today:"Today",see:"See all",tel:"Phone",mail:"Email",inst:"Add to your home screen",instB:"Add",ios:"In Safari, tap the Share button at the bottom, then choose Add to Home Screen. It opens like an app from then on.",oth:"In your browser menu, choose Add to Home screen or Install app.",older:"Show more",sheet:"photos",motto:"Restore us and make us new",mottoS:"2027 theme, Lamentations 5:21"}};
+const W={ko:{home:"홈",live:"통역",word:"말씀",bulletin:"주보",q5:"Language",sw:"English",photos:"사진",more:"더보기",svc:"예배 안내",noti:"알림 설정",lng:"언어 설정",bulT:"주보",bulA:"지난 주보 보기",bulN:"주보를 펴는 중이에요",copy:"복사",copied:"복사했어요",setL:"앱 화면 언어",setI:"통역 듣는 언어",notiS:"받고 싶은 소식을 골라 두세요.",notiW:"알림은 앱스토어와 구글 플레이 앱이 나오면 오기 시작해요. 지금 고른 내용은 이 폰에 저장돼요.",n1:"예배 시작 전",n1s:"주일예배와 수요찬양예배",n2:"실시간 통역 시작",n2s:"통역 방송이 켜질 때",n3:"새 주보",n3s:"이번 주 주보가 올라올 때",n4:"교회 소식",n4s:"행사와 일정이 바뀔 때",next:"다음 예배",now:"지금 예배를 통역하고 있어요",hear:"통역 듣기",open:"실시간 통역 열기",latest:"최근 주일 설교",bul:"이번 주 주보",alb:"교회 사진",byev:"행사별로 보기",cal:"교회 일정",news:"교회 소식",all:"소식 더 보기",less:"접기",ser:"설교",col:"목회칼럼",buls:"주보",photosS:"행사마다 한 묶음으로 모았어요",load:"불러오는 중이에요",fail:"불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.",back:"뒤로",times:"예배 시간",con:"교회 연락처",give:"헌금 안내",giveS:"Zelle, Bill Pay, 수표",yt:"한울림tv",ytS:"유튜브에서 예배드리기",site:"교회 홈페이지",dir:"오시는 길",q1:"최신 설교",q2:"이번 주 주보",q3:"목회칼럼",q4:"교회 사진",wk:"이번 주",rest:"모임이 없는 날이에요",today:"오늘",see:"모두 보기",tel:"전화",mail:"이메일",inst:"홈 화면에 추가하기",instB:"추가하기",ios:"Safari의 공유 버튼(네모에서 화살표가 위로 나온 모양)을 누르고 ‘홈 화면에 추가’를 고르세요. 공유 버튼이 안 보이면 점 세 개(•••) 버튼을 먼저 눌러 보세요.",oth:"브라우저 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 고르세요.",older:"더 보기",sheet:"장",motto:"다시 세우고 새롭게 하라",mottoS:"2027 표어, 예레미야애가 5:21"},
+en:{home:"Home",live:"Listen",word:"Sermons",bulletin:"Bulletin",q5:"언어",sw:"한국어",photos:"Photos",more:"More",svc:"Services",noti:"Notifications",lng:"Language",bulT:"Bulletin (Korean)",bulA:"Past bulletins",bulN:"Opening the bulletin",copy:"Copy",copied:"Copied",setL:"App language",setI:"Interpretation language",notiS:"Choose what you want to hear about.",notiW:"Notifications begin when the App Store and Google Play versions come out. Your choices are saved on this phone.",n1:"Before services",n1s:"Sunday and Wednesday praise services",n2:"Live interpretation starts",n2s:"When interpretation goes on air",n3:"New bulletin",n3s:"When this week's bulletin is posted",n4:"Church news",n4s:"Events and schedule changes",next:"Next service",now:"The service is being interpreted now",hear:"Listen now",open:"Open live interpretation",latest:"Latest Sunday sermon",bul:"This week's bulletin",alb:"Church photos",byev:"Browse by event",cal:"Church calendar",news:"Church news (Korean)",all:"Show more news",less:"Show less",ser:"Sermons",col:"Pastor's column",buls:"Bulletins",photosS:"One album for each event",load:"Loading",fail:"This didn't load. Check your internet connection and open it again.",back:"Back",times:"Service times",con:"Contact and directions",give:"Giving",giveS:"Zelle, Bill Pay, check",yt:"Hanullim TV",ytS:"Worship with us on YouTube",site:"Church website",dir:"Directions",q1:"Latest sermon",q2:"Bulletin",q3:"Column",q4:"Photos",wk:"This week",rest:"Nothing scheduled",today:"Today",see:"See all",tel:"Phone",mail:"Email",inst:"Add to your home screen",instB:"Add",ios:"In Safari, tap Share (a square with an arrow pointing up), then choose Add to Home Screen. If you don't see Share, tap the three dots (•••) first.",oth:"In your browser menu, choose Add to Home screen or Install app.",older:"Show more",sheet:"photos",motto:"Restore us and make us new",mottoS:"2027 theme, Lamentations 5:21"}};
 const t=k=>W[ui][k];
 const day=d=>{const[y,m,x]=d.split("-").map(Number);return ui==="ko"?`${y}년 ${m}월 ${x}일`:new Date(y,m-1,x).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"})};
 
@@ -32,7 +32,7 @@ const clock=(h,m)=>ui==="ko"?`${h<12?"오전":"오후"} ${h%12||12}:${String(m).
 function hero(){
  const n=nextService(),air=onAir(),when=n.d===0?(ui==="ko"?"오늘":"Today"):n.d===1?(ui==="ko"?"내일":"Tomorrow"):n.date.toLocaleDateString(ui==="ko"?"ko-KR":"en-US",{timeZone:"UTC",month:"long",day:"numeric",weekday:"long"});
  const logo=document.createElementNS("http://www.w3.org/2000/svg","svg");logo.innerHTML='<use href="#logo"/>';
- return el("section",{class:"hero on-dark",id:"hero"},el("div",{class:"br"},logo,ui==="ko"?"한울림교회":"Hanullim Church"),
+ return el("section",{class:"hero on-dark",id:"hero"},el("div",{class:"br"},logo,ui==="ko"?"한울림교회":"Hanullim Church",el("button",{class:"ls",lang:ui==="ko"?"en":"ko",onclick:()=>{ui=ui==="ko"?"en":"ko";mem.set("ui",ui);$("home").replaceChildren();route()}},ic("web"),t("sw"))),
   air?el("h1",{class:"air"},t("now")):[el("p",{class:"k"},`${t("next")}, ${when}`),el("h1",{},clock(n.h,n.m)),el("p",{class:"s"},n.name+(ui==="ko"?", 미스바 예배당":", Mizpah Sanctuary"))],
   el("a",{class:"cta"+(air?"":" q"),href:"#live"},ic("live"),air?t("hear"):t("open")))}
 /* this week: pick a day, see what is on */
@@ -50,20 +50,17 @@ function week(ev){const t0=nyToday(),ds=[...Array(7)].map((_,i)=>new Date(t0+i*8
 let newsOpen=false;
 async function home(){
  const v=$("home");if(!v.firstChild)v.replaceChildren(hero(),el("p",{class:"msg"},t("load")));
- let b,g;try{b=await data("bulletins/index.json")}catch(e){return v.replaceChildren(hero(),el("p",{class:"msg"},t("fail")))}
- try{g=await data("gallery/index.json")}catch(e){}
+ let b;try{b=await data("bulletins/index.json")}catch(e){return v.replaceChildren(hero(),el("p",{class:"msg"},t("fail")))}
  let ev=[];try{ev=await data("events.json")}catch(e){}
- const al=g?.albums?.[0],co=b.columns?.[0],s=b.sermons?.[0],bu=b.bulletins?.[0],items=b.news?.items||[],sch=(b.news?.schedule||[]).filter(x=>{const m=/^(\d{1,2})\/(\d{1,2})/.exec(x.when);if(!m||!b.news.date)return true;const[y,mo]=b.news.date.split("-").map(Number);return Date.UTC(y+(+m[1]<mo-6?1:0),m[1]-1,+m[2])>=nyToday()});
+ const co=b.columns?.[0],s=b.sermons?.[0],bu=b.bulletins?.[0],items=b.news?.items||[],sch=(b.news?.schedule||[]).filter(x=>{const m=/^(\d{1,2})\/(\d{1,2})/.exec(x.when);if(!m||!b.news.date)return true;const[y,mo]=b.news.date.split("-").map(Number);return Date.UTC(y+(+m[1]<mo-6?1:0),m[1]-1,+m[2])>=nyToday()});
  const list=el("ul",{class:"news"},(newsOpen?items:items.slice(0,4)).map(x=>el("li",{},x)));
  v.replaceChildren(hero(),
-  el("nav",{class:"qk","aria-label":t("home")},[[s&&"https://www.youtube.com/watch?v="+s.id,"play","q1",1],[bu&&"#more/bulletin","doc","q2"],[co&&"#word/"+co.date,"word","q3"],["#photos","photos","q4"]].filter(x=>x[0]).map(([h,i,k,o])=>el("a",{href:h,...(o?ext:{})},ic(i),t(k)))),
-  al&&el("a",{class:"big",href:"#photos/"+al.id},el("img",{src:al.cover.u+"=w900-h675-c",alt:"",referrerpolicy:"no-referrer"}),el("span",{},el("b",{},al.title),el("small",{},ui==="ko"?`사진 ${al.count}장`:`${al.count} photos`))),
+  el("nav",{class:"qk","aria-label":t("home")},[[bu&&"#bulletin","doc","q2"],[co&&"#word/"+co.date,"word","q3"],["#photos","photos","q4"],["#more/language","web","q5"]].filter(x=>x[0]).map(([h,i,k,o])=>el("a",{href:h,...(o?ext:{})},ic(i),t(k)))),
   s&&el("a",{class:"ser",href:"https://www.youtube.com/watch?v="+s.id,...ext},el("span",{},el("b",{},t("latest")),el("h2",{},s.title),el("p",{class:"sub"},[s.scripture,day(s.date)].filter(Boolean).join(", "))),el("span",{class:"pl"},ic("tri"))),
   el("h2",{},t("wk")),week(ev),
   sch.length&&el("h2",{},t("cal")),sch.length&&el("ul",{class:"sch"},sch.map(x=>el("li",{},el("b",{},x.when),el("span",{},x.what)))),
   items.length&&el("h2",{},t("news")),items.length&&list,
   items.length>4&&el("button",{class:"more",onclick:()=>{newsOpen=!newsOpen;home()}},newsOpen?t("less"):t("all")),
-  g?.albums?.length>3&&el("a",{class:"pb",href:"#photos"},el("span",{class:"pg"},g.albums.slice(1,4).map(a=>el("img",{src:a.cover.u+"=w360-h360-c",alt:"",loading:"lazy",referrerpolicy:"no-referrer"}))),el("span",{class:"pt"},el("b",{},t("alb")),el("span",{class:"sub"},t("byev"))),ic("go")),
   el("p",{class:"motto"},t("motto"),el("small",{},t("mottoS"))));
  [...v.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()});
 }
@@ -77,7 +74,7 @@ async function word(sub){
  let rows,total;
  if(wt==="ser"){rows=b.sermons.map(s=>el("a",{class:"li",href:"https://www.youtube.com/watch?v="+s.id,...ext},el("span",{},el("h3",{},s.title),el("p",{class:"sub"},[s.scripture,day(s.date)].filter(Boolean).join(", "))),el("span",{class:"pl"},ic("tri"))));rows.push(el("a",{class:"li",href:TUBE,...ext},el("span",{},el("h3",{},t("yt")),el("p",{class:"sub"},t("ytS"))),ic("go")));total=0}
  else if(wt==="col"){const c=b.columns.filter((x,i,a)=>!i||x.title!==a[i-1].title);total=c.length;rows=c.slice(0,wn).map(x=>el("a",{class:"li",href:"#word/"+x.date},el("span",{},el("h3",{},x.title),el("p",{class:"sub"},[x.author,day(x.date)].filter(Boolean).join(", "))),ic("go")))}
- else{total=b.bulletins.length;rows=b.bulletins.slice(0,wn).map(x=>el("a",{class:"li",...(/^https?:/.test(x.file)?{href:x.file,...ext}:{href:"#more/"+x.date})},ic("doc"),el("h3",{},day(x.date)),ic("go")))}
+ else{total=b.bulletins.length;rows=b.bulletins.slice(0,wn).map(x=>el("a",{class:"li",...(/^https?:/.test(x.file)?{href:x.file,...ext}:{href:"#bulletin/"+x.date})},ic("doc"),el("h3",{},day(x.date)),ic("go")))}
  v.replaceChildren(...head(),el("div",{},rows));if(total>wn)v.append(el("button",{class:"more",onclick:()=>{wn+=30;const y=scrollY;word().then(()=>scrollTo(0,y))}},t("older")));
 }
 async function column(v,d){
@@ -108,14 +105,14 @@ let tx=null;lb.ontouchstart=e=>{tx=e.touches.length===1?e.touches[0].clientX:nul
 /* ---- more ---- */
 let ask=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ask=e;if(cur==="more")route()});
 const act=(i,h,b,s,o)=>el("a",{class:"ac",href:h,...(o?ext:{})},ic(i),el("span",{},el("b",{},b),s&&el("small",{},s)),!o&&h[0]==="#"&&ic("go"));
-const back=()=>el("button",{class:"bk",onclick:()=>{moved?history.back():location.hash="more"}},ic("back"),t("back"));
+const back=()=>el("button",{class:"bk",onclick:()=>{moved?history.back():location.hash=cur==="bulletin"?"bulletin":"more"}},ic("back"),t("back"));
 function more(sub){
  const v=$("more"),k=ui==="ko";
  if(sub==="services")return services(v,k);if(sub==="giving")return giving(v,k);if(sub==="notifications")return notis(v);if(sub==="language")return language(v);
- if(sub==="bulletin"||/^\d{4}-\d\d-\d\d$/.test(sub||""))return bulletin(v,sub);
+ if(/^(bulletin|\d{4}-\d\d-\d\d)$/.test(sub||""))return location.replace("#bulletin/"+(sub==="bulletin"?"":sub));
  const app=matchMedia("(display-mode:standalone)").matches||navigator.standalone,ios=/iPhone|iPad/.test(navigator.userAgent);
  v.replaceChildren(el("h1",{},t("more")),
-  el("div",{class:"mn"},act("cal","#more/services",t("svc")),act("doc","#more/bulletin",t("bulT")),act("gift","#more/giving",t("give"),t("giveS")),act("bell","#more/notifications",t("noti")),act("web","#more/language",t("lng"),k?"한국어":"English")),
+  el("div",{class:"mn"},act("cal","#more/services",t("svc")),act("photos","#photos",t("photos")),act("gift","#more/giving",t("give"),t("giveS")),act("bell","#more/notifications",t("noti")),act("web","#more/language",t("lng"),k?"한국어":"English")),
   el("h2",{},t("con")),
   el("div",{},act("pin","https://www.google.com/maps/search/?api=1&query=219+Westbury+Ave+Carle+Place+NY+11514",t("dir"),"219 Westbury Ave, Carle Place, NY 11514",1),act("tel","tel:+18452446305",t("tel"),"845-244-6305~6"),act("mail","mailto:hello@hanullim.org",t("mail"),"hello@hanullim.org"),
    act("play",TUBE,t("yt"),t("ytS"),1),act("home",k?SITE:"https://english.hanullim.org",t("site"),k?"":"english.hanullim.org",1)),
@@ -141,9 +138,9 @@ function language(v){const list=(now,o,f)=>el("div",{class:"rd",role:"radiogroup
   el("h2",{},t("setI")),list(lang,Object.entries(L).map(([id,[a]])=>[id,a]),id=>{if(!mem.get("ui"))mem.set("ui",ui);choose(id);language(v)}))}
 /* bulletin pages drawn inside the app */
 let pdfjs,bulRun=0;
-async function bulletin(v,d){
- const run=++bulRun,top=()=>[back(),el("h1",{},t("bulT"))];v.replaceChildren(...top(),el("p",{class:"msg"},t("bulN")));
- try{const b=(await data("bulletins/index.json")).bulletins,x=d==="bulletin"?b[0]:b.find(y=>y.date===d);if(!x||/^https?:/.test(x.file))throw 0;
+async function bulletin(d){
+ const v=$("bulletin"),run=++bulRun,top=()=>[d?back():"",el("h1",{},t("bulT"))];v.replaceChildren(...top(),el("p",{class:"msg"},t("bulN")));
+ try{const b=(await data("bulletins/index.json")).bulletins,x=!d?b[0]:b.find(y=>y.date===d);if(!x||/^https?:/.test(x.file))throw 0;
   if(!pdfjs){pdfjs=await import("./pdf.js");pdfjs.GlobalWorkerOptions.workerSrc=new URL("pdf.worker.js",location.href.split("#")[0]).href}
   const doc=await pdfjs.getDocument({url:SITE+x.file,isEvalSupported:false}).promise;if(run!==bulRun)return doc.destroy();
   const box=el("div",{class:"bp"});v.replaceChildren(...top(),el("p",{class:"sub"},day(x.date)),box,el("a",{class:"more",style:"display:inline-block;text-decoration:none",href:"#word",onclick:()=>{wt="bul";wn=20}},t("bulA")));
@@ -196,8 +193,8 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){wake();st
 setInterval(status,5000);setInterval(()=>{const h=$("hero");if(h&&cur==="home")h.replaceWith(hero())},60000);
 
 /* ---- navigation ---- */
-let cur="home";const V={home,live:draw,word,photos,more};let moved=false;
-function nav(){$("nav").replaceChildren(...Object.keys(V).map(k=>el("a",{href:"#"+k,"aria-current":k===cur?"page":null},el("span",{class:"d"},ic(k)),t(k))));$("nav").querySelectorAll(".d").forEach((d,i)=>{if(i!==1)d.className=""})}
+let cur="home";const V={home,live:draw,bulletin,word,photos,more},TABS=["home","live","bulletin","word","more"];let moved=false;
+function nav(){$("nav").replaceChildren(...TABS.map(k=>el("a",{href:"#"+k,"aria-current":k===(cur==="photos"?"more":cur)?"page":null},el("span",{class:"d"},ic(k==="bulletin"?"doc":k)),t(k))));$("nav").querySelectorAll(".d").forEach((d,i)=>{if(i!==1)d.className=""})}
 function route(){bulRun++;const[a,sub]=location.hash.slice(1).replace(/^info$/,"more").split("/");const before=cur;cur=V[a]?a:"home";Object.keys(V).forEach(k=>$(k).hidden=k!==cur);document.body.classList.toggle("dark",cur==="live");
  document.documentElement.lang=cur==="live"&&lang?lang:ui;document.querySelector("meta[name=theme-color]").content=cur==="live"?"#132336":cur==="home"?"#2A3A66":"#FFFFFF";
  nav();if(lb.open)lb.close();V[cur](sub&&decodeURIComponent(sub));scrollTo(0,0);status();if(cur==="live"){wake();if(net&&main)main.track({l:lang}).catch?.(()=>{})}else{if(before==="live"&&net)main?.untrack?.();if(!sound)wl?.release?.().catch(()=>{})}}
